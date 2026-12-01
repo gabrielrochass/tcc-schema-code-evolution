@@ -237,3 +237,46 @@ O corpus é composto exclusivamente por projetos Django open-source hospedados n
 ### 4.5.4 Confiabilidade
 
 A classificação manual dos repositórios em apps e libs foi realizada por um único classificador (o autor deste trabalho) e validada por um classificador heurístico automatizado com concordância substancial (kappa = 0,63). Todos os scripts da pipeline são open-source e disponíveis no repositório do projeto, permitindo reprodução independente dos resultados.
+
+---
+
+## 4.6 Reprodutibilidade
+
+A reprodutibilidade é uma preocupação central deste trabalho. A pipeline foi projetada para ser integralmente reproduzível por terceiros, sem dependências externas além de Python e Git. Esta seção detalha as decisões de design que viabilizam essa reprodutibilidade e os artefatos disponibilizados.
+
+### 4.6.1 Design da pipeline para reprodução
+
+Cada etapa da pipeline é implementada como um script Python independente, com interface de linha de comando documentada e artefatos de entrada/saída bem definidos. Isso permite que cada etapa seja executada, inspecionada e, se necessário, substituída de forma isolada. Os scripts não dependem de frameworks de orquestração, banco de dados ou serviços externos — apenas da biblioteca padrão do Python, do módulo `requests` para a GitHub API e do Git instalado localmente.
+
+A opção de clone parcial (`git clone --filter=blob:none`) preserva todo o histórico de commits — essencial para a correlação migration-commit — sem baixar todos os blobs antecipadamente, reduzindo o tempo de clone e o espaço em disco. Blobs são baixados sob demanda quando acessados pelo `git log` ou `git diff-tree`.
+
+### 4.6.2 Artefatos disponibilizados
+
+O repositório do projeto (disponível no GitHub) contém os seguintes artefatos para reprodução:
+
+| Artefato | Descrição | Caminho |
+|----------|-----------|---------|
+| Scripts da pipeline | Mineração, extração, análise, clone, geração de figuras | `scripts/` |
+| Classificação do corpus | JSON com 131 repos classificados (app/lib/exclude) | `data/processed/corpus_classification.json` |
+| Classificação automatizada | JSON com sinais estruturais e regras aplicadas | `data/processed/corpus_classification_auto.json` |
+| Dados de extração | 12.173 migrations com operações extraídas via AST | `data/processed/migrations.json` |
+| Dados de co-evolução | 11.624 pares migration-commit com métricas | `data/processed/coevolution.json` |
+| Figuras | 9 figuras em PDF e PNG geradas por `generate_figures.py` | `results/figures/` |
+
+### 4.6.3 Instruções de reprodução
+
+A reprodução completa dos resultados segue cinco passos sequenciais:
+
+1. **Clonar o repositório do projeto** e instalar dependências (`pip install requests python-dotenv matplotlib`).
+2. **Clonar os 124 repositórios do corpus** com `python scripts/clone_corpus.py`, que lê a lista de `corpus_classification.json` e executa clones parciais.
+3. **Extrair operações de migration** com `python scripts/extract_migrations.py data/repos/ --batch --output data/processed/migrations.json`.
+4. **Analisar co-evolução** com `python scripts/analyze_coevolution.py data/repos/ --batch --output data/processed/coevolution.json`.
+5. **Gerar figuras** com `python scripts/generate_figures.py`.
+
+O tempo total de execução da pipeline é de aproximadamente 90 minutos em uma conexão de banda larga doméstica, sendo o clone dos repositórios (~10 min), o checkout (~25 min) e a análise de co-evolução (~45 min) as etapas mais demoradas. O espaço em disco necessário é de aproximadamente 7 GB para os repositórios clonados.
+
+### 4.6.4 Extensibilidade
+
+A pipeline foi projetada para ser extensível a outros contextos. Para aplicá-la a um corpus diferente (por exemplo, projetos de outro framework ORM), basta substituir o script de mineração e adaptar a classificação de arquivos por camada. As etapas de correlação migration-commit e cálculo de métricas são genéricas e independentes do framework.
+
+Para adicionar novas métricas ou dimensões de análise, o formato JSON dos artefatos intermediários permite processamento direto com ferramentas padrão (Python, pandas, jq). Os dados brutos de cada par migration-commit incluem todas as informações necessárias para análises adicionais: lista de arquivos alterados, contagem de linhas por arquivo, tipos de operação e classificação por camada.

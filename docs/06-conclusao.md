@@ -6,27 +6,25 @@ Este trabalho investigou empiricamente os padrões de co-evolução entre schema
 
 ## 6.1 Contribuições
 
-### 6.1.1 Co-evolução schema-código é a norma em Django (RQ1)
+### 6.1.1 Pipeline reprodutível para análise de co-evolução
 
-O estudo revelou que 82,7% dos commits que introduzem migrations também alteram código da aplicação, com mediana per-repo de 90,3%. Esse resultado é consideravelmente mais alto do que o observado por Vassiliadis et al. (2023) em projetos FOSS genéricos, onde a evolução sincronizada entre schema e código foi classificada como "relativamente incomum". A explicação reside no fluxo de trabalho do Django: o comando `makemigrations` gera migrations a partir de alterações em `models.py`, e ambos são tipicamente commitados juntos. Esse fluxo cria um acoplamento temporal natural que não existe em abordagens com SQL embutido.
+A contribuição principal deste trabalho é uma pipeline completa, open-source e reprodutível para mineração, extração e análise de co-evolução schema-código em projetos Django. A pipeline é composta por scripts Python independentes que processam desde a busca de repositórios na GitHub Search API até a geração de métricas e figuras, com artefatos intermediários em formato JSON que permitem inspeção, validação e extensão por terceiros.
 
-O commit típico de co-evolução altera 7 arquivos e modifica 120 linhas de código (medianas), embora a presença de kitchen-sink commits eleve significativamente as médias. Esses números fornecem uma referência quantitativa inédita para o ecossistema Django.
+A reprodutibilidade da pipeline foi demonstrada na prática: todo o processo — desde o clone de 124 repositórios até a geração dos resultados finais — executa em aproximadamente 90 minutos em uma máquina doméstica, sem dependências externas além de Python e Git. Os artefatos intermediários (classificação do corpus, operações extraídas, pares migration-commit) são disponibilizados no repositório do projeto, permitindo tanto a reprodução completa quanto a reutilização parcial dos dados.
 
-### 6.1.2 Impacto além das camadas clássicas (RQ2)
+A pipeline é extensível a outros contextos: para aplicá-la a um corpus diferente ou a outro framework com mecanismo de migrations estruturado (como Ruby on Rails ou Laravel), basta adaptar o script de mineração e a classificação de arquivos por camada. As etapas de correlação e cálculo de métricas são genéricas.
 
-A análise por camada arquitetural revelou que o impacto de mudanças de schema vai além das camadas tipicamente associadas ao ORM. As categorias `other_python` (21,1%) e `test` (16,3%) são mais frequentemente co-modificadas do que `model` (7,8%) e `view` (5,4%), indicando que configurações, utilitários e testes absorvem uma parcela substancial do esforço de co-evolução.
+### 6.1.2 Caracterização empírica da co-evolução em Django
 
-O cruzamento entre tipo de operação e camada revelou padrões distintos: operações destrutivas (`DeleteModel`, `RemoveField`) co-evoluem mais fortemente com testes do que operações aditivas, sugerindo que a remoção de funcionalidades exige maior esforço de atualização de testes. `CreateModel` gera o maior spread médio (53 arquivos), confirmando que a introdução de novos modelos tem impacto amplo na aplicação.
+Aplicando a pipeline ao corpus de 124 projetos, o estudo produziu a primeira caracterização quantitativa de co-evolução schema-código no ecossistema Django. Os resultados — obtidos a partir de 11.624 pares migration-commit — demonstram que:
 
-### 6.1.3 Bibliotecas têm acoplamento mais forte que aplicações (RQ3)
+- **Co-evolução é a norma (RQ1):** 82,7% dos commits com migration também alteram código (mediana per-repo 90,3%), consideravelmente mais alto do que o observado em projetos genéricos por Vassiliadis et al. (2023). O fluxo `models.py → makemigrations → commit` do Django cria um acoplamento temporal natural.
 
-Contrariamente à hipótese inicial, bibliotecas Django apresentam co-evolution ratio mais alto (91,6%) do que aplicações full-stack (81,8%). A explicação é que o co-evolution ratio mede acoplamento *dentro do repositório*, e bibliotecas, por terem escopo mais restrito, são proporcionalmente mais impactadas por cada mudança de schema. Além disso, bibliotecas dedicam ~28% das mudanças co-evoluídas a testes (versus ~16% em apps), refletindo a importância de testes abrangentes para garantir compatibilidade com projetos consumidores.
+- **Impacto vai além das camadas clássicas (RQ2):** testes (16,3%) e arquivos Python auxiliares (21,1%) são mais co-modificados que views (5,4%) ou admin (1,7%). Operações destrutivas co-evoluem mais com testes; `CreateModel` gera maior spread (53 arquivos).
 
-Esse achado tem implicações práticas: mantenedores de bibliotecas Django devem planejar mudanças de schema com atenção particular à atualização de testes, pois o impacto relativo é significativamente maior do que em aplicações.
+- **Bibliotecas têm acoplamento mais forte (RQ3):** contrariamente à hipótese, libs apresentam ratio de 91,6% versus 81,8% das apps, com ~28% das mudanças dedicadas a testes (vs ~16% em apps). O ratio mede acoplamento intra-repositório, e libs têm escopo mais restrito.
 
-### 6.1.4 Pipeline reprodutível
-
-O estudo disponibiliza uma pipeline completa e open-source para mineração, extração e análise de co-evolução schema-código em projetos Django, composta por scripts Python que podem ser executados de forma independente. A pipeline processa desde a busca de repositórios na GitHub API até a geração de métricas de co-evolução por camada e tipo de operação.
+Esses números são um snapshot do corpus analisado e estão sujeitos às limitações da definição same-commit (Seção 4.5). Seu valor reside em demonstrar o tipo de análise que a pipeline viabiliza e em fornecer uma primeira referência quantitativa para o ecossistema Django.
 
 ---
 

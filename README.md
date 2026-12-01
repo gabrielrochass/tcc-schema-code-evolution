@@ -38,6 +38,7 @@ tcc-schema-code-evolution/
 │   ├── 05-resultados.md              # Cap 5 - Resultados
 │   ├── 06-conclusao.md               # Cap 6 - Conclusao
 │   ├── 07-referencias.md             # Referencias ABNT
+│   ├── apendice-reproducao.md        # Apendice A - Guia de reproducao
 │   ├── Modelo-monografia-tcc.pdf     # Template UFPE
 │   ├── proposal/                     # Proposta de TCC
 │   │   └── proposta-tcc-oficial.pdf
