@@ -276,10 +276,24 @@ As métricas incluem: \textit{co-evolution ratio} (RQ1), \textit{code churn} e \
 
 As principais ameaças incluem: a definição \textit{same-commit} pode superestimar (kitchen-sink commits) ou subestimar (adaptações em commits posteriores) o acoplamento; a classificação heurística de camadas pode ser imprecisa; e o corpus é limitado a projetos GitHub com $\geq$20 estrelas e $\geq$15 \textit{migrations} \cite{kalliamvakou2014}.
 
+\section{Reprodutibilidade}\label{sec:reprodutibilidade}
+
+A reprodutibilidade é uma preocupação central deste trabalho. A \textit{pipeline} foi projetada para ser integralmente reproduzível por terceiros, sem dependências externas além de Python e Git.
+
+Cada etapa da \textit{pipeline} é implementada como um \textit{script} Python independente, com interface de linha de comando documentada e artefatos de entrada/saída bem definidos. Isso permite que cada etapa seja executada, inspecionada e, se necessário, substituída de forma isolada. Os \textit{scripts} não dependem de \textit{frameworks} de orquestração, banco de dados ou serviços externos.
+
+O repositório do projeto contém os seguintes artefatos para reprodução: \textit{scripts} da \textit{pipeline} (\texttt{scripts/}), classificação do corpus (\texttt{data/processed/corpus\_classification.json}), dados de extração (\texttt{data/processed/migrations.json}), dados de co-evolução (\texttt{data/processed/coevolution.json}) e figuras geradas (\texttt{results/figures/}).
+
+A reprodução completa segue cinco passos: (1) clonar o repositório e instalar dependências; (2) clonar os 124 repositórios do corpus com \texttt{clone\_corpus.py}; (3) extrair operações com \texttt{extract\_migrations.py}; (4) analisar co-evolução com \texttt{analyze\_coevolution.py}; (5) gerar figuras com \texttt{generate\_figures.py}. O tempo total é de aproximadamente 90 minutos. Instruções detalhadas estão disponíveis no Apêndice~\ref{ap:reproducao}.
+
+A \textit{pipeline} é extensível a outros contextos: para aplicá-la a um corpus diferente ou a outro \textit{framework} com mecanismo de \textit{migrations} estruturado (como Ruby on Rails ou Laravel), basta adaptar o \textit{script} de mineração e a classificação de arquivos por camada. As etapas de correlação e cálculo de métricas são genéricas.
+
 
 % =============================================================================
 \chapter{Resultados}\label{chap:resultados}
 % =============================================================================
+
+Este capítulo apresenta os resultados obtidos pela aplicação da \textit{pipeline} ao corpus de 124 projetos. Os resultados demonstram a viabilidade da \textit{pipeline} proposta como instrumento de análise empírica de co-evolução schema-código e fornecem uma primeira caracterização quantitativa desse fenômeno no ecossistema Django. É importante ressaltar que os números refletem o estado dos repositórios no momento da coleta e estão sujeitos às limitações discutidas na Seção~\ref{sec:ameacas}. O valor principal reside na demonstração de que a \textit{pipeline} produz dados estruturados e interpretáveis que permitem responder às perguntas de pesquisa e que podem ser reproduzidos ou estendidos por trabalhos futuros.
 
 A análise processou 11.624 pares \textit{migration-commit} extraídos de 122 repositórios. Dos 124 repositórios do corpus, dois não produziram pares válidos. A diferença entre 12.173 arquivos de \textit{migration} identificados e os 11.624 pares analisados deve-se a \textit{migrations} cujo \textit{commit} de introdução não pôde ser determinado.
 
@@ -364,7 +378,9 @@ Este trabalho investigou empiricamente os padrões de co-evolução entre schema
 
 \section{Contribuições}
 
-O estudo revelou que co-evolução schema-código é a norma em Django (82,7\%, mediana 90,3\%), consideravelmente mais alto que em projetos genéricos \cite{vassiliadis2023}. A análise por camada mostrou que o impacto vai além das camadas clássicas, com \textit{other\_python} e \textit{test} dominando. A comparação entre grupos refutou a hipótese inicial: bibliotecas têm acoplamento mais forte (91,6\%) que aplicações (81,8\%).
+A contribuição principal deste trabalho é uma \textit{pipeline} completa, \textit{open-source} e reprodutível para mineração, extração e análise de co-evolução schema-código em projetos Django. A \textit{pipeline} executa em aproximadamente 90 minutos em uma máquina doméstica, sem dependências externas além de Python e Git, e produz artefatos intermediários em formato JSON que permitem inspeção, validação e extensão por terceiros (Seção~\ref{sec:reprodutibilidade}).
+
+Aplicando a \textit{pipeline} ao corpus de 124 projetos, o estudo produziu a primeira caracterização quantitativa de co-evolução schema-código no ecossistema Django: 82,7\% dos \textit{commits} com \textit{migration} também alteram código (mediana 90,3\%), consideravelmente mais alto que em projetos genéricos \cite{vassiliadis2023}. A análise por camada mostrou que o impacto vai além das camadas clássicas, com \textit{other\_python} e \textit{test} dominando. A comparação entre grupos refutou a hipótese inicial: bibliotecas têm acoplamento mais forte (91,6\%) que aplicações (81,8\%). Esses números são um \textit{snapshot} do corpus analisado; seu valor reside em demonstrar o tipo de análise que a \textit{pipeline} viabiliza.
 
 \section{Limitações}
 
@@ -380,5 +396,77 @@ Direções incluem: análise temporal do ratio ao longo do ciclo de vida, janela
 % =============================================================================
 
 \bibliography{refs}
+
+% =============================================================================
+% APÊNDICE
+% =============================================================================
+\begin{apendicesenv}
+
+\chapter{Guia de Reprodução}\label{ap:reproducao}
+
+Este apêndice detalha os passos necessários para reproduzir integralmente os resultados apresentados neste trabalho.
+
+\section{Pré-requisitos}
+
+\begin{itemize}
+  \item Python 3.10 ou superior
+  \item Git 2.25 ou superior (com suporte a \texttt{-{}-filter=blob:none})
+  \item Token de acesso pessoal do GitHub (apenas para a etapa de mineração)
+  \item Aproximadamente 7 GB de espaço em disco
+  \item Conexão com a internet
+\end{itemize}
+
+\section{Etapas de reprodução}
+
+\begin{enumerate}
+  \item \textbf{Clonar o repositório do projeto} e instalar dependências:
+  \begin{lstlisting}[language=bash,numbers=none]
+git clone https://github.com/gabrielrochass/tcc-schema-code-evolution.git
+cd tcc-schema-code-evolution
+pip install requests python-dotenv matplotlib
+  \end{lstlisting}
+
+  \item \textbf{Clonar os 124 repositórios do corpus} ($\sim$10 min):
+  \begin{lstlisting}[language=bash,numbers=none]
+python scripts/clone_corpus.py
+  \end{lstlisting}
+
+  \item \textbf{Extrair operações de \textit{migration}} via AST:
+  \begin{lstlisting}[language=bash,numbers=none]
+python scripts/extract_migrations.py data/repos/ --batch \
+    --output data/processed/migrations.json
+  \end{lstlisting}
+
+  \item \textbf{Analisar co-evolução} ($\sim$45 min):
+  \begin{lstlisting}[language=bash,numbers=none]
+python scripts/analyze_coevolution.py data/repos/ --batch \
+    --output data/processed/coevolution.json
+  \end{lstlisting}
+
+  \item \textbf{Gerar figuras}:
+  \begin{lstlisting}[language=bash,numbers=none]
+python scripts/generate_figures.py
+  \end{lstlisting}
+\end{enumerate}
+
+O tempo total de execução é de aproximadamente 90 minutos. Os artefatos intermediários (\texttt{migrations.json}, \texttt{coevolution.json}) são disponibilizados no repositório para verificação independente dos resultados sem necessidade de re-executar a \textit{pipeline}.
+
+\section{Verificação dos resultados}
+
+\begin{lstlisting}[language=Python,numbers=none,caption={Script de verificação dos resultados.}]
+import json
+with open('data/processed/coevolution.json') as f:
+    data = json.load(f)
+total = len(data)
+coupled = sum(1 for r in data if r['code_files_changed'] > 0)
+print(f'Pares: {total}')           # Esperado: ~11.624
+print(f'Co-evoluidos: {coupled}')   # Esperado: ~9.616 (82.7%)
+\end{lstlisting}
+
+\section{Estrutura dos artefatos}
+
+Cada entrada em \texttt{coevolution.json} contém: repositório, \textit{app} Django, nome da \textit{migration}, lista de operações (tipo, modelo, campo), SHA e data do \textit{commit}, total de arquivos no \textit{commit}, arquivos de código alterados, linhas adicionadas e removidas, \textit{churn} total e distribuição por camada arquitetural. Esse formato permite análises adicionais com ferramentas padrão (Python, \texttt{pandas}, \texttt{jq}).
+
+\end{apendicesenv}
 
 \end{document}
