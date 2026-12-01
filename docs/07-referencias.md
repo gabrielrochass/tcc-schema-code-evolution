@@ -24,4 +24,6 @@ QIU, D.; LI, B.; SU, Z. An empirical analysis of the co-evolution of schema and 
 
 RODDICK, J. F. Schema evolution in database systems: an annotated bibliography. **ACM SIGMOD Record**, New York, v. 21, n. 4, p. 35–40, 1992.
 
+STAR-RG. **django-smells:** Mining and analyzing Django repositories. 2021. Disponível em: https://github.com/STAR-RG/django-smells. Acesso em: 20 set. 2026.
+
 VASSILIADIS, P. *et al.* Joint source and schema evolution: insights from a study of 195 FOSS projects. *In*: INTERNATIONAL CONFERENCE ON EXTENDING DATABASE TECHNOLOGY (EDBT), 26., 2023, Ioannina. **Proceedings [...]**. OpenProceedings.org, 2023. p. 160–172.

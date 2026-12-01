@@ -2,7 +2,7 @@
 
 Este capítulo apresenta os resultados obtidos pela aplicação da pipeline de análise descrita na Seção 4 ao corpus de 124 projetos Django open-source. Os resultados demonstram a viabilidade da pipeline proposta como instrumento de análise empírica de co-evolução schema-código e fornecem uma primeira caracterização quantitativa desse fenômeno no ecossistema Django. É importante ressaltar que os números apresentados refletem o estado dos repositórios no momento da coleta e estão sujeitos às limitações discutidas na Seção 4.5 — em particular, a definição same-commit e a classificação heurística de camadas. O valor principal reside na demonstração de que a pipeline produz dados estruturados e interpretáveis que permitem responder às perguntas de pesquisa propostas e que podem ser reproduzidos ou estendidos por trabalhos futuros.
 
-A análise processou 11.624 pares migration-commit extraídos de 122 repositórios. Dos 124 repositórios do corpus, dois não produziram pares válidos devido a históricos Git incompatíveis com a extração. A diferença entre o total de 12.173 arquivos de migration identificados e os 11.624 pares analisados deve-se a migrations cujo commit de introdução não pôde ser determinado (migrations adicionadas via merge, squash ou importação de histórico externo). Os resultados são organizados pelas três perguntas de pesquisa.
+A análise processou 11.624 pares migration-commit extraídos de 122 repositórios. Dos 124 repositórios do corpus, dois não produziram pares válidos: `SectorLabs/django-postgres-extra` e `chenjigang4167/testhub_platform`. Ambos contêm arquivos no diretório `migrations/`, porém são operações customizadas (definições de partições e arquivos `__init__.py`), não migrations padrão do Django com a estrutura canônica `0001_*.py`. A diferença entre o total de 12.173 arquivos de migration identificados e os 11.624 pares analisados deve-se a migrations cujo commit de introdução não pôde ser determinado (migrations adicionadas via merge, squash ou importação de histórico externo). Os resultados são organizados pelas três perguntas de pesquisa.
 
 ---
 
@@ -134,7 +134,13 @@ O corpus original contém 86 aplicações e 38 bibliotecas (124 repositórios). 
 
 Contrariamente à hipótese inicial — de que bibliotecas apresentariam co-evolution ratio menor por terem código downstream em repositórios de terceiros — as bibliotecas apresentam ratio significativamente mais alto (91,6%) do que as aplicações (81,8%). A mediana per-repo confirma essa tendência: 94,4% para libs versus 89,4% para apps.
 
+A diferença é estatisticamente significativa: o teste Mann-Whitney U (unilateral, H₁: libs > apps) retornou U = 2.024,5 com p = 0,0058, rejeitando a hipótese nula a α = 0,01. O tamanho de efeito (rank-biserial r = -0,287) indica efeito pequeno a moderado.
+
 Essa descoberta pode ser explicada por dois fatores. Primeiro, bibliotecas Django tipicamente possuem escopo mais restrito e schemas menores, o que significa que cada mudança de schema tem maior probabilidade de afetar uma proporção significativa do código do repositório. Segundo, bibliotecas frequentemente incluem testes extensivos como parte do pacote — mudanças no schema quase sempre exigem atualização dos testes, que residem no próprio repositório.
+
+### 5.3.3 Correlação com tamanho do repositório
+
+A análise de correlação entre o co-evolution ratio e o número de migrations por repositório revela uma correlação negativa fraca mas estatisticamente significativa (Spearman ρ = -0,269, p = 0,0028). Repositórios maiores (com mais migrations) tendem a ter co-evolution ratio ligeiramente menor, possivelmente porque projetos de grande escala acumulam mais commits de migration isolados (refatorações de schema, squashes) que não envolvem mudanças no código da aplicação.
 
 ### 5.3.3 Diferenças na distribuição por camada
 
