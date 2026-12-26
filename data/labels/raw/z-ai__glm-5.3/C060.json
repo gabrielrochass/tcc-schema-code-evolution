@@ -1,0 +1,62 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C060",
+ "date": "2026-12-26T20:55:33+00:00",
+ "prompt_sha256": "8f9a88c83e1732e2dbd89a151012e0be3e1e8eb07bcaf91f70cea4dd964a1833",
+ "cost": 0.00192032,
+ "response": {
+  "id": "gen-1798318523-z6F12X2ibJPGYI7DsXWw",
+  "object": "chat.completion",
+  "created": 1798318523,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"patchwork/templates/patchwork/patch-list.html\", \"reason\": \"Todos os trechos adicionados são condicionados a `user.profile.show_ids`, o campo criado pela migration; sem o campo novo a coluna ID, o botão de copiar e a função copyToClipboard não funcionariam.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1534,
+   "completion_tokens": 81,
+   "total_tokens": 1615,
+   "cost": 0.00192032,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00192032,
+    "upstream_inference_prompt_cost": 0.00156392,
+    "upstream_inference_completions_cost": 0.0003564
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "patchwork/templates/patchwork/patch-list.html",
+    "reason": "Todos os trechos adicionados são condicionados a `user.profile.show_ids`, o campo criado pela migration; sem o campo novo a coluna ID, o botão de copiar e a função copyToClipboard não funcionariam."
+   }
+  ]
+ }
+}

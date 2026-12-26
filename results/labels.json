@@ -1,0 +1,2983 @@
+{
+ "status": "LLM labels only, not validated by a human",
+ "raters": [
+  "claude-opus-5.6__claude-code",
+  "mistralai__mistral-large-4-0",
+  "qwen__qwen4-max",
+  "z-ai__glm-5.3"
+ ],
+ "commits": 100,
+ "files": 195,
+ "overall": {
+  "n": 195,
+  "labels": {
+   "schema": 93,
+   "feature": 56,
+   "nao_relacionada": 16,
+   "mista": 15,
+   "sem_consenso": 14,
+   "incerta": 1
+  },
+  "decided": 191,
+  "schema_related_pct": 58.6,
+  "ci95": [
+   49.7,
+   67.6
+  ]
+ },
+ "by_layer": {
+  "view": {
+   "n": 70,
+   "labels": {
+    "schema": 36,
+    "feature": 20,
+    "nao_relacionada": 6,
+    "sem_consenso": 4,
+    "mista": 3,
+    "incerta": 1
+   },
+   "decided": 68,
+   "schema_related_pct": 58.8,
+   "ci95": [
+    47.1,
+    70.6
+   ]
+  },
+  "test": {
+   "n": 63,
+   "labels": {
+    "schema": 26,
+    "feature": 17,
+    "mista": 9,
+    "nao_relacionada": 6,
+    "sem_consenso": 5
+   },
+   "decided": 63,
+   "schema_related_pct": 57.1,
+   "ci95": [
+    44.4,
+    69.8
+   ]
+  },
+  "template": {
+   "n": 62,
+   "labels": {
+    "schema": 31,
+    "feature": 19,
+    "sem_consenso": 5,
+    "nao_relacionada": 4,
+    "mista": 3
+   },
+   "decided": 60,
+   "schema_related_pct": 60.0,
+   "ci95": [
+    48.3,
+    73.3
+   ]
+  }
+ },
+ "by_rater": {
+  "claude-opus-5.6__claude-code": {
+   "schema": 89,
+   "feature": 64,
+   "nao_relacionada": 21,
+   "mista": 19,
+   "incerta": 2
+  },
+  "mistralai__mistral-large-4-0": {
+   "schema": 102,
+   "feature": 62,
+   "mista": 15,
+   "nao_relacionada": 15,
+   "incerta": 1
+  },
+  "qwen__qwen4-max": {
+   "schema": 92,
+   "feature": 64,
+   "mista": 19,
+   "nao_relacionada": 19,
+   "incerta": 1
+  },
+  "z-ai__glm-5.3": {
+   "schema": 97,
+   "feature": 61,
+   "nao_relacionada": 23,
+   "mista": 14
+  }
+ },
+ "without_rater": {
+  "claude-opus-5.6__claude-code": {
+   "n": 195,
+   "labels": {
+    "schema": 96,
+    "feature": 61,
+    "nao_relacionada": 20,
+    "mista": 16,
+    "incerta": 1,
+    "sem_consenso": 1
+   },
+   "decided": 195,
+   "schema_related_pct": 57.9,
+   "ci95": [
+    49.0,
+    67.0
+   ]
+  },
+  "mistralai__mistral-large-4-0": {
+   "n": 195,
+   "labels": {
+    "schema": 95,
+    "feature": 61,
+    "nao_relacionada": 20,
+    "mista": 18,
+    "incerta": 1
+   },
+   "decided": 195,
+   "schema_related_pct": 57.9,
+   "ci95": [
+    49.0,
+    66.5
+   ]
+  },
+  "qwen__qwen4-max": {
+   "n": 195,
+   "labels": {
+    "schema": 98,
+    "feature": 59,
+    "nao_relacionada": 20,
+    "mista": 16,
+    "incerta": 1,
+    "sem_consenso": 1
+   },
+   "decided": 195,
+   "schema_related_pct": 59.0,
+   "ci95": [
+    50.0,
+    67.6
+   ]
+  },
+  "z-ai__glm-5.3": {
+   "n": 195,
+   "labels": {
+    "schema": 95,
+    "feature": 63,
+    "mista": 20,
+    "nao_relacionada": 16,
+    "incerta": 1
+   },
+   "decided": 194,
+   "schema_related_pct": 59.3,
+   "ci95": [
+    50.3,
+    67.8
+   ]
+  }
+ },
+ "alpha": 0.761,
+ "alpha_binary": 0.898,
+ "unanimous_pct": 71.8,
+ "pairwise": {
+  "claude-opus-5.6__claude-code x mistralai__mistral-large-4-0": {
+   "n": 195,
+   "raw": 0.821,
+   "kappa": 0.72,
+   "ac1": 0.786,
+   "binary_n": 193,
+   "binary_raw": 0.938,
+   "binary_kappa": 0.873,
+   "binary_ac1": 0.879
+  },
+  "claude-opus-5.6__claude-code x qwen__qwen4-max": {
+   "n": 195,
+   "raw": 0.856,
+   "kappa": 0.781,
+   "ac1": 0.828,
+   "binary_n": 193,
+   "binary_raw": 0.948,
+   "binary_kappa": 0.895,
+   "binary_ac1": 0.898
+  },
+  "claude-opus-5.6__claude-code x z-ai__glm-5.3": {
+   "n": 195,
+   "raw": 0.826,
+   "kappa": 0.732,
+   "ac1": 0.792,
+   "binary_n": 193,
+   "binary_raw": 0.938,
+   "binary_kappa": 0.874,
+   "binary_ac1": 0.878
+  },
+  "mistralai__mistral-large-4-0 x qwen__qwen4-max": {
+   "n": 195,
+   "raw": 0.851,
+   "kappa": 0.765,
+   "ac1": 0.823,
+   "binary_n": 194,
+   "binary_raw": 0.948,
+   "binary_kappa": 0.894,
+   "binary_ac1": 0.9
+  },
+  "mistralai__mistral-large-4-0 x z-ai__glm-5.3": {
+   "n": 195,
+   "raw": 0.856,
+   "kappa": 0.771,
+   "ac1": 0.83,
+   "binary_n": 194,
+   "binary_raw": 0.959,
+   "binary_kappa": 0.915,
+   "binary_ac1": 0.92
+  },
+  "qwen__qwen4-max x z-ai__glm-5.3": {
+   "n": 195,
+   "raw": 0.867,
+   "kappa": 0.793,
+   "ac1": 0.841,
+   "binary_n": 194,
+   "binary_raw": 0.969,
+   "binary_kappa": 0.937,
+   "binary_ac1": 0.939
+  }
+ },
+ "mentions_schema": {
+  "True": {
+   "n": 112,
+   "mentions_pct": 75.9
+  },
+  "False": {
+   "n": 79,
+   "mentions_pct": 20.3
+  }
+ },
+ "items": [
+  {
+   "commit": "C001",
+   "path": "osmchadjango/changeset/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C001",
+   "path": "osmchadjango/roulette_integration/tests/test_models.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C002",
+   "path": "kitsune/products/tests/test_sync_product_versions.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C003",
+   "path": "calaccess_raw/templates/calaccess_raw/updatecalaccessrawdata.txt",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C004",
+   "path": "vehicles/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C005",
+   "path": "network-api/networkapi/wagtailpages/tests/customblocks/test_blog_cta_card_block.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C005",
+   "path": "network-api/networkapi/wagtailpages/templates/wagtailpages/blocks/blog_cta_card_with_text_block.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C006",
+   "path": "OpenBench/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C006",
+   "path": "Templates/OpenBench/workload.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C007",
+   "path": "horilla_crm/contacts/api/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C007",
+   "path": "horilla/contrib/mail/templates/email_suggestions.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C008",
+   "path": "tests/test_settings.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C009",
+   "path": "user/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C009",
+   "path": "templates/index.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C010",
+   "path": "froide/publicbody/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C011",
+   "path": "src/apps/api/views/competitions.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C011",
+   "path": "src/apps/competitions/tests/unpacker_test_data.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C012",
+   "path": "tests/unit/challenges/test_views.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C012",
+   "path": "frontend/src/views/web/challenge/leaderboard.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C013",
+   "path": "communications/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C013",
+   "path": "communications/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C013",
+   "path": "templates/profile/user-profile.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C014",
+   "path": "src/tests/test_auth.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C015",
+   "path": "promgen/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C015",
+   "path": "promgen/tests/notification/test_user_email.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C015",
+   "path": "promgen/templates/promgen/service_action_button_group.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C016",
+   "path": "fragdenstaat_de/fds_events/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C016",
+   "path": "fragdenstaat_de/fds_events/templates/fds_events/event_item.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C017",
+   "path": "tests/tasks.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C018",
+   "path": "modoboa/imap_migration/api/v1/viewsets.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C018",
+   "path": "test_project/test_project/settings.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C018",
+   "path": "modoboa/core/commands/templates/settings.py.tpl",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C019",
+   "path": "fias/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C020",
+   "path": "viewflow/workflow/flow/views/update.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C020",
+   "path": "tests/forms/test_forms_renderers.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "sem_consenso",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C020",
+   "path": "viewflow/templates/viewflow/workflow/task_detail.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C021",
+   "path": "apps/rss_feeds/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "incerta",
+    "mistralai__mistral-large-4-0": "incerta",
+    "qwen__qwen4-max": "incerta",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "incerta",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C021",
+   "path": "apps/discover/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "sem_consenso",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C021",
+   "path": "docker/haproxy/haproxy.consul.cfg.j2",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C022",
+   "path": "saas/views/billing.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C022",
+   "path": "saas/templates/saas/billing/coupons.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C023",
+   "path": "test_app/tests/oauth2_provider/views/test_application.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C024",
+   "path": "kobo/apps/languages/tests/test_services.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C024",
+   "path": "kobo/apps/languages/templates/admin/languages_import.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C025",
+   "path": "forms/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C025",
+   "path": "content_manager/tests/test_views.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "sem_consenso",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C025",
+   "path": "forms/templates/forms/form_page_landing.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C026",
+   "path": "homepage/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C026",
+   "path": "homepage/tests/test_category_order.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C026",
+   "path": "templates/homepage/index.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C027",
+   "path": "pmaweb/templates/themes.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C028",
+   "path": "lms/djangoapps/instructor/views/api.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C028",
+   "path": "lms/djangoapps/instructor_task/tests/test_api.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C029",
+   "path": "biostar/accounts/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C029",
+   "path": "biostar/forum/tests/test_spam.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C029",
+   "path": "biostar/accounts/templates/accounts/view_logs.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C030",
+   "path": "example_project/articles/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C030",
+   "path": "example_project/articles/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C030",
+   "path": "example_project/articles/templates/articles/article_list.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C031",
+   "path": "notifications/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C032",
+   "path": "dfirtrack_main/tests/system/test_system_models.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C033",
+   "path": "game/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C033",
+   "path": "game/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C033",
+   "path": "game/templates/game/puzzle_list.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C034",
+   "path": "apps/knowledge/views/termbase.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C035",
+   "path": "rssant_api/views/story.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C035",
+   "path": "tests/feedlib/test_parser.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "sem_consenso",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C036",
+   "path": "ietf/meeting/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C036",
+   "path": "ietf/meeting/tests_views.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C036",
+   "path": "ietf/templates/meeting/proceedings_attendees_table.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C037",
+   "path": "apps/accounts/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C037",
+   "path": "templates/workspaces/detail.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C038",
+   "path": "tests/test_app/tests/test_database.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C038",
+   "path": "src/reactpy_django/templates/reactpy/component.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C039",
+   "path": "server/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C039",
+   "path": "server/templates/server/approve.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C040",
+   "path": "hordak/views/statement_import.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C040",
+   "path": "hordak/tests/forms/test_statement_import.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C040",
+   "path": "hordak/templates/hordak/statement_import/import_create.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C041",
+   "path": "blog/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C041",
+   "path": "blog/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C041",
+   "path": "templates/blog/tags/article_info_highlight.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C042",
+   "path": "nextcloudappstore/api/v1/tests/test_release_importer.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C042",
+   "path": "nextcloudappstore/core/templates/app/upload.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C043",
+   "path": "sample/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C043",
+   "path": "sample/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C043",
+   "path": "model_clone/templates/admin/change_form_object_tools.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C044",
+   "path": "src/true_coders/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C044",
+   "path": "src/clist/tests_resource_activity.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "sem_consenso",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C044",
+   "path": "src/templates/resources.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C045",
+   "path": "cl/alerts/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C045",
+   "path": "cl/alerts/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C045",
+   "path": "cl/users/templates/includes/old_alerts_report_webhook_dummy_curl.txt",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C046",
+   "path": "helpdesk/views/staff.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C046",
+   "path": "helpdesk/templates/helpdesk/report_index.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C047",
+   "path": "tests/crm/test_lead_conversion.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C048",
+   "path": "godmode/views/main.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C048",
+   "path": "posts/tests/test_moderation.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C048",
+   "path": "templates/posts/widgets/moderation_message.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C049",
+   "path": "utils/captcha/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C049",
+   "path": "account/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C050",
+   "path": "django_ledger/views/mixins.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C050",
+   "path": "django_ledger/tests/base.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C050",
+   "path": "django_ledger/templates/django_ledger/code_of_accounts/coa_update.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C051",
+   "path": "cfgov/v1/jinja2/v1/includes/molecules/print-button.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C052",
+   "path": "koalixcrm/auth/oidc_views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C052",
+   "path": "koalixcrm/core/tests/test_grant_service_account_command.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C053",
+   "path": "filer/server/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C053",
+   "path": "tests/test_server_backends.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C054",
+   "path": "main/views/general.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C054",
+   "path": "main/templates/partials/footer_blog.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C055",
+   "path": "exercise/staff_views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C055",
+   "path": "exercise/templates/exercise/staff/_submissions_table.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "sem_consenso",
+   "binary": null,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C056",
+   "path": "apps/monitor/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C056",
+   "path": "apps/monitor/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C056",
+   "path": "apps/blog/templates/blog/tags/navbar.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C057",
+   "path": "django_celery_beat/templates/admin/djcelery/change_periodictask_form.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C058",
+   "path": "fastrunner/views/run_all_auto_case.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C059",
+   "path": "core/test_weekly_monthly.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C059",
+   "path": "templates/cpanel/scripts/_form_sidebar.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C060",
+   "path": "patchwork/templates/patchwork/patch-list.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C061",
+   "path": "pydis_site/apps/api/viewsets/bot/aoc_completionist_block.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C062",
+   "path": "backend/leads/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C062",
+   "path": "backend/leads/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C063",
+   "path": "polaris/polaris/deposit/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C063",
+   "path": "polaris/polaris/templates/deposit/form.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C064",
+   "path": "members/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C064",
+   "path": "members/test_models.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C064",
+   "path": "djangoproject/templates/members/developermember_list.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C065",
+   "path": "src/require2fa/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C065",
+   "path": "src/myapp/tests/test_2fa_middleware.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C066",
+   "path": "invoicing/templates/invoicing/formatters/html.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C067",
+   "path": "machina/apps/forum/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C068",
+   "path": "tests/test_abstracts.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C068",
+   "path": "example/orders/templates/home.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C069",
+   "path": "admin_interface/templates/admin/base_site.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C070",
+   "path": "schedule/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C071",
+   "path": "music_publisher/tests/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C072",
+   "path": "tests/core/conftest.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C072",
+   "path": "templates/includes/_main_sponsors.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C073",
+   "path": "django_airavata/apps/auth/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "sem_consenso",
+   "binary": null,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C074",
+   "path": "tcms/testruns/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C074",
+   "path": "tcms/core/contrib/linkreference/tests.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C074",
+   "path": "tcms/templates/run/get.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C075",
+   "path": "students/views/classroom.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C075",
+   "path": "students/templates/students/contact/contact_template.txt",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C076",
+   "path": "silver/api/views/plan_views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C077",
+   "path": "tests/test_migrations.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C078",
+   "path": "explorer/templates/explorer/preview_pane.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C079",
+   "path": "accounts/views/email_preferences.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C079",
+   "path": "accounts/tests_email_preferences.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C080",
+   "path": "onadata/apps/viewer/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C080",
+   "path": "onadata/apps/api/tests/viewsets/test_attachment_viewset.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C081",
+   "path": "djangosige/apps/fiscal/views/processador_nf.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "sem_consenso",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C081",
+   "path": "djangosige/tests/test_settings.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C081",
+   "path": "djangosige/templates/fiscal/nota_fiscal/nota_fiscal_form.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "sem_consenso",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C082",
+   "path": "bom/views/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C082",
+   "path": "bom/third_party_apis/test_apis.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C082",
+   "path": "bom/templates/bom/settings.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C083",
+   "path": "wafer/talks/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C083",
+   "path": "wafer/talks/tests/test_talk_type.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C084",
+   "path": "seed/views/v3/organizations.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C084",
+   "path": "seed/tests/test_audit_template.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C084",
+   "path": "seed/static/seed/partials/organization_settings.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C085",
+   "path": "apps/api/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C086",
+   "path": "cms/tests/test_page.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C087",
+   "path": "shynet/analytics/views/ingress.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C087",
+   "path": "shynet/dashboard/templates/dashboard/includes/service_form.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "sem_consenso",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C088",
+   "path": "bookwyrm/views/imports/manually_review.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C088",
+   "path": "bookwyrm/templates/import/manual_review.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C089",
+   "path": "django_multitenant/tests/models.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C090",
+   "path": "pghistory/tests/test_core.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "incerta",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C090",
+   "path": "pghistory/admin/templates/admin/change_list_object_tools.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C091",
+   "path": "api_v2/views/condition.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C091",
+   "path": "api_v2/tests/responses/TestObjects.test_wish_example.received.json",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "nao_relacionada",
+    "mistralai__mistral-large-4-0": "nao_relacionada",
+    "qwen__qwen4-max": "nao_relacionada",
+    "z-ai__glm-5.3": "nao_relacionada"
+   },
+   "vote": "nao_relacionada",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C092",
+   "path": "bookmarks/views/bookmarks.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "sem_consenso",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C092",
+   "path": "bookmarks/tests/test_bookmarks_api.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C092",
+   "path": "bookmarks/templates/bookmarks/search.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C093",
+   "path": "src/olympia/stats/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C093",
+   "path": "src/olympia/devhub/tests/test_views_edit.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C093",
+   "path": "src/olympia/stats/templates/stats/stats.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "sem_consenso",
+   "binary": true,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C094",
+   "path": "foundation/organisation/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C094",
+   "path": "foundation/organisation/tests/test_cms_plugins.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C094",
+   "path": "foundation/organisation/templates/search/organisation/networkgroup.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C095",
+   "path": "pgtrigger/tests/models.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C096",
+   "path": "allauth/account/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C096",
+   "path": "allauth/templates/account/email_confirm.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C097",
+   "path": "common/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C097",
+   "path": "templates/base.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "sem_consenso",
+   "binary": null,
+   "mentions_schema": false
+  },
+  {
+   "commit": "C098",
+   "path": "contentcuration/contentcuration/viewsets/community_library_submission.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C098",
+   "path": "contentcuration/contentcuration/tests/viewsets/test_community_library_submission.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C099",
+   "path": "tubesync/sync/tests/test_frontend.py",
+   "layer": "test",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "mista",
+    "z-ai__glm-5.3": "mista"
+   },
+   "vote": "mista",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C099",
+   "path": "tubesync/sync/templates/sync/source.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "schema",
+    "mistralai__mistral-large-4-0": "schema",
+    "qwen__qwen4-max": "schema",
+    "z-ai__glm-5.3": "schema"
+   },
+   "vote": "schema",
+   "binary": true,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C100",
+   "path": "articles/views.py",
+   "layer": "view",
+   "labels": {
+    "claude-opus-5.6__claude-code": "mista",
+    "mistralai__mistral-large-4-0": "mista",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "sem_consenso",
+   "binary": null,
+   "mentions_schema": true
+  },
+  {
+   "commit": "C100",
+   "path": "articles/templates/articles/detail.html",
+   "layer": "template",
+   "labels": {
+    "claude-opus-5.6__claude-code": "feature",
+    "mistralai__mistral-large-4-0": "feature",
+    "qwen__qwen4-max": "feature",
+    "z-ai__glm-5.3": "feature"
+   },
+   "vote": "feature",
+   "binary": false,
+   "mentions_schema": true
+  }
+ ]
+}

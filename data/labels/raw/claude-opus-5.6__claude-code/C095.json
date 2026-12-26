@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C095",
+ "date": "2026-12-26",
+ "prompt_sha256": "dbc606118fa170d07897df3a0a57932fb095c4f1ad978548503d1036592da8ae",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "pgtrigger/tests/models.py",
+    "reason": "Adiciona `old_field` e `new_field` a `LogEntry`, e o novo trigger com `Referencing` insere justamente nessas colunas; o restante é formatação.",
+    "label": "schema"
+   }
+  ]
+ }
+}

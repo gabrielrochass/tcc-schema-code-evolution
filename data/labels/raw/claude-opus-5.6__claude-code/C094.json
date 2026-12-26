@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C094",
+ "date": "2026-12-26",
+ "prompt_sha256": "ac27ca4577a5e479f4ae47a523a1ef43214e5fca8e42649d07ba2ee33b1932ff",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "foundation/organisation/views.py",
+    "reason": "Retira do CSV as colunas e leituras de `wiki_url`, `youtube_url` e `gplus_url`, os campos removidos pela migration.",
+    "label": "schema"
+   },
+   {
+    "path": "foundation/organisation/tests/test_cms_plugins.py",
+    "reason": "Remove o argumento `youtube_url` da criação de `NetworkGroup`, que falharia após a remoção do campo.",
+    "label": "schema"
+   },
+   {
+    "path": "foundation/organisation/templates/search/organisation/networkgroup.html",
+    "reason": "Remove o bloco que exibia `object.youtube_url`, campo excluído pela migration.",
+    "label": "schema"
+   }
+  ]
+ }
+}

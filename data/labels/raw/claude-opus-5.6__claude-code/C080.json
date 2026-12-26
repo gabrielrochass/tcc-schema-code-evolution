@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C080",
+ "date": "2026-12-26",
+ "prompt_sha256": "cd59ddcd02ed813229e45208241fc447ff1141ba256d4831fe2d536ae9fbbecd",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "onadata/apps/viewer/views.py",
+    "reason": "A verificação troca attachment.replaced_at por attachment.deleted_at, o campo que substituiu o anterior no schema.",
+    "label": "schema"
+   },
+   {
+    "path": "onadata/apps/api/tests/viewsets/test_attachment_viewset.py",
+    "reason": "O filtro deleted_at__isnull=False depende do campo novo, mas test_storage_counters_still_accurate_on_hard_delete testa a correção da subtração dupla nos contadores, que faria sentido também com o campo antigo.",
+    "label": "mista"
+   }
+  ]
+ }
+}

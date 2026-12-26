@@ -1,0 +1,70 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C008",
+ "date": "2026-12-26T20:51:04+00:00",
+ "prompt_sha256": "e777c9ce8b37e4b5208fdcd17f2e62c6f4f57606a2859ebf4c0b82f1c85b5fb2",
+ "cost": 0.005345175,
+ "response": {
+  "id": "gen-1798318246-uRMHrbcXwwEp85Emm08i",
+  "object": "chat.completion",
+  "created": 1798318246,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"tests/test_settings.py\", \"reason\": \"A troca de `TestModel` por `ExampleModel` (import, `apps.get_model(\\\"tests\\\", \\\"ExampleModel\\\")`, `\\\"baz.examplemodel\\\"`) depende do modelo criado pela migration 0001_initial; já a remoção do import `set_setting`/`get_document_model` e do teste `test_get_document_model` é limpeza de testes de funções da API, independente do schema.\", \"label\": \"mista\"}]}",
+     "refusal": null,
+     "reasoning": "The migration creates ExampleModel in tests app (replacing TestModel presumably). The test_settings.py changes rename TestModel -> ExampleModel, which is the model created by the migration. So depends on schema (new model). Also removal of get_document_model test and set_setting import — those relate to removed functions in settings.py, not schema. Hmm, that's a separate part: removing test_get_document_model and set_setting import — those are unrelated to schema (function removals). That would make it \"mista\".\n\nBut wait, the models diff only shows removal of SearchQuery.execute deprecated method. The settings.py isn't in changed files list... Actually files changed list doesn't include elasticsearch_django/settings.py. So get_document_model removal... the import removed but function maybe still exists. Hmm, the diff removes import of get_document_model and set_setting and removes test_get_document_model. Since settings.py isn't changed, this is test cleanup — arguably unrelated. But it's part of \"fix failing tests\".\n\nThe main renaming depends on the new ExampleModel created by migration → schema. The removal of test_get_document_model is a separate relevant chunk not depending on schema → mista.\n\nHmm, but is it \"relevant\"? Removing a test for a function is a relevant change. It doesn't depend on schema. So mista seems right. However one could argue that test_get_document_model used TestModel and instead of renaming they deleted it — but that's a choice; it could have been renamed. It's independent of schema.\n\nActually careful: get_document_model may have been removed in an earlier commit; the tests were failing. The commit \"Fix failing tests\" — removing tests for nonexistent functions. That's a fix not dependent on schema. So mista.\n\nI'll go with mista.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The migration creates ExampleModel in tests app (replacing TestModel presumably). The test_settings.py changes rename TestModel -> ExampleModel, which is the model created by the migration. So depends on schema (new model). Also removal of get_document_model test and set_setting import — those relate to removed functions in settings.py, not schema. Hmm, that's a separate part: removing test_get_document_model and set_setting import — those are unrelated to schema (function removals). That would make it \"mista\".\n\nBut wait, the models diff only shows removal of SearchQuery.execute deprecated method. The settings.py isn't in changed files list... Actually files changed list doesn't include elasticsearch_django/settings.py. So get_document_model removal... the import removed but function maybe still exists. Hmm, the diff removes import of get_document_model and set_setting and removes test_get_document_model. Since settings.py isn't changed, this is test cleanup — arguably unrelated. But it's part of \"fix failing tests\".\n\nThe main renaming depends on the new ExampleModel created by migration → schema. The removal of test_get_document_model is a separate relevant chunk not depending on schema → mista.\n\nHmm, but is it \"relevant\"? Removing a test for a function is a relevant change. It doesn't depend on schema. So mista seems right. However one could argue that test_get_document_model used TestModel and instead of renaming they deleted it — but that's a choice; it could have been renamed. It's independent of schema.\n\nActually careful: get_document_model may have been removed in an earlier commit; the tests were failing. The commit \"Fix failing tests\" — removing tests for nonexistent functions. That's a fix not dependent on schema. So mista.\n\nI'll go with mista.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2314,
+   "completion_tokens": 479,
+   "total_tokens": 2793,
+   "cost": 0.005345175,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.005345175,
+    "upstream_inference_prompt_cost": 0.00329745,
+    "upstream_inference_completions_cost": 0.002047725
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 368,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "tests/test_settings.py",
+    "reason": "A troca de `TestModel` por `ExampleModel` (import, `apps.get_model(\"tests\", \"ExampleModel\")`, `\"baz.examplemodel\"`) depende do modelo criado pela migration 0001_initial; já a remoção do import `set_setting`/`get_document_model` e do teste `test_get_document_model` é limpeza de testes de funções da API, independente do schema.",
+    "label": "mista"
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C048",
+ "date": "2026-12-26T20:54:29+00:00",
+ "prompt_sha256": "5f7615c0b1fdd7e35ebf49d3ff86240e01eb28d2ac109511c8c0c168dc8a4607",
+ "cost": 0.00519892,
+ "response": {
+  "id": "gen-1798318455-sbemEXeCxgyL3BslIJhi",
+  "object": "chat.completion",
+  "created": 1798318455,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"feature\", \"path\": \"godmode/views/main.py\", \"reason\": \"A view chama o novo método `record_moderator_decision`, que é lógica de negócio em models.py; a migration apenas renomeia uma chave JSON e a view funcionaria igual sem ela.\"}, {\"label\": \"schema\", \"path\": \"posts/tests/test_moderation.py\", \"reason\": \"O teste executa diretamente o SQL e o reverse_sql da migration 0043 e valida o efeito do renome de 'user' para 'moderator'; sem a migration não existiria nada a testar.\"}, {\"label\": \"mista\", \"path\": \"templates/posts/widgets/moderation_message.html\", \"reason\": \"As trocas de `moderation_data.user` por `moderation_data.moderator` dependem diretamente do renome da migration; a nova condição `post.moderation_status == \\\"rejected\\\"` é uma correção de exibição independente do schema.\"}]}",
+     "refusal": null,
+     "reasoning": "- godmode/views/main.py: uses record_moderator_decision, which is a new model method, not schema change. Migration only renames JSON key. View change is business logic — doesn't depend on schema rename. Actually record_moderator_decision writes \"moderator\" key... but the schema change is a data migration, not field change. The view works regardless of migration. → feature.\n- posts/tests/test_moderation.py: tests the migration SQL directly → schema.\n- template: uses moderation_data.moderator key, depends on renamed key → schema (data migration effect). The added moderation_status check is arguably independent, but minor. Both lines depend on moderator key for the middle. The status check is a fix, not schema-dependent. Hmm — mixed? The status check would work without schema change. Rule: at least one schema-dependent and one relevant non-dependent chunk. The `moderation_status == \"rejected\"` check is independent logic (a fix). I'd say mista.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "- godmode/views/main.py: uses record_moderator_decision, which is a new model method, not schema change. Migration only renames JSON key. View change is business logic — doesn't depend on schema rename. Actually record_moderator_decision writes \"moderator\" key... but the schema change is a data migration, not field change. The view works regardless of migration. → feature.\n- posts/tests/test_moderation.py: tests the migration SQL directly → schema.\n- template: uses moderation_data.moderator key, depends on renamed key → schema (data migration effect). The added moderation_status check is arguably independent, but minor. Both lines depend on moderator key for the middle. The status check is a fix, not schema-dependent. Hmm — mixed? The status check would work without schema change. Rule: at least one schema-dependent and one relevant non-dependent chunk. The `moderation_status == \"rejected\"` check is independent logic (a fix). I'd say mista.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2801,
+   "completion_tokens": 423,
+   "total_tokens": 3224,
+   "cost": 0.00519892,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00519892,
+    "upstream_inference_prompt_cost": 0.00333772,
+    "upstream_inference_completions_cost": 0.0018612
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 203,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "feature",
+    "path": "godmode/views/main.py",
+    "reason": "A view chama o novo método `record_moderator_decision`, que é lógica de negócio em models.py; a migration apenas renomeia uma chave JSON e a view funcionaria igual sem ela."
+   },
+   {
+    "label": "schema",
+    "path": "posts/tests/test_moderation.py",
+    "reason": "O teste executa diretamente o SQL e o reverse_sql da migration 0043 e valida o efeito do renome de 'user' para 'moderator'; sem a migration não existiria nada a testar."
+   },
+   {
+    "label": "mista",
+    "path": "templates/posts/widgets/moderation_message.html",
+    "reason": "As trocas de `moderation_data.user` por `moderation_data.moderator` dependem diretamente do renome da migration; a nova condição `post.moderation_status == \"rejected\"` é uma correção de exibição independente do schema."
+   }
+  ]
+ }
+}

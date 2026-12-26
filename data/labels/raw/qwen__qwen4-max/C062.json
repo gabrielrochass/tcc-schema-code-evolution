@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C062",
+ "date": "2026-12-26T20:55:42+00:00",
+ "prompt_sha256": "36f8c2f06213ddfc7ab01f257b23f87b8cbbc801ef4bb35feb2b8b9097ea9587",
+ "cost": 0.00433998,
+ "response": {
+  "id": "gen-1798318529-UfWllTU60uOhhfyyQEO5",
+  "object": "chat.completion",
+  "created": 1798318529,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"backend/leads/views.py\", \"reason\": \"Todo o trecho adicionado é o `BlockedDomainViewSet` com `queryset = BlockedDomain.objects.all()` e o import do novo modelo/serializer, que só existem por causa do CreateModel BlockedDomain da migration.\", \"label\": \"schema\"}, {\"path\": \"backend/leads/tests.py\", \"reason\": \"Os dois testes novos criam e consultam `BlockedDomain.objects.create(...)`/`get(...)` e o endpoint /blocked-domains/, dependendo diretamente da tabela criada pela migration; a normalização verificada é do campo novo.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "Both files depend on BlockedDomain model created by migration. views.py: entirely new viewset for BlockedDomain — schema. tests.py: tests create BlockedDomain objects — schema. Both schema.\n\nCould argue tests normalization is business rule, but depends on model existing. Label schema for both.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Both files depend on BlockedDomain model created by migration. views.py: entirely new viewset for BlockedDomain — schema. tests.py: tests create BlockedDomain objects — schema. Both schema.\n\nCould argue tests normalization is business rule, but depends on model existing. Label schema for both.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2947,
+   "completion_tokens": 195,
+   "total_tokens": 3142,
+   "cost": 0.00433998,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00433998,
+    "upstream_inference_prompt_cost": 0.003506355,
+    "upstream_inference_completions_cost": 0.000833625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 58,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "backend/leads/views.py",
+    "reason": "Todo o trecho adicionado é o `BlockedDomainViewSet` com `queryset = BlockedDomain.objects.all()` e o import do novo modelo/serializer, que só existem por causa do CreateModel BlockedDomain da migration.",
+    "label": "schema"
+   },
+   {
+    "path": "backend/leads/tests.py",
+    "reason": "Os dois testes novos criam e consultam `BlockedDomain.objects.create(...)`/`get(...)` e o endpoint /blocked-domains/, dependendo diretamente da tabela criada pela migration; a normalização verificada é do campo novo.",
+    "label": "schema"
+   }
+  ]
+ }
+}

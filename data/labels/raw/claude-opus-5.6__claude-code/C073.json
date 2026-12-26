@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C073",
+ "date": "2026-12-26",
+ "prompt_sha256": "3670bba591c68b24b241ef6bd546c4486b9c425253d36bfdfdeae5fb0435a4d4",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "django_airavata/apps/auth/views.py",
+    "reason": "A view passa idp_alias a authenticate() para que o backend grave as informações do IDP em IDPUserInfo, cujo campo idp_alias foi criado na migration; sem a tabela, o argumento não teria finalidade.",
+    "label": "schema"
+   }
+  ]
+ }
+}

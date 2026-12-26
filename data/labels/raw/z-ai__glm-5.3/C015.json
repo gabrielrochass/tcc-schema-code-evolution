@@ -1,0 +1,80 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C015",
+ "date": "2026-12-26T20:51:33+00:00",
+ "prompt_sha256": "af4ed57e459fafd8302772005edfac3afdbaada3650cb15512791afe3205c76a",
+ "cost": 0.00346112,
+ "response": {
+  "id": "gen-1798318282-lHVWNAyN3YLs2RvnRLUz",
+  "object": "chat.completion",
+  "created": 1798318282,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"promgen/views.py\", \"reason\": \"As consultas de Sender mudam de value=username para value=str(user.pk), refletindo diretamente o novo formato de dado estabelecido pela migration de dados.\"}, {\"label\": \"schema\", \"path\": \"promgen/tests/notification/test_user_email.py\", \"reason\": \"Os testes criam NotificationUser com value=pk (e '0' para usuário inexistente), testando o novo formato de valor exigido pela migration.\"}, {\"label\": \"schema\", \"path\": \"promgen/templates/promgen/service_action_button_group.html\", \"reason\": \"O campo hidden de inscrição passa a enviar request.user.pk em vez de username, compatível com o novo formato de value do Sender migrado.\"}]}",
+     "refusal": null,
+     "reasoning": "All three depend on sender value being pk instead of username — schema (data migration).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "All three depend on sender value being pk instead of username — schema (data migration).",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2292,
+   "completion_tokens": 190,
+   "total_tokens": 2482,
+   "cost": 0.00346112,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00346112,
+    "upstream_inference_prompt_cost": 0.00262512,
+    "upstream_inference_completions_cost": 0.000836
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 17,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "promgen/views.py",
+    "reason": "As consultas de Sender mudam de value=username para value=str(user.pk), refletindo diretamente o novo formato de dado estabelecido pela migration de dados."
+   },
+   {
+    "label": "schema",
+    "path": "promgen/tests/notification/test_user_email.py",
+    "reason": "Os testes criam NotificationUser com value=pk (e '0' para usuário inexistente), testando o novo formato de valor exigido pela migration."
+   },
+   {
+    "label": "schema",
+    "path": "promgen/templates/promgen/service_action_button_group.html",
+    "reason": "O campo hidden de inscrição passa a enviar request.user.pk em vez de username, compatível com o novo formato de value do Sender migrado."
+   }
+  ]
+ }
+}

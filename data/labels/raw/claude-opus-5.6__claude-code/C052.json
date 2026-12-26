@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C052",
+ "date": "2026-12-26",
+ "prompt_sha256": "7eed8924d0be50243e7aad329438e18aec6f6ef18bf1381d4c9d0789a71f36e1",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "koalixcrm/auth/oidc_views.py",
+    "reason": "Repassa a claim 'iss' para a checagem de emissor da sincronização de grupos, que procura o emissor no modelo novo OidcTenant; sem ele a linha perde a finalidade.",
+    "label": "schema"
+   },
+   {
+    "path": "koalixcrm/core/tests/test_grant_service_account_command.py",
+    "reason": "Testa o comando que cria e revoga registros de ServiceAccountGrant, modelo criado pela migration.",
+    "label": "schema"
+   }
+  ]
+ }
+}

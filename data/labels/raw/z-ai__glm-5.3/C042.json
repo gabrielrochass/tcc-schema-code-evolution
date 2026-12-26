@@ -1,0 +1,67 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C042",
+ "date": "2026-12-26T20:53:59+00:00",
+ "prompt_sha256": "7423904e0fb46c1574097cbdde3b1bfee6d4ddf6d9067a094b19ce94214b4d63",
+ "cost": 0.00302212,
+ "response": {
+  "id": "gen-1798318428-P4HPImU8kcgBU270w7BQ",
+  "object": "chat.completion",
+  "created": 1798318428,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"nextcloudappstore/api/v1/tests/test_release_importer.py\", \"reason\": \"O teste adiciona uma asserção sobre release.signature_digest, campo criado pela migration 0018; sem o novo campo, a asserção falharia.\"}, {\"label\": \"feature\", \"path\": \"nextcloudappstore/core/templates/app/upload.html\", \"reason\": \"Apenas remove 'SHA512' do texto explicativo, tornando o texto genérico; não usa, valida nem exibe o campo signature_digest criado no schema.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2167,
+   "completion_tokens": 130,
+   "total_tokens": 2297,
+   "cost": 0.00302212,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00302212,
+    "upstream_inference_prompt_cost": 0.00245012,
+    "upstream_inference_completions_cost": 0.000572
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "nextcloudappstore/api/v1/tests/test_release_importer.py",
+    "reason": "O teste adiciona uma asserção sobre release.signature_digest, campo criado pela migration 0018; sem o novo campo, a asserção falharia."
+   },
+   {
+    "label": "feature",
+    "path": "nextcloudappstore/core/templates/app/upload.html",
+    "reason": "Apenas remove 'SHA512' do texto explicativo, tornando o texto genérico; não usa, valida nem exibe o campo signature_digest criado no schema."
+   }
+  ]
+ }
+}

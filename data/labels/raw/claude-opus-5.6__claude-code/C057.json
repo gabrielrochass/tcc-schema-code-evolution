@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C057",
+ "date": "2026-12-26",
+ "prompt_sha256": "69566b32fd01f5667cc32eb404258fd307649cd05a7516a0f7e2aac927ad749f",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "django_celery_beat/templates/admin/djcelery/change_periodictask_form.html",
+    "reason": "Mostra a descrição legível dos crontabs a partir de readable_crontabs; a migration só altera o help_text de day_of_week, do qual o template não depende.",
+    "label": "feature"
+   }
+  ]
+ }
+}

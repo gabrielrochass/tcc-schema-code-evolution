@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C086",
+ "date": "2026-12-26T20:57:50+00:00",
+ "prompt_sha256": "63c620533417684ab766e3890c8ff3711ffe8ae7153c140f7e1eb7e135d55aee",
+ "cost": 0.00641512,
+ "response": {
+  "id": "gen-1798318660-GNYVFBzSHTguKnfUxnfx",
+  "object": "chat.completion",
+  "created": 1798318660,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"cms/tests/test_page.py\", \"reason\": \"Os testes foram reescritos para esperar IntegrityError ao duplicar slugs e um novo teste (parent/child same slug) valida o comportamento permitido — ambos dependem diretamente do novo UniqueConstraint (page, language) adicionado pela migration 0041.\"}]}",
+     "refusal": null,
+     "reasoning": "Tests now expect IntegrityError from the new UniqueConstraint; also new test parent-child same slug (allowed by new constraint). All depend on schema change.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Tests now expect IntegrityError from the new UniqueConstraint; also new test parent-child same slug (allowed by new constraint). All depend on schema change.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4644,
+   "completion_tokens": 113,
+   "total_tokens": 4757,
+   "cost": 0.00641512,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00641512,
+    "upstream_inference_prompt_cost": 0.00591792,
+    "upstream_inference_completions_cost": 0.0004972
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 30,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "cms/tests/test_page.py",
+    "reason": "Os testes foram reescritos para esperar IntegrityError ao duplicar slugs e um novo teste (parent/child same slug) valida o comportamento permitido — ambos dependem diretamente do novo UniqueConstraint (page, language) adicionado pela migration 0041."
+   }
+  ]
+ }
+}

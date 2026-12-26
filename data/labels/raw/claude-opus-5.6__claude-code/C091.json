@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C091",
+ "date": "2026-12-26",
+ "prompt_sha256": "a51b2ca935e1a5b06785b493c3bdadce5126e15d8be3325471100fe519bcee9a",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "api_v2/views/condition.py",
+    "reason": "Cria `ConditionConceptFilterSet` e `ConditionConceptViewSet` sobre o modelo `ConditionConcept`, criado pela migration.",
+    "label": "schema"
+   },
+   {
+    "path": "api_v2/tests/responses/TestObjects.test_wish_example.received.json",
+    "reason": "Remove um arquivo `.received.json` gerado por teste da magia Wish, sem relação com `ConditionConcept`.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

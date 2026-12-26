@@ -33,7 +33,9 @@ MODELS = {
 }
 TAGS = ["schema", "feature", "mista", "nao_relacionada", "incerta"]
 LIMITS = {"migration": 5000, "model": 8000, "target": 14000}
-PARAMS = {"temperature": 0, "seed": 2026, "max_tokens": 6000}
+# max_tokens was 6000 in the main run. Two commits (C055, C092) used it all up
+# reasoning with Mistral, twice, and were asked again with 16000.
+PARAMS = {"temperature": 0, "seed": 2026, "max_tokens": 16000}
 SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["files"],
     "properties": {"files": {"type": "array", "items": {
@@ -120,7 +122,7 @@ def main():
     p.add_argument("--prompts", type=Path)
     a = p.parse_args()
     sample = json.loads((LABELS / "sample.json").read_text(encoding="utf-8"))[:a.limit]
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(12) as pool:
         prompts = dict(zip([c["id"] for c in sample], pool.map(build_prompt, sample)))
     if a.prompts:
         a.prompts.mkdir(parents=True, exist_ok=True)
@@ -170,7 +172,7 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(12) as pool:
         list(pool.map(job, [(m, c) for c in sample for m in MODELS]))
     print(f"spent so far: US$ {state['spent']:.4f}; not completed: {state['failed']}")
     return 1 if state["failed"] else 0

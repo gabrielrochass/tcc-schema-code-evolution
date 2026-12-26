@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C076",
+ "date": "2026-12-26",
+ "prompt_sha256": "fbc50d26c01400c976871d0579f1317ff58f74a497344bf2d4b6c6a40c90ede1",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "silver/api/views/plan_views.py",
+    "reason": "O prefetch_related('metered_features') em Plan reduz consultas, objetivo do commit, mas usa uma relação já existente e não o related_name billing_logs alterado na migration.",
+    "label": "feature"
+   }
+  ]
+ }
+}

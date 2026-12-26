@@ -1,0 +1,72 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C018",
+ "date": "2026-12-26T20:51:52+00:00",
+ "prompt_sha256": "f3daca48ea178321f0d68f1942cd506a2ff3e7675cb61700231f18b397c22026",
+ "cost": 0.00269352,
+ "response": {
+  "id": "gen-1798318300-oNnDtV2gJ17QAVi0rIlo",
+  "object": "chat.completion",
+  "created": 1798318300,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"nao_relacionada\", \"path\": \"modoboa/imap_migration/api/v1/viewsets.py\", \"reason\": \"Adiciona GetThrottleViewsetMixin aos viewsets de imap_migration, relacionado à funcionalidade de throttles do commit; não depende da alteração de AutoField do dmarc nem do rename_app.\"}, {\"label\": \"feature\", \"path\": \"test_project/test_project/settings.py\", \"reason\": \"Adiciona 'django_rename_app' ao INSTALLED_APPS, parte da mesma tarefa de rename de app, mas não usa nada criado pela migration de dmarc.\"}, {\"label\": \"feature\", \"path\": \"modoboa/core/commands/templates/settings.py.tpl\", \"reason\": \"Mesma mudança (registro de django_rename_app) no template de settings gerado; integração com o rename de app, sem dependência da alteração de schema em si.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1706,
+   "completion_tokens": 202,
+   "total_tokens": 1908,
+   "cost": 0.00269352,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00269352,
+    "upstream_inference_prompt_cost": 0.00180472,
+    "upstream_inference_completions_cost": 0.0008888
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "nao_relacionada",
+    "path": "modoboa/imap_migration/api/v1/viewsets.py",
+    "reason": "Adiciona GetThrottleViewsetMixin aos viewsets de imap_migration, relacionado à funcionalidade de throttles do commit; não depende da alteração de AutoField do dmarc nem do rename_app."
+   },
+   {
+    "label": "feature",
+    "path": "test_project/test_project/settings.py",
+    "reason": "Adiciona 'django_rename_app' ao INSTALLED_APPS, parte da mesma tarefa de rename de app, mas não usa nada criado pela migration de dmarc."
+   },
+   {
+    "label": "feature",
+    "path": "modoboa/core/commands/templates/settings.py.tpl",
+    "reason": "Mesma mudança (registro de django_rename_app) no template de settings gerado; integração com o rename de app, sem dependência da alteração de schema em si."
+   }
+  ]
+ }
+}

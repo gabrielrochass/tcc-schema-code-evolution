@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C062",
+ "date": "2026-12-26",
+ "prompt_sha256": "36f8c2f06213ddfc7ab01f257b23f87b8cbbc801ef4bb35feb2b8b9097ea9587",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "backend/leads/views.py",
+    "reason": "O arquivo só ganha o BlockedDomainViewSet, cujo queryset consulta o modelo BlockedDomain criado pela migration.",
+    "label": "schema"
+   },
+   {
+    "path": "backend/leads/tests.py",
+    "reason": "Os dois testes novos criam e consultam BlockedDomain e o endpoint dele, que só existem por causa da tabela nova.",
+    "label": "schema"
+   }
+  ]
+ }
+}

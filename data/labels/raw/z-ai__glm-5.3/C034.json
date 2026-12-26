@@ -1,0 +1,62 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C034",
+ "date": "2026-12-26T20:53:21+00:00",
+ "prompt_sha256": "40fc1e62c770d07a90b830ebf495949756821b1814b21bea3666ca0dbdc772d4",
+ "cost": 0.00552392,
+ "response": {
+  "id": "gen-1798318391-kIRnHEzDMPXLx5krE7Fn",
+  "object": "chat.completion",
+  "created": 1798318391,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"apps/knowledge/views/termbase.py\", \"reason\": \"Toda a view implementa CRUD sobre o modelo Termbase criado pela migration; os endpoints como Operate.delete/edit usam termbase_id e TermbaseSerializers, que só existem por causa da tabela termbase. Sem o schema, nada aqui funcionaria.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4086,
+   "completion_tokens": 88,
+   "total_tokens": 4174,
+   "cost": 0.00552392,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00552392,
+    "upstream_inference_prompt_cost": 0.00513672,
+    "upstream_inference_completions_cost": 0.0003872
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "apps/knowledge/views/termbase.py",
+    "reason": "Toda a view implementa CRUD sobre o modelo Termbase criado pela migration; os endpoints como Operate.delete/edit usam termbase_id e TermbaseSerializers, que só existem por causa da tabela termbase. Sem o schema, nada aqui funcionaria."
+   }
+  ]
+ }
+}

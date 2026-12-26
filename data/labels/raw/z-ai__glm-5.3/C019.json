@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C019",
+ "date": "2026-12-26T20:51:54+00:00",
+ "prompt_sha256": "94237253253d535c156e9ed68374075e301713fa37f9b46da87af8bcaf1cebf4",
+ "cost": 0.00259412,
+ "response": {
+  "id": "gen-1798318304-zBelqrx8YminoQBF0mmb",
+  "object": "chat.completion",
+  "created": 1798318304,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"feature\", \"path\": \"fias/views.py\", \"reason\": \"A alteração apenas move a configuração de conexão Sphinx (hardcoded) para a constante FIAS_SEARCHD_CONNECTION em config.py; não usa, valida nem depende de nenhum modelo, campo ou índice criado pelas migrations.\"}]}",
+     "refusal": null,
+     "reasoning": "Refatoração de config de conexão sphinx, não depende do schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Refatoração de config de conexão sphinx, não depende do schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1987,
+   "completion_tokens": 90,
+   "total_tokens": 2077,
+   "cost": 0.00259412,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00259412,
+    "upstream_inference_prompt_cost": 0.00219812,
+    "upstream_inference_completions_cost": 0.000396
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "feature",
+    "path": "fias/views.py",
+    "reason": "A alteração apenas move a configuração de conexão Sphinx (hardcoded) para a constante FIAS_SEARCHD_CONNECTION em config.py; não usa, valida nem depende de nenhum modelo, campo ou índice criado pelas migrations."
+   }
+  ]
+ }
+}

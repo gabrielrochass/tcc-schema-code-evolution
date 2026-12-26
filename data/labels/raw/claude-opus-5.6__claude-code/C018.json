@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C018",
+ "date": "2026-12-26",
+ "prompt_sha256": "f3daca48ea178321f0d68f1942cd506a2ff3e7675cb61700231f18b397c22026",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "modoboa/imap_migration/api/v1/viewsets.py",
+    "reason": "Adiciona GetThrottleViewsetMixin aos viewsets, o controle de requisições citado no commit, sem relação com a alteração dos campos id do dmarc.",
+    "label": "feature"
+   },
+   {
+    "path": "test_project/test_project/settings.py",
+    "reason": "Registra 'django_rename_app' em INSTALLED_APPS, item citado no commit, que não depende da alteração dos campos id do dmarc.",
+    "label": "feature"
+   },
+   {
+    "path": "modoboa/core/commands/templates/settings.py.tpl",
+    "reason": "Inclui 'django_rename_app' no modelo de configuração, item citado no commit, que não depende da alteração dos campos id do dmarc.",
+    "label": "feature"
+   }
+  ]
+ }
+}

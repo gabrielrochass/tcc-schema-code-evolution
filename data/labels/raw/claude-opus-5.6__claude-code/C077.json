@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C077",
+ "date": "2026-12-26",
+ "prompt_sha256": "c904979b786f444a4fa86f3979076c175eb30a27680131a5485eeeb0aea7e327",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "tests/test_migrations.py",
+    "reason": "Os testes novos executam a migration 0021 e sua função repair_twitch_id_keys, verificando o id_key corrigido; a troca para leaf_nodes() também decorre da existência da nova migration.",
+    "label": "schema"
+   }
+  ]
+ }
+}

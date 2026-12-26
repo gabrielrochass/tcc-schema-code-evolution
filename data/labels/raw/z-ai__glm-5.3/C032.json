@@ -1,0 +1,62 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C032",
+ "date": "2026-12-26T20:53:15+00:00",
+ "prompt_sha256": "cffb10556fcdbae02c053bf43253d67e79630147ff8492667b4bc96b77654f19",
+ "cost": 0.00280452,
+ "response": {
+  "id": "gen-1798318385-nA4hVooScV3UjXleFZ2n",
+  "object": "chat.completion",
+  "created": 1798318385,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"dfirtrack_main/tests/system/test_system_models.py\", \"reason\": \"O novo teste verifica o verbose_name do campo system_assigned_to_user_id, criado pela migration 0024; sem o novo campo o teste falharia.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2219,
+   "completion_tokens": 64,
+   "total_tokens": 2283,
+   "cost": 0.00280452,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00280452,
+    "upstream_inference_prompt_cost": 0.00252292,
+    "upstream_inference_completions_cost": 0.0002816
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "dfirtrack_main/tests/system/test_system_models.py",
+    "reason": "O novo teste verifica o verbose_name do campo system_assigned_to_user_id, criado pela migration 0024; sem o novo campo o teste falharia."
+   }
+  ]
+ }
+}

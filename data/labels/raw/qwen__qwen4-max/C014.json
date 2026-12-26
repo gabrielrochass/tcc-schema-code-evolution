@@ -1,0 +1,70 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C014",
+ "date": "2026-12-26T20:51:29+00:00",
+ "prompt_sha256": "9ce9275f276e8104c567ce2bb120075e4b1a9fc354f8fccd672e1dbf48b41f28",
+ "cost": 0.0053808,
+ "response": {
+  "id": "gen-1798318274-oPvVgQBRW8r6PgzuOd3Y",
+  "object": "chat.completion",
+  "created": 1798318274,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"src/tests/test_auth.py\", \"reason\": \"As alterações removem os mocks de `sha1`/`random` e passam a verificar apenas `is_hex(uak.activation_key)` e a usar a chave real gerada, ou seja, dependem da troca do algoritmo (secrets + sha256) em `set_random_key_for_user`, não do `AlterField` de `max_length` 40→64; nenhuma asserção sobre tamanho ou sobre o campo em si foi adicionada.\", \"label\": \"feature\"}]}",
+     "refusal": null,
+     "reasoning": "The test changes are about switching from sha1+random to sha256+secrets — a business/security logic change, not schema. But the key length change to 64 is required to store sha256 hexdigest. Does the test depend on the schema change? The test asserts is_hex, not length. Without max_length=64, the key would be truncated in DB (SQLite doesn't enforce, but...). The test change itself is driven by the algorithm change, not the field length. So label \"feature\".\n\nHmm, but rule 2: indirect use counts. The test calls set_random_key_for_user whose result... exists regardless of field length. The activation_key field existed before. So the test would still work without the AlterField (well, on MySQL it'd truncate, but conceptually). The changes are removing sha1 mocks, checking hex — driven by hashing algorithm change, not max_length. So feature.\n\nSome might argue mista since keys[0].activation_key read from DB requires 64 length... but that's not the decisive change. I'll go feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The test changes are about switching from sha1+random to sha256+secrets — a business/security logic change, not schema. But the key length change to 64 is required to store sha256 hexdigest. Does the test depend on the schema change? The test asserts is_hex, not length. Without max_length=64, the key would be truncated in DB (SQLite doesn't enforce, but...). The test change itself is driven by the algorithm change, not the field length. So label \"feature\".\n\nHmm, but rule 2: indirect use counts. The test calls set_random_key_for_user whose result... exists regardless of field length. The activation_key field existed before. So the test would still work without the AlterField (well, on MySQL it'd truncate, but conceptually). The changes are removing sha1 mocks, checking hex — driven by hashing algorithm change, not max_length. So feature.\n\nSome might argue mista since keys[0].activation_key read from DB requires 64 length... but that's not the decisive change. I'll go feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2720,
+   "completion_tokens": 352,
+   "total_tokens": 3072,
+   "cost": 0.0053808,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0053808,
+    "upstream_inference_prompt_cost": 0.003876,
+    "upstream_inference_completions_cost": 0.0015048
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 228,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "src/tests/test_auth.py",
+    "reason": "As alterações removem os mocks de `sha1`/`random` e passam a verificar apenas `is_hex(uak.activation_key)` e a usar a chave real gerada, ou seja, dependem da troca do algoritmo (secrets + sha256) em `set_random_key_for_user`, não do `AlterField` de `max_length` 40→64; nenhuma asserção sobre tamanho ou sobre o campo em si foi adicionada.",
+    "label": "feature"
+   }
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C013",
+ "date": "2026-12-26",
+ "prompt_sha256": "e597d926fdd511b4a14b30bda530ada4d820f855b4a1541277fcb83844443807",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "communications/views.py",
+    "reason": "As views do chat consultam apenas Friend e User, que já existiam, e renderizam templates; não usam Room nem Message, criados pela migration.",
+    "label": "feature"
+   },
+   {
+    "path": "communications/tests.py",
+    "reason": "Arquivo padrão gerado pelo Django, só com import e comentário; não testa o schema nem o chat.",
+    "label": "nao_relacionada"
+   },
+   {
+    "path": "templates/profile/user-profile.html",
+    "reason": "Ajusta imagens de capa e perfil e textos da página de perfil, sem relação com Room, Message ou com o chat.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

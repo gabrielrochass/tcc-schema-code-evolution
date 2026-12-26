@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C066",
+ "date": "2026-12-26T20:55:57+00:00",
+ "prompt_sha256": "dc35348f4c6a0279f9ccd9af97bd50b4b79b8313ec2a9f0e5aa87920884608a6",
+ "cost": 0.00358292,
+ "response": {
+  "id": "gen-1798318547-jxKmmYjb7tS7HdQwfZIq",
+  "object": "chat.completion",
+  "created": 1798318547,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"invoicing/templates/invoicing/formatters/html.html\", \"reason\": \"O template adiciona a coluna {{ item.discount }} nos itens e remove a exibição de {{ invoice.discount }}/{{ invoice.discount_value }}, refletindo diretamente a movimentação do campo discount de Invoice para Item feita pela migration.\"}]}",
+     "refusal": null,
+     "reasoning": "Template shows new item.discount column, removed invoice.discount — depends on schema move.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Template shows new item.discount column, removed invoice.discount — depends on schema move.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2665,
+   "completion_tokens": 99,
+   "total_tokens": 2764,
+   "cost": 0.00358292,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00358292,
+    "upstream_inference_prompt_cost": 0.00314732,
+    "upstream_inference_completions_cost": 0.0004356
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "invoicing/templates/invoicing/formatters/html.html",
+    "reason": "O template adiciona a coluna {{ item.discount }} nos itens e remove a exibição de {{ invoice.discount }}/{{ invoice.discount_value }}, refletindo diretamente a movimentação do campo discount de Invoice para Item feita pela migration."
+   }
+  ]
+ }
+}

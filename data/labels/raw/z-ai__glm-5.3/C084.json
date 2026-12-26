@@ -1,0 +1,72 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C084",
+ "date": "2026-12-26T20:57:39+00:00",
+ "prompt_sha256": "aa6c6de5a8ee6a0d761cef3d716f04bb3eea7d8d573c06d24d9e78954e2ce222",
+ "cost": 0.00412632,
+ "response": {
+  "id": "gen-1798318648-OyQYCParEqChYx1o5FT7",
+  "object": "chat.completion",
+  "created": 1798318648,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"seed/views/v3/organizations.py\", \"reason\": \"Toda a alteração renomeia o campo audit_template_status_type para audit_template_status_types no dicionário da view e na atualização da organização, refletindo diretamente o RenameField da migration; sem a mudança de schema o código quebraria.\"}, {\"label\": \"schema\", \"path\": \"seed/tests/test_audit_template.py\", \"reason\": \"O teste passa a definir self.org.audit_template_status_types e a validação depende desse campo (renomeado/alargado para múltiplos status) existir; é uso direto do que a migration criou.\"}, {\"label\": \"schema\", \"path\": \"seed/static/seed/partials/organization_settings.html\", \"reason\": \"O template troca o select simples por um multi-select ligado a org.audit_template_status_types, exibindo e validando o campo alterado/renomeado pela migration; a UI depende do novo formato do campo.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2654,
+   "completion_tokens": 226,
+   "total_tokens": 2880,
+   "cost": 0.00412632,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00412632,
+    "upstream_inference_prompt_cost": 0.00313192,
+    "upstream_inference_completions_cost": 0.0009944
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "seed/views/v3/organizations.py",
+    "reason": "Toda a alteração renomeia o campo audit_template_status_type para audit_template_status_types no dicionário da view e na atualização da organização, refletindo diretamente o RenameField da migration; sem a mudança de schema o código quebraria."
+   },
+   {
+    "label": "schema",
+    "path": "seed/tests/test_audit_template.py",
+    "reason": "O teste passa a definir self.org.audit_template_status_types e a validação depende desse campo (renomeado/alargado para múltiplos status) existir; é uso direto do que a migration criou."
+   },
+   {
+    "label": "schema",
+    "path": "seed/static/seed/partials/organization_settings.html",
+    "reason": "O template troca o select simples por um multi-select ligado a org.audit_template_status_types, exibindo e validando o campo alterado/renomeado pela migration; a UI depende do novo formato do campo."
+   }
+  ]
+ }
+}

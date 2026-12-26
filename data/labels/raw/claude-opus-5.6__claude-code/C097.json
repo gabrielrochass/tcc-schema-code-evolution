@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C097",
+ "date": "2026-12-26",
+ "prompt_sha256": "f5211b9854d96a0fdfe467c5a3b46a557f18f7135e816e6a6b92764a805ba7a8",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "common/views.py",
+    "reason": "`SettingsView` pertence à tela de configurações, mas usa `model = Log` e a permissão `common.can_view_log`, sem depender do modelo novo `Settings`.",
+    "label": "feature"
+   },
+   {
+    "path": "templates/base.html",
+    "reason": "A detecção fica condicionada a `detect_webterminal_helper_is_installed`, chave que, pelo contexto do commit, vem do context processor que lê o novo modelo `Settings`.",
+    "label": "schema"
+   }
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C045",
+ "date": "2026-12-26",
+ "prompt_sha256": "4177cea5c7a1248823fd9fa48f1190d9a4f4c3f9154e80ffd7cfc591376831b6",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "cl/alerts/views.py",
+    "reason": "Troca update() por save() para atualizar date_created ao alternar o alerta; não depende da nova opção de event_type do webhook.",
+    "label": "feature"
+   },
+   {
+    "path": "cl/alerts/tests.py",
+    "reason": "Os testes de webhook usam WebhookEventType.OLD_DOCKET_ALERTS_REPORT, a opção nova do schema, mas os de date_created e do relatório de alertas antigos não dependem dela.",
+    "label": "mista"
+   },
+   {
+    "path": "cl/users/templates/includes/old_alerts_report_webhook_dummy_curl.txt",
+    "reason": "É o exemplo de envio do novo tipo de evento, com \"event_type\":4, valor que a migration acrescentou às opções; sem ele o exemplo não teria uso.",
+    "label": "schema"
+   }
+  ]
+ }
+}

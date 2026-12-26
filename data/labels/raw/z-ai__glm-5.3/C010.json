@@ -1,0 +1,62 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C010",
+ "date": "2026-12-26T20:51:09+00:00",
+ "prompt_sha256": "2f70b08b64861208d530e5e08b8f5af1bd90288d426339a17a21070b59279f79",
+ "cost": 0.00380612,
+ "response": {
+  "id": "gen-1798318259-crFA0bjyRwJhHkW5K9BE",
+  "object": "chat.completion",
+  "created": 1798318259,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"froide/publicbody/views.py\", \"reason\": \"A consulta muda para `FoiLaw.objects.translated(slug=slug)`, que só funciona porque os campos translatáveis (slug) foram movidos para a tabela de traduções pelo schema change; sem a migration, `translated()` e o slug traduzido não existiriam.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2859,
+   "completion_tokens": 88,
+   "total_tokens": 2947,
+   "cost": 0.00380612,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00380612,
+    "upstream_inference_prompt_cost": 0.00341892,
+    "upstream_inference_completions_cost": 0.0003872
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "froide/publicbody/views.py",
+    "reason": "A consulta muda para `FoiLaw.objects.translated(slug=slug)`, que só funciona porque os campos translatáveis (slug) foram movidos para a tabela de traduções pelo schema change; sem a migration, `translated()` e o slug traduzido não existiriam."
+   }
+  ]
+ }
+}

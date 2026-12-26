@@ -1,0 +1,75 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C012",
+ "date": "2026-12-26T20:51:20+00:00",
+ "prompt_sha256": "730e63ea791da49a198b23c659d9420431058b56d6c590a4623daf484f629268",
+ "cost": 0.00244372,
+ "response": {
+  "id": "gen-1798318269-P14YPt9I48rywoOFcisT",
+  "object": "chat.completion",
+  "created": 1798318269,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"tests/unit/challenges/test_views.py\", \"reason\": \"Os testes passam e verificam o novo campo leaderboard_decimal_precision (na criação do fixture e na resposta esperada da API), dependendo diretamente do campo adicionado pela migration.\"}, {\"label\": \"schema\", \"path\": \"frontend/src/views/web/challenge/leaderboard.html\", \"reason\": \"O template passa a exibir scores com challenge.selectedPhaseSplit.leaderboard_decimal_precision em vez do 2 fixo, usando o valor que só existe por causa do campo criado pela migration.\"}]}",
+     "refusal": null,
+     "reasoning": "Tests: uses new field — schema. Template: uses field from API — schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Tests: uses new field — schema. Template: uses field from API — schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1691,
+   "completion_tokens": 150,
+   "total_tokens": 1841,
+   "cost": 0.00244372,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00244372,
+    "upstream_inference_prompt_cost": 0.00178372,
+    "upstream_inference_completions_cost": 0.00066
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 17,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "tests/unit/challenges/test_views.py",
+    "reason": "Os testes passam e verificam o novo campo leaderboard_decimal_precision (na criação do fixture e na resposta esperada da API), dependendo diretamente do campo adicionado pela migration."
+   },
+   {
+    "label": "schema",
+    "path": "frontend/src/views/web/challenge/leaderboard.html",
+    "reason": "O template passa a exibir scores com challenge.selectedPhaseSplit.leaderboard_decimal_precision em vez do 2 fixo, usando o valor que só existe por causa do campo criado pela migration."
+   }
+  ]
+ }
+}

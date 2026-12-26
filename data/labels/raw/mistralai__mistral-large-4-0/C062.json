@@ -1,0 +1,75 @@
+{
+ "model": "mistralai/mistral-large-4-0",
+ "commit": "C062",
+ "date": "2026-12-26T20:55:52+00:00",
+ "prompt_sha256": "36f8c2f06213ddfc7ab01f257b23f87b8cbbc801ef4bb35feb2b8b9097ea9587",
+ "cost": 0.00434574,
+ "response": {
+  "id": "gen-1798318530-30K2prHl28t7wFXPPa0b",
+  "object": "chat.completion",
+  "created": 1798318530,
+  "model": "mistralai/mistral-large-4-0",
+  "provider": "Mistral",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"files\": [\n    {\n      \"path\": \"backend/leads/views.py\",\n      \"reason\": \"Toda a alteração relevante do arquivo — o novo BlockedDomainViewSet e os imports — depende do modelo BlockedDomain criado pela migration 0002; sem a mudança de schema, a viewset referenciaria um modelo inexistente.\",\n      \"label\": \"schema\"\n    },\n    {\n      \"path\": \"backend/leads/tests.py\",\n      \"reason\": \"Os testes adicionados criam e consultam objetos BlockedDomain via API e ORM, dependendo diretamente da tabela/modelo criado pela migration; se o schema fosse removido, esses testes falhariam por falta do modelo.\",\n      \"label\": \"schema\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": "The user wants me to label two files based on whether their changes are due to schema changes in the same commit.\n\n First, let's understand the commit: \"Add global unsubscribe domain blocklist\"\n The migrations show:\n 1. `campaigns/migrations/0007_alter_campaignlead_status.py` - adds 'SKIPPED' status to CampaignLead\n 2. `leads/migrations/0002_blockeddomain.py` - creates a new model `BlockedDomain` with fields: id, created_at, updated_at, domain, organization (FK)\n\n The models diff shows:\n - `campaigns/models.py`: adds 'SKIPPED' to status choices\n - `leads/models.py`: adds `BlockedDomain` model with domain field, validation logic, etc.\n\n Now analyzing the two files to label:\n\n 1. **backend/leads/views.py**:\n    - Adds import of `BlockedDomain` and `BlockedDomainSerializer`\n    - Adds `BlockedDomainViewSet` class that uses `BlockedDomain` model\n    - The viewset is entirely about the new `BlockedDomain` model created by the migration\n    - If the schema change (creating BlockedDomain table) were removed, this viewset would not work (it references BlockedDomain.objects)\n    - This is clearly dependent on the schema change\n    - Label: `schema`\n\n 2. **backend/leads/tests.py**:\n    - Adds import of `BlockedDomain`\n    - Adds two test methods:\n      - `test_blocked_domain_create_normalizes_domain_for_current_organization`: tests creating a BlockedDomain via API and checks normalization\n      - `test_blocked_domain_list_is_scoped_to_current_organization`: tests listing BlockedDomains scoped to organization\n    - These tests directly test the new `BlockedDomain` model created by the migration\n    - They use `BlockedDomain.objects.create()` and `BlockedDomain.objects.get()`\n    - If the schema change were removed, these tests would fail because the model/table wouldn't exist\n    - Label: `schema`\n\n Wait, let me double-check the rules:\n - Rule 2: \"Uso indireto conta como `schema`: um teste que chama uma função cujo resultado só existe por causa do campo novo depende do schema.\"\n - The tests here directly use the BlockedDomain model which was created by the migration. So definitely schema.\n\n Both files are entirely about the new BlockedDomain feature which is a schema change (new model/table).\n\n So:\n - backend/leads/views.py: schema\n - backend/leads/tests.py: schema\n\n Reasons:\n - views.py: The entire addition is the BlockedDomainViewSet which operates on the BlockedDomain model created by the migration; without the schema change, the viewset would reference a non-existent model.\n - tests.py: The new tests create and query BlockedDomain objects, directly depending on the new model/table created by the migration.\n\n Let me verify if there's any mixed content:\n - views.py: Only adds BlockedDomainViewSet and imports. No other changes. So pure schema.\n - tests.py: Only adds tests for BlockedDomain and the import. The existing tests remain unchanged. So the new content is all schema-related. Since the file has both old content (not shown in diff but implied) and new content, but the question asks about \"a mudança naquele arquivo\" (the change in that file). The diff shows only additions related to BlockedDomain. So the change is schema.\n\n Actually, looking at the diff for tests.py, it only shows additions at the end. The change in the file is the addition of BlockedDomain tests. So yes, schema.\n\n Final check:\n - Is there any part that doesn't depend on schema? No, both files' changes are entirely about the new BlockedDomain model.\n\n JSON format required:\n ```json\n {\n   \"files\": [\n     {\n       \"path\": \"backend/leads/views.py\",\n       \"reason\": \"...\",\n       \"label\": \"schema\"\n     },\n     {\n       \"path\": \"backend/leads/tests.py\",\n       \"reason\": \"...\",\n       \"label\": \"schema\"\n     }\n   ]\n }\n ```\n\n Reasons in Portuguese (since the prompt is in Portuguese):\n - views.py: \"A alteração adiciona o BlockedDomainViewSet que opera diretamente sobre o modelo BlockedDomain criado pela migration; sem a mudança de schema, a viewset referenciaria um modelo inexistente.\"\n - tests.py: \"Os novos testes criam e consultam objetos BlockedDomain, dependendo diretamente da tabela/modelo criado pela migration 0002_blockeddomain.\"\n\n Or more concise:\n - views.py: \"Toda a alteração relevante (novo BlockedDomainViewSet e imports) depende do modelo BlockedDomain criado pela migration.\"\n - tests.py: \"Os testes adicionados criam e validam BlockedDomain, dependendo diretamente do novo modelo/tabela do schema.\"\n\n Let's make sure about the label \"schema\" definition: \"Não. Toda a alteração relevante do arquivo usa, exibe, valida ou testa o que o schema criou, removeu ou alterou.\"\n\n Yes, both fit.\n\n One final check: could tests.py be \"mista\"? The file has existing tests (LeadIsolationAPITests) that are not shown in the diff but exist. However, the diff only shows the additions. The question asks about \"a mudança naquele arquivo\" (the change in that file). The change shown in the diff is only the BlockedDomain tests. So the change is schema. The existing content is not part of the change being evaluated.\n\n Similarly for views.py, the diff shows only the addition of BlockedDomainViewSet.\n\n So both are schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The user wants me to label two files based on whether their changes are due to schema changes in the same commit.\n\n First, let's understand the commit: \"Add global unsubscribe domain blocklist\"\n The migrations show:\n 1. `campaigns/migrations/0007_alter_campaignlead_status.py` - adds 'SKIPPED' status to CampaignLead\n 2. `leads/migrations/0002_blockeddomain.py` - creates a new model `BlockedDomain` with fields: id, created_at, updated_at, domain, organization (FK)\n\n The models diff shows:\n - `campaigns/models.py`: adds 'SKIPPED' to status choices\n - `leads/models.py`: adds `BlockedDomain` model with domain field, validation logic, etc.\n\n Now analyzing the two files to label:\n\n 1. **backend/leads/views.py**:\n    - Adds import of `BlockedDomain` and `BlockedDomainSerializer`\n    - Adds `BlockedDomainViewSet` class that uses `BlockedDomain` model\n    - The viewset is entirely about the new `BlockedDomain` model created by the migration\n    - If the schema change (creating BlockedDomain table) were removed, this viewset would not work (it references BlockedDomain.objects)\n    - This is clearly dependent on the schema change\n    - Label: `schema`\n\n 2. **backend/leads/tests.py**:\n    - Adds import of `BlockedDomain`\n    - Adds two test methods:\n      - `test_blocked_domain_create_normalizes_domain_for_current_organization`: tests creating a BlockedDomain via API and checks normalization\n      - `test_blocked_domain_list_is_scoped_to_current_organization`: tests listing BlockedDomains scoped to organization\n    - These tests directly test the new `BlockedDomain` model created by the migration\n    - They use `BlockedDomain.objects.create()` and `BlockedDomain.objects.get()`\n    - If the schema change were removed, these tests would fail because the model/table wouldn't exist\n    - Label: `schema`\n\n Wait, let me double-check the rules:\n - Rule 2: \"Uso indireto conta como `schema`: um teste que chama uma função cujo resultado só existe por causa do campo novo depende do schema.\"\n - The tests here directly use the BlockedDomain model which was created by the migration. So definitely schema.\n\n Both files are entirely about the new BlockedDomain feature which is a schema change (new model/table).\n\n So:\n - backend/leads/views.py: schema\n - backend/leads/tests.py: schema\n\n Reasons:\n - views.py: The entire addition is the BlockedDomainViewSet which operates on the BlockedDomain model created by the migration; without the schema change, the viewset would reference a non-existent model.\n - tests.py: The new tests create and query BlockedDomain objects, directly depending on the new model/table created by the migration.\n\n Let me verify if there's any mixed content:\n - views.py: Only adds BlockedDomainViewSet and imports. No other changes. So pure schema.\n - tests.py: Only adds tests for BlockedDomain and the import. The existing tests remain unchanged. So the new content is all schema-related. Since the file has both old content (not shown in diff but implied) and new content, but the question asks about \"a mudança naquele arquivo\" (the change in that file). The diff shows only additions related to BlockedDomain. So the change is schema.\n\n Actually, looking at the diff for tests.py, it only shows additions at the end. The change in the file is the addition of BlockedDomain tests. So yes, schema.\n\n Final check:\n - Is there any part that doesn't depend on schema? No, both files' changes are entirely about the new BlockedDomain model.\n\n JSON format required:\n ```json\n {\n   \"files\": [\n     {\n       \"path\": \"backend/leads/views.py\",\n       \"reason\": \"...\",\n       \"label\": \"schema\"\n     },\n     {\n       \"path\": \"backend/leads/tests.py\",\n       \"reason\": \"...\",\n       \"label\": \"schema\"\n     }\n   ]\n }\n ```\n\n Reasons in Portuguese (since the prompt is in Portuguese):\n - views.py: \"A alteração adiciona o BlockedDomainViewSet que opera diretamente sobre o modelo BlockedDomain criado pela migration; sem a mudança de schema, a viewset referenciaria um modelo inexistente.\"\n - tests.py: \"Os novos testes criam e consultam objetos BlockedDomain, dependendo diretamente da tabela/modelo criado pela migration 0002_blockeddomain.\"\n\n Or more concise:\n - views.py: \"Toda a alteração relevante (novo BlockedDomainViewSet e imports) depende do modelo BlockedDomain criado pela migration.\"\n - tests.py: \"Os testes adicionados criam e validam BlockedDomain, dependendo diretamente do novo modelo/tabela do schema.\"\n\n Let's make sure about the label \"schema\" definition: \"Não. Toda a alteração relevante do arquivo usa, exibe, valida ou testa o que o schema criou, removeu ou alterou.\"\n\n Yes, both fit.\n\n One final check: could tests.py be \"mista\"? The file has existing tests (LeadIsolationAPITests) that are not shown in the diff but exist. However, the diff only shows the additions. The question asks about \"a mudança naquele arquivo\" (the change in that file). The change shown in the diff is only the BlockedDomain tests. So the change is schema. The existing content is not part of the change being evaluated.\n\n Similarly for views.py, the diff shows only the addition of BlockedDomainViewSet.\n\n So both are schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2694,
+   "completion_tokens": 1325,
+   "total_tokens": 4019,
+   "cost": 0.00434574,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00434574,
+    "upstream_inference_prompt_cost": 0.00156324,
+    "upstream_inference_completions_cost": 0.0027825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1167,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "backend/leads/views.py",
+    "reason": "Toda a alteração relevante do arquivo — o novo BlockedDomainViewSet e os imports — depende do modelo BlockedDomain criado pela migration 0002; sem a mudança de schema, a viewset referenciaria um modelo inexistente.",
+    "label": "schema"
+   },
+   {
+    "path": "backend/leads/tests.py",
+    "reason": "Os testes adicionados criam e consultam objetos BlockedDomain via API e ORM, dependendo diretamente da tabela/modelo criado pela migration; se o schema fosse removido, esses testes falhariam por falta do modelo.",
+    "label": "schema"
+   }
+  ]
+ }
+}

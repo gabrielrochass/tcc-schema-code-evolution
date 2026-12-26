@@ -358,6 +358,152 @@
    "other": 3671
   }
  },
+ "min_migrations": {
+  "15": {
+   "n": 7114,
+   "with_code_pct": 88.6,
+   "beyond_model_pct": 75.7,
+   "downstream_pct": 67.6,
+   "spread_median": 5,
+   "spread_mean": 14.2,
+   "presence_pct": {
+    "model": 79.2,
+    "view": 33.1,
+    "template": 30.8,
+    "test": 40.2,
+    "admin": 22.2,
+    "serializer": 11.4,
+    "form": 12.0,
+    "url": 14.1,
+    "frontend": 15.2,
+    "locale": 2.8,
+    "other_python": 53.2,
+    "other": 22.4
+   },
+   "files": {
+    "model": 8771,
+    "view": 4848,
+    "template": 9554,
+    "test": 11716,
+    "admin": 2285,
+    "serializer": 1427,
+    "form": 1133,
+    "url": 1528,
+    "frontend": 15436,
+    "locale": 4210,
+    "other_python": 16529,
+    "other": 12007
+   }
+  },
+  "20": {
+   "n": 6945,
+   "with_code_pct": 88.5,
+   "beyond_model_pct": 75.4,
+   "downstream_pct": 67.5,
+   "spread_median": 5.0,
+   "spread_mean": 14.2,
+   "presence_pct": {
+    "model": 79.6,
+    "view": 33.3,
+    "template": 30.8,
+    "test": 40.0,
+    "admin": 22.3,
+    "serializer": 11.6,
+    "form": 12.0,
+    "url": 13.9,
+    "frontend": 15.2,
+    "locale": 2.9,
+    "other_python": 52.8,
+    "other": 21.5
+   },
+   "files": {
+    "model": 8611,
+    "view": 4748,
+    "template": 9214,
+    "test": 11311,
+    "admin": 2239,
+    "serializer": 1422,
+    "form": 1081,
+    "url": 1458,
+    "frontend": 15298,
+    "locale": 4209,
+    "other_python": 16058,
+    "other": 11630
+   }
+  },
+  "30": {
+   "n": 6580,
+   "with_code_pct": 88.4,
+   "beyond_model_pct": 75.4,
+   "downstream_pct": 67.7,
+   "spread_median": 5,
+   "spread_mean": 14.2,
+   "presence_pct": {
+    "model": 79.8,
+    "view": 33.7,
+    "template": 31.2,
+    "test": 39.6,
+    "admin": 22.5,
+    "serializer": 11.9,
+    "form": 11.9,
+    "url": 14.0,
+    "frontend": 15.5,
+    "locale": 2.9,
+    "other_python": 52.3,
+    "other": 20.6
+   },
+   "files": {
+    "model": 8217,
+    "view": 4567,
+    "template": 8822,
+    "test": 10584,
+    "admin": 2142,
+    "serializer": 1397,
+    "form": 1017,
+    "url": 1382,
+    "frontend": 14754,
+    "locale": 3813,
+    "other_python": 14971,
+    "other": 11078
+   }
+  },
+  "50": {
+   "n": 6081,
+   "with_code_pct": 88.6,
+   "beyond_model_pct": 75.4,
+   "downstream_pct": 67.8,
+   "spread_median": 5.0,
+   "spread_mean": 13.9,
+   "presence_pct": {
+    "model": 80.1,
+    "view": 33.8,
+    "template": 32.0,
+    "test": 40.6,
+    "admin": 22.1,
+    "serializer": 11.4,
+    "form": 12.2,
+    "url": 13.8,
+    "frontend": 15.9,
+    "locale": 2.6,
+    "other_python": 52.6,
+    "other": 19.9
+   },
+   "files": {
+    "model": 7491,
+    "view": 4221,
+    "template": 8259,
+    "test": 10009,
+    "admin": 1923,
+    "serializer": 1244,
+    "form": 914,
+    "url": 1245,
+    "frontend": 11595,
+    "locale": 3558,
+    "other_python": 13707,
+    "other": 10517
+   }
+  }
+ },
  "ci95": {
   "model": [
    76.0,

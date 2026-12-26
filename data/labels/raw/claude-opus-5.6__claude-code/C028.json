@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C028",
+ "date": "2026-12-26",
+ "prompt_sha256": "ea48512d0d576281f257429480074f6a4b96876833c90767e28096001af06238",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "lms/djangoapps/instructor/views/api.py",
+    "reason": "Só acompanha a renomeação de generate_certificates_for_all_students para generate_certificates_for_students. A chamada não depende da tabela nova.",
+    "label": "feature"
+   },
+   {
+    "path": "lms/djangoapps/instructor_task/tests/test_api.py",
+    "reason": "O trecho principal é test_certificate_generation_history, que consulta o novo modelo CertificateGenerationHistory. A renomeação da função chamada é ajuste trivial.",
+    "label": "schema"
+   }
+  ]
+ }
+}

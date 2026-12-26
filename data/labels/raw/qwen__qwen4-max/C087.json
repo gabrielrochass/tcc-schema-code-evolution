@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C087",
+ "date": "2026-12-26T20:57:56+00:00",
+ "prompt_sha256": "e645259f874b22d57ae7d5c6aac450329b584ef41dfe55db276f77732549c6c9",
+ "cost": 0.00366738,
+ "response": {
+  "id": "gen-1798318663-ShUvuRm1o7jnDZAQfKN7",
+  "object": "chat.completion",
+  "created": 1798318663,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"shynet/analytics/views/ingress.py\", \"reason\": \"O diff contém apenas reordenação do import `from django.http import Http404, HttpResponse, HttpResponseBadRequest` e uma linha em branco antes de `ValidateServiceOriginsMixin`; nenhuma lógica de exclusão de IPs aparece aqui.\", \"label\": \"nao_relacionada\"}, {\"path\": \"shynet/dashboard/templates/dashboard/includes/service_form.html\", \"reason\": \"A linha `{{form.ignored_ips|a17t}}` exibe o campo criado pela migration, mas o `{% if form.errors %}open{% endif %}` no `<details>` é um ajuste genérico de UX que funcionaria sem o campo novo.\", \"label\": \"mista\"}]}",
+     "refusal": null,
+     "reasoning": "ingress.py: only import reorder and blank line — formatting, nao_relacionada.\n\nTemplate: adds ignored_ips field (schema) plus {% if form.errors %}open{% endif %} — that's a relevant non-schema change? It's related to the feature (validation errors) but doesn't depend on schema; form.errors could exist for other fields. That's arguably feature-relevant independent change → mista. The open-on-errors is generic improvement, could be nao_relacionada but it's part of same feature (validation of IPs). Rule: mista requires at least one schema-dependent trecho and another relevant non-dependent. The form.errors open is relevant and independent → mista.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "ingress.py: only import reorder and blank line — formatting, nao_relacionada.\n\nTemplate: adds ignored_ips field (schema) plus {% if form.errors %}open{% endif %} — that's a relevant non-schema change? It's related to the feature (validation errors) but doesn't depend on schema; form.errors could exist for other fields. That's arguably feature-relevant independent change → mista. The open-on-errors is generic improvement, could be nao_relacionada but it's part of same feature (validation of IPs). Rule: mista requires at least one schema-dependent trecho and another relevant non-dependent. The form.errors open is relevant and independent → mista.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2148,
+   "completion_tokens": 304,
+   "total_tokens": 2452,
+   "cost": 0.00366738,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00366738,
+    "upstream_inference_prompt_cost": 0.00236778,
+    "upstream_inference_completions_cost": 0.0012996
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 141,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "shynet/analytics/views/ingress.py",
+    "reason": "O diff contém apenas reordenação do import `from django.http import Http404, HttpResponse, HttpResponseBadRequest` e uma linha em branco antes de `ValidateServiceOriginsMixin`; nenhuma lógica de exclusão de IPs aparece aqui.",
+    "label": "nao_relacionada"
+   },
+   {
+    "path": "shynet/dashboard/templates/dashboard/includes/service_form.html",
+    "reason": "A linha `{{form.ignored_ips|a17t}}` exibe o campo criado pela migration, mas o `{% if form.errors %}open{% endif %}` no `<details>` é um ajuste genérico de UX que funcionaria sem o campo novo.",
+    "label": "mista"
+   }
+  ]
+ }
+}

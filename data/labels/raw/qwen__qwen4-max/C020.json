@@ -1,0 +1,80 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C020",
+ "date": "2026-12-26T20:52:00+00:00",
+ "prompt_sha256": "c0ee775aca140bb8fb22303d4a75c4ec1ee84d2b10f32978b0d8aeda5691bcb5",
+ "cost": 0.005775525,
+ "response": {
+  "id": "gen-1798318305-RhsZldlpPPFj5T68dohW",
+  "object": "chat.completion",
+  "created": 1798318305,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"viewflow/workflow/flow/views/update.py\", \"reason\": \"O trecho novo apenas copia `form.cleaned_data[\\\"seed\\\"]` e `[\\\"artifact\\\"]` para o objeto; nada usa o related_name `subprocesses` criado pela migration (seed/artifact já existiam em 0013), funcionando igual sem o AlterField.\", \"label\": \"feature\"}, {\"path\": \"tests/forms/test_forms_renderers.py\", \"reason\": \"Os testes novos verificam renderização de campos ocultos e erros do FormLayout (`vf-form__hiddenfields`, `aria-invalid`, `clean_promocode`), sem qualquer relação com o related_name `subprocesses` alterado na migration.\", \"label\": \"feature\"}, {\"path\": \"viewflow/templates/viewflow/workflow/task_detail.html\", \"reason\": \"O bloco adicionado usa `{% with subprocesses=task.subprocesses.all %}`, que só existe porque a migration trocou `related_name=\\\"+\\\"` por `related_name=\\\"subprocesses\\\"`; sem ela o template quebraria.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "The migration only changes related_name from \"+\" to \"subprocesses\" on Process.parent_task.\n\nupdate.py: seed/artifact fields — those come from migration 0013 (previous), not this one. So feature (same commit functionality, sync changes) — depends on schema? The schema change here is only related_name. seed/artifact assignment doesn't depend on related_name. So feature. But could be nao_relacionada? It's part of the same commit's functionality (sync changes, seed/artifact). Label feature seems right.\n\ntest_forms_renderers.py: form renderer hidden fields — unrelated to schema; part of same commit's feature work (form renderer changes). feature.\n\ntask_detail.html: uses task.subprocesses.all — depends on related_name. schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The migration only changes related_name from \"+\" to \"subprocesses\" on Process.parent_task.\n\nupdate.py: seed/artifact fields — those come from migration 0013 (previous), not this one. So feature (same commit functionality, sync changes) — depends on schema? The schema change here is only related_name. seed/artifact assignment doesn't depend on related_name. So feature. But could be nao_relacionada? It's part of the same commit's functionality (sync changes, seed/artifact). Label feature seems right.\n\ntest_forms_renderers.py: form renderer hidden fields — unrelated to schema; part of same commit's feature work (form renderer changes). feature.\n\ntask_detail.html: uses task.subprocesses.all — depends on related_name. schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2862,
+   "completion_tokens": 397,
+   "total_tokens": 3259,
+   "cost": 0.005775525,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.005775525,
+    "upstream_inference_prompt_cost": 0.00407835,
+    "upstream_inference_completions_cost": 0.001697175
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 161,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "viewflow/workflow/flow/views/update.py",
+    "reason": "O trecho novo apenas copia `form.cleaned_data[\"seed\"]` e `[\"artifact\"]` para o objeto; nada usa o related_name `subprocesses` criado pela migration (seed/artifact já existiam em 0013), funcionando igual sem o AlterField.",
+    "label": "feature"
+   },
+   {
+    "path": "tests/forms/test_forms_renderers.py",
+    "reason": "Os testes novos verificam renderização de campos ocultos e erros do FormLayout (`vf-form__hiddenfields`, `aria-invalid`, `clean_promocode`), sem qualquer relação com o related_name `subprocesses` alterado na migration.",
+    "label": "feature"
+   },
+   {
+    "path": "viewflow/templates/viewflow/workflow/task_detail.html",
+    "reason": "O bloco adicionado usa `{% with subprocesses=task.subprocesses.all %}`, que só existe porque a migration trocou `related_name=\"+\"` por `related_name=\"subprocesses\"`; sem ela o template quebraria.",
+    "label": "schema"
+   }
+  ]
+ }
+}

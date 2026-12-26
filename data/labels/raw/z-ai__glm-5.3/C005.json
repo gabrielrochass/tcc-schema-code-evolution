@@ -1,0 +1,67 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C005",
+ "date": "2026-12-26T20:50:50+00:00",
+ "prompt_sha256": "44b8ffb23a948f0df939accf363eeeab2c7599f0ca85074b08234b04347b193a",
+ "cost": 0.00371832,
+ "response": {
+  "id": "gen-1798318239-ih3vDzR5wzDiitJjEuPO",
+  "object": "chat.completion",
+  "created": 1798318239,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"network-api/networkapi/wagtailpages/tests/customblocks/test_blog_cta_card_block.py\", \"reason\": \"Os testes exercitam diretamente o novo bloco BlogCTACardBlock (title, image, button) criado pela alteração do StreamField body na migration; sem o novo bloco a factory e os campos testados não existiriam.\"}, {\"label\": \"schema\", \"path\": \"network-api/networkapi/wagtailpages/templates/wagtailpages/blocks/blog_cta_card_with_text_block.html\", \"reason\": \"O template renderiza os campos do novo bloco blog_cta_card_with_text (value.card, value.paragraph, value.alignment) que só existem por causa da alteração do campo body definida na migration.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2526,
+   "completion_tokens": 174,
+   "total_tokens": 2700,
+   "cost": 0.00371832,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00371832,
+    "upstream_inference_prompt_cost": 0.00295272,
+    "upstream_inference_completions_cost": 0.0007656
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "network-api/networkapi/wagtailpages/tests/customblocks/test_blog_cta_card_block.py",
+    "reason": "Os testes exercitam diretamente o novo bloco BlogCTACardBlock (title, image, button) criado pela alteração do StreamField body na migration; sem o novo bloco a factory e os campos testados não existiriam."
+   },
+   {
+    "label": "schema",
+    "path": "network-api/networkapi/wagtailpages/templates/wagtailpages/blocks/blog_cta_card_with_text_block.html",
+    "reason": "O template renderiza os campos do novo bloco blog_cta_card_with_text (value.card, value.paragraph, value.alignment) que só existem por causa da alteração do campo body definida na migration."
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C047",
+ "date": "2026-12-26T20:54:23+00:00",
+ "prompt_sha256": "2357d1716221be3701298d983f70f5769eea4aa8b7c50b0c81d828cbf22ca6f2",
+ "cost": 0.00410812,
+ "response": {
+  "id": "gen-1798318452-JSmIM8RHG1DsrhI5ptgn",
+  "object": "chat.completion",
+  "created": 1798318452,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"tests/crm/test_lead_conversion.py\", \"reason\": \"O trecho relevante `data.pop('avatar', None)` existe porque o novo campo `avatar` (criado na migration 0011) passa a aparecer nos dados do formulário do Lead; os demais trechos são apenas reformatção de espaçamento/indentação.\"}]}",
+     "refusal": null,
+     "reasoning": "`data.pop('avatar', None)` — depends on the new avatar field appearing in the lead form; without the schema change, pop would be harmless but the change exists because of the field. The rest is formatting. Label: schema (the relevant hunk depends on avatar field).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "`data.pop('avatar', None)` — depends on the new avatar field appearing in the lead form; without the schema change, pop would be harmless but the change exists because of the field. The rest is formatting. Label: schema (the relevant hunk depends on avatar field).",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2905,
+   "completion_tokens": 142,
+   "total_tokens": 3047,
+   "cost": 0.00410812,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00410812,
+    "upstream_inference_prompt_cost": 0.00348332,
+    "upstream_inference_completions_cost": 0.0006248
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 57,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "tests/crm/test_lead_conversion.py",
+    "reason": "O trecho relevante `data.pop('avatar', None)` existe porque o novo campo `avatar` (criado na migration 0011) passa a aparecer nos dados do formulário do Lead; os demais trechos são apenas reformatção de espaçamento/indentação."
+   }
+  ]
+ }
+}

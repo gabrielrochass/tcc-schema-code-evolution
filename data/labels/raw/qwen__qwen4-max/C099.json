@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C099",
+ "date": "2026-12-26T20:59:16+00:00",
+ "prompt_sha256": "149daaf32b070be2c28d416fffa18b3a71c0d7b3249f156cefca14b3019e7c78",
+ "cost": 0.00568005,
+ "response": {
+  "id": "gen-1798318743-D59mmiliC73LDb5wM4rt",
+  "object": "chat.completion",
+  "created": 1798318743,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"tubesync/sync/tests/test_frontend.py\", \"reason\": \"Os payloads de formulário trocam 'prefer_audio_track' por 'audio_track', o que só funciona com o campo renomeado; porém o arquivo também traz limpezas de lint independentes (`url_path.removeprefix('/')`, `test_sources.values()`, `# noqa: DTZ001`) que fariam sentido sem a migration.\", \"label\": \"mista\"}, {\"path\": \"tubesync/sync/templates/sync/source.html\", \"reason\": \"A única alteração troca `{{ source.get_prefer_audio_track_display }}` por `{{ source.get_audio_track_display }}` (e o rótulo correspondente), accessor que só existe por causa do campo renomeado na migration.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "The test_frontend.py has schema-dependent renames ('prefer_audio_track' -> 'audio_track') plus unrelated lint refactors (removeprefix, .values(), noqa). Those lint changes are unrelated to schema and to the main functionality — refactor à parte. So label \"mista\"? Rules: mista = at least one trecho depends on schema and another relevant trecho that doesn't. The lint cleanups are unrelated refactoring — could be nao_relacionada portion, but mista covers \"outro trecho relevante que não depende\". Typically these mixed lint changes would make it mista. Rule 4 says trivial adjustments (imports, spaces) follow the label of the trecho that required them and don't make file mista. But removeprefix refactor and .values() and noqa are not required by the rename — they're separate lint cleanups, substantive-ish. I'd label mista.\n\nTemplate: purely rename display -> schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The test_frontend.py has schema-dependent renames ('prefer_audio_track' -> 'audio_track') plus unrelated lint refactors (removeprefix, .values(), noqa). Those lint changes are unrelated to schema and to the main functionality — refactor à parte. So label \"mista\"? Rules: mista = at least one trecho depends on schema and another relevant trecho that doesn't. The lint cleanups are unrelated refactoring — could be nao_relacionada portion, but mista covers \"outro trecho relevante que não depende\". Typically these mixed lint changes would make it mista. Rule 4 says trivial adjustments (imports, spaces) follow the label of the trecho that required them and don't make file mista. But removeprefix refactor and .values() and noqa are not required by the rename — they're separate lint cleanups, substantive-ish. I'd label mista.\n\nTemplate: purely rename display -> schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2906,
+   "completion_tokens": 360,
+   "total_tokens": 3266,
+   "cost": 0.00568005,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00568005,
+    "upstream_inference_prompt_cost": 0.00414105,
+    "upstream_inference_completions_cost": 0.001539
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 187,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "tubesync/sync/tests/test_frontend.py",
+    "reason": "Os payloads de formulário trocam 'prefer_audio_track' por 'audio_track', o que só funciona com o campo renomeado; porém o arquivo também traz limpezas de lint independentes (`url_path.removeprefix('/')`, `test_sources.values()`, `# noqa: DTZ001`) que fariam sentido sem a migration.",
+    "label": "mista"
+   },
+   {
+    "path": "tubesync/sync/templates/sync/source.html",
+    "reason": "A única alteração troca `{{ source.get_prefer_audio_track_display }}` por `{{ source.get_audio_track_display }}` (e o rótulo correspondente), accessor que só existe por causa do campo renomeado na migration.",
+    "label": "schema"
+   }
+  ]
+ }
+}

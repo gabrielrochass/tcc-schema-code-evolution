@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C099",
+ "date": "2026-12-26",
+ "prompt_sha256": "149daaf32b070be2c28d416fffa18b3a71c0d7b3249f156cefca14b3019e7c78",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "tubesync/sync/tests/test_frontend.py",
+    "reason": "A troca de `prefer_audio_track` por `audio_track` nos dados do formulário depende do schema, mas o uso de `removeprefix('/')` e `test_sources.values()` é refatoração à parte.",
+    "label": "mista"
+   },
+   {
+    "path": "tubesync/sync/templates/sync/source.html",
+    "reason": "Passa a usar `get_audio_track_display` e o rótulo `Audio track`, por causa do campo renomeado para `audio_track`.",
+    "label": "schema"
+   }
+  ]
+ }
+}

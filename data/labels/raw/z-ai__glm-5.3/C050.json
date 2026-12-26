@@ -1,0 +1,80 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C050",
+ "date": "2026-12-26T20:54:43+00:00",
+ "prompt_sha256": "f05f1825b7ca9724816491acca7f6d901a15732327bdcd9589f328e51e4e05c6",
+ "cost": 0.00634452,
+ "response": {
+  "id": "gen-1798318471-NgROE9k7pla5nSSqS4Uz",
+  "object": "chat.completion",
+  "created": 1798318471,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"feature\", \"path\": \"django_ledger/views/mixins.py\", \"reason\": \"O diff apenas adiciona get_authorized_entity_instance(), que expõe a entidade autorizada; não usa nem depende do campo active/locked do CoA alterado na migration.\"}, {\"label\": \"feature\", \"path\": \"django_ledger/tests/base.py\", \"reason\": \"Adiciona o helper create_entity_model() e reorganiza imports; nada referencia os campos active/locked do ChartOfAccountModel criados/removidos pela migration.\"}, {\"label\": \"feature\", \"path\": \"django_ledger/templates/django_ledger/code_of_accounts/coa_update.html\", \"reason\": \"O template é deletado porque foi substituído/movido (nova versão em chart_of_accounts/), parte da reorganização da UI de CoA; não depende do campo active nem da remoção de locked.\"}]}",
+     "refusal": null,
+     "reasoning": "mixins.py: new helper method, no schema dependency → feature.\n\nbase.py: new create_entity_model helper, plus import reorder. Not schema-dependent → feature.\n\ncoa_update.html deletion: template moved to chart_of_accounts/... related to CoA admin UI rework, not schema (locked→active field not in template) → feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "mixins.py: new helper method, no schema dependency → feature.\n\nbase.py: new create_entity_model helper, plus import reorder. Not schema-dependent → feature.\n\ncoa_update.html deletion: template moved to chart_of_accounts/... related to CoA admin UI rework, not schema (locked→active field not in template) → feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4097,
+   "completion_tokens": 271,
+   "total_tokens": 4368,
+   "cost": 0.00634452,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00634452,
+    "upstream_inference_prompt_cost": 0.00515212,
+    "upstream_inference_completions_cost": 0.0011924
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 70,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "feature",
+    "path": "django_ledger/views/mixins.py",
+    "reason": "O diff apenas adiciona get_authorized_entity_instance(), que expõe a entidade autorizada; não usa nem depende do campo active/locked do CoA alterado na migration."
+   },
+   {
+    "label": "feature",
+    "path": "django_ledger/tests/base.py",
+    "reason": "Adiciona o helper create_entity_model() e reorganiza imports; nada referencia os campos active/locked do ChartOfAccountModel criados/removidos pela migration."
+   },
+   {
+    "label": "feature",
+    "path": "django_ledger/templates/django_ledger/code_of_accounts/coa_update.html",
+    "reason": "O template é deletado porque foi substituído/movido (nova versão em chart_of_accounts/), parte da reorganização da UI de CoA; não depende do campo active nem da remoção de locked."
+   }
+  ]
+ }
+}

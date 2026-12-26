@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C088",
+ "date": "2026-12-26",
+ "prompt_sha256": "05326eec234860ebfc0e4f389ad6a55b80260dfc33a7c9021572ee756739f975",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "bookwyrm/views/imports/manually_review.py",
+    "reason": "As views de aprovar e excluir usam `book_guess`, `fail_reason` e `book`, que já existiam; nada usa o campo novo `source`.",
+    "label": "feature"
+   },
+   {
+    "path": "bookwyrm/templates/import/manual_review.html",
+    "reason": "Os botões viram formulários para `import-approve` e `import-delete`, parte da funcionalidade de revisão, sem depender de `ImportJob.source`.",
+    "label": "feature"
+   }
+  ]
+ }
+}

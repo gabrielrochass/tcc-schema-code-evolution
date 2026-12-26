@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C084",
+ "date": "2026-12-26",
+ "prompt_sha256": "aa6c6de5a8ee6a0d761cef3d716f04bb3eea7d8d573c06d24d9e78954e2ce222",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "seed/views/v3/organizations.py",
+    "reason": "Toda a alteração troca `audit_template_status_type` por `audit_template_status_types` na leitura e gravação da organização, por causa do campo renomeado.",
+    "label": "schema"
+   },
+   {
+    "path": "seed/tests/test_audit_template.py",
+    "reason": "`org.audit_template_status_types = \"Complies\"` e as mensagens dependem do campo renomeado, mas `audit_template_conditional_import = False` ajusta o teste com um campo que já existia.",
+    "label": "mista"
+   },
+   {
+    "path": "seed/static/seed/partials/organization_settings.html",
+    "reason": "O seletor único vira seleção múltipla e o aviso usa `org.audit_template_status_types`, o campo renomeado e ampliado para guardar vários status.",
+    "label": "schema"
+   }
+  ]
+ }
+}

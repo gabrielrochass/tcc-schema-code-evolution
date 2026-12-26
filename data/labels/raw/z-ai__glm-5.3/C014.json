@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C014",
+ "date": "2026-12-26T20:51:30+00:00",
+ "prompt_sha256": "9ce9275f276e8104c567ce2bb120075e4b1a9fc354f8fccd672e1dbf48b41f28",
+ "cost": 0.00333832,
+ "response": {
+  "id": "gen-1798318279-xddF52hbQQQgRmKPv7vn",
+  "object": "chat.completion",
+  "created": 1798318279,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"feature\", \"path\": \"src/tests/test_auth.py\", \"reason\": \"Os testes foram reescritos porque a geração da chave mudou de sha1/random para sha256/secrets (verificação is_hex, remoção dos mocks de sha1/random), mas nada depende do aumento de max_length para 64 feito pela migration. Sem a mudança de schema, os testes ainda funcionariam.\"}]}",
+     "refusal": null,
+     "reasoning": "Test changes adapt to sha256/secrets change, not to max_length=64. The migration only alters field length; tests don't depend on length. So feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Test changes adapt to sha256/secrets change, not to max_length=64. The migration only alters field length; tests don't depend on length. So feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2396,
+   "completion_tokens": 129,
+   "total_tokens": 2525,
+   "cost": 0.00333832,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00333832,
+    "upstream_inference_prompt_cost": 0.00277072,
+    "upstream_inference_completions_cost": 0.0005676
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 34,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "feature",
+    "path": "src/tests/test_auth.py",
+    "reason": "Os testes foram reescritos porque a geração da chave mudou de sha1/random para sha256/secrets (verificação is_hex, remoção dos mocks de sha1/random), mas nada depende do aumento de max_length para 64 feito pela migration. Sem a mudança de schema, os testes ainda funcionariam."
+   }
+  ]
+ }
+}

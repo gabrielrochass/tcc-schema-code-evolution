@@ -1,0 +1,80 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C041",
+ "date": "2026-12-26T20:53:52+00:00",
+ "prompt_sha256": "9a75a2836ac4a98d2308562acf1cb9123a42cba05e4394977ffc2ba761dffab9",
+ "cost": 0.0085728,
+ "response": {
+  "id": "gen-1798318419-1tHYTGFstQQwYgnITrQB",
+  "object": "chat.completion",
+  "created": 1798318419,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"blog/views.py\", \"reason\": \"As alterações são `select_related`/`prefetch_related` e o override `build_form` com `SearchQuerySet().highlight()`; nada referencia os índices criados (`idx_type_status_pub`, `idx_art_parent_enable`), que são apenas otimização de desempenho, e as queries funcionariam sem eles.\", \"label\": \"feature\"}, {\"path\": \"blog/tests.py\", \"reason\": \"A nova classe `SearchHighlightTest` testa apenas os filtros `highlight_search_term`/`highlight_content` e o acesso a `/search`, sem depender dos índices adicionados na migration.\", \"label\": \"feature\"}, {\"path\": \"templates/blog/tags/article_info_highlight.html\", \"reason\": \"O template novo apenas renderiza `highlighted.title`/`highlighted.body` do recurso de destaque de busca; nenhum trecho depende dos índices de banco criados.\", \"label\": \"feature\"}]}",
+     "refusal": null,
+     "reasoning": "The migration only adds indexes. Views changes: select_related/prefetch_related optimizations and highlight — these work without indexes (indexes are pure performance). So feature. Tests: highlight tests — feature. Template: highlight — feature.\n\nAll three feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The migration only adds indexes. Views changes: select_related/prefetch_related optimizations and highlight — these work without indexes (indexes are pure performance). So feature. Tests: highlight tests — feature. Template: highlight — feature.\n\nAll three feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 5266,
+   "completion_tokens": 250,
+   "total_tokens": 5516,
+   "cost": 0.0085728,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0085728,
+    "upstream_inference_prompt_cost": 0.00750405,
+    "upstream_inference_completions_cost": 0.00106875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 50,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "blog/views.py",
+    "reason": "As alterações são `select_related`/`prefetch_related` e o override `build_form` com `SearchQuerySet().highlight()`; nada referencia os índices criados (`idx_type_status_pub`, `idx_art_parent_enable`), que são apenas otimização de desempenho, e as queries funcionariam sem eles.",
+    "label": "feature"
+   },
+   {
+    "path": "blog/tests.py",
+    "reason": "A nova classe `SearchHighlightTest` testa apenas os filtros `highlight_search_term`/`highlight_content` e o acesso a `/search`, sem depender dos índices adicionados na migration.",
+    "label": "feature"
+   },
+   {
+    "path": "templates/blog/tags/article_info_highlight.html",
+    "reason": "O template novo apenas renderiza `highlighted.title`/`highlighted.body` do recurso de destaque de busca; nenhum trecho depende dos índices de banco criados.",
+    "label": "feature"
+   }
+  ]
+ }
+}

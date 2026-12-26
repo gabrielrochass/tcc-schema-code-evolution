@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C050",
+ "date": "2026-12-26",
+ "prompt_sha256": "f05f1825b7ca9724816491acca7f6d901a15732327bdcd9589f328e51e4e05c6",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "django_ledger/views/mixins.py",
+    "reason": "Adiciona o auxiliar get_authorized_entity_instance, usado pelas views da funcionalidade; não depende da troca de locked por active.",
+    "label": "feature"
+   },
+   {
+    "path": "django_ledger/tests/base.py",
+    "reason": "Adiciona o auxiliar create_entity_model para criar entidades nos testes; não usa o campo active nem o locked removido.",
+    "label": "feature"
+   },
+   {
+    "path": "django_ledger/templates/django_ledger/code_of_accounts/coa_update.html",
+    "reason": "Remove o template antigo da pasta code_of_accounts na reorganização das telas de plano de contas; o conteúdo usa form.as_p e não cita os campos alterados.",
+    "label": "feature"
+   }
+  ]
+ }
+}

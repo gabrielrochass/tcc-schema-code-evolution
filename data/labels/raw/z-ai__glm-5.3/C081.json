@@ -1,0 +1,72 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C081",
+ "date": "2026-12-26T20:57:20+00:00",
+ "prompt_sha256": "eb811d3ad365b63de19072f3eda103cb174cf8f0d6f4b13b1e3f8a614e4e35a3",
+ "cost": 0.00309672,
+ "response": {
+  "id": "gen-1798318629-OjdWJmCllvnngzYMAnpQ",
+  "object": "chat.completion",
+  "created": 1798318629,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"nao_relacionada\", \"path\": \"djangosige/apps/fiscal/views/processador_nf.py\", \"reason\": \"Trunca codigo de produto em 15 caracteres por limites de tamanho de campo existente, sem relacao com a nova escolha ind_pres '5'.\"}, {\"label\": \"nao_relacionada\", \"path\": \"djangosige/tests/test_settings.py\", \"reason\": \"Apenas silencia warnings de naive datetime para os testes; nao depende do schema alterado.\"}, {\"label\": \"nao_relacionada\", \"path\": \"djangosige/templates/fiscal/nota_fiscal/nota_fiscal_form.html\", \"reason\": \"Condiciona bloco a variavel 'saida', sem ligacao com a mudanca de choices do campo ind_pres.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2060,
+   "completion_tokens": 181,
+   "total_tokens": 2241,
+   "cost": 0.00309672,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00309672,
+    "upstream_inference_prompt_cost": 0.00230032,
+    "upstream_inference_completions_cost": 0.0007964
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "nao_relacionada",
+    "path": "djangosige/apps/fiscal/views/processador_nf.py",
+    "reason": "Trunca codigo de produto em 15 caracteres por limites de tamanho de campo existente, sem relacao com a nova escolha ind_pres '5'."
+   },
+   {
+    "label": "nao_relacionada",
+    "path": "djangosige/tests/test_settings.py",
+    "reason": "Apenas silencia warnings de naive datetime para os testes; nao depende do schema alterado."
+   },
+   {
+    "label": "nao_relacionada",
+    "path": "djangosige/templates/fiscal/nota_fiscal/nota_fiscal_form.html",
+    "reason": "Condiciona bloco a variavel 'saida', sem ligacao com a mudanca de choices do campo ind_pres."
+   }
+  ]
+ }
+}

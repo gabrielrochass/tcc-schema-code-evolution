@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C048",
+ "date": "2026-12-26",
+ "prompt_sha256": "5f7615c0b1fdd7e35ebf49d3ff86240e01eb28d2ac109511c8c0c168dc8a4607",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "godmode/views/main.py",
+    "reason": "Registra a decisão do moderador ao mudar moderation_status, chamando o método novo record_moderator_decision; não depende da migration que renomeia a chave nos dados antigos.",
+    "label": "feature"
+   },
+   {
+    "path": "posts/tests/test_moderation.py",
+    "reason": "Executa o SQL da migration 0043 e o seu reverso e verifica a troca da chave user por moderator em moderation_data.",
+    "label": "schema"
+   },
+   {
+    "path": "templates/posts/widgets/moderation_message.html",
+    "reason": "A troca de moderation_data.user por moderation_data.moderator acompanha a migration, mas a condição moderation_status == \"rejected\" é regra de exibição independente.",
+    "label": "mista"
+   }
+  ]
+ }
+}

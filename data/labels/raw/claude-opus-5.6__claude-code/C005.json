@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C005",
+ "date": "2026-12-26",
+ "prompt_sha256": "44b8ffb23a948f0df939accf363eeeab2c7599f0ca85074b08234b04347b193a",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "network-api/networkapi/wagtailpages/tests/customblocks/test_blog_cta_card_block.py",
+    "reason": "Testa apenas a factory e a estrutura do bloco BlogCTACardBlock, sem usar BlogPage.body. Funcionaria mesmo sem o AlterField que inclui o bloco no campo body.",
+    "label": "feature"
+   },
+   {
+    "path": "network-api/networkapi/wagtailpages/templates/wagtailpages/blocks/blog_cta_card_with_text_block.html",
+    "reason": "Template de apresentação do bloco novo (value.card, value.paragraph, value.alignment). Depende da classe do bloco, não da alteração do campo body de BlogPage.",
+    "label": "feature"
+   }
+  ]
+ }
+}

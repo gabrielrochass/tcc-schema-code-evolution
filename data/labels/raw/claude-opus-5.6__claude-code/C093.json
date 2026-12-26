@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C093",
+ "date": "2026-12-26",
+ "prompt_sha256": "3c0389991f4ebfae810aa9ec953a5e5c2df40782e7fc7bb68ec2d15413a04211",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "src/olympia/stats/views.py",
+    "reason": "A permissão passa a consultar `waffle.flag_is_active(request, 'beta-stats')`, e a flag é justamente o registro criado pelo RunPython da migration.",
+    "label": "schema"
+   },
+   {
+    "path": "src/olympia/devhub/tests/test_views_edit.py",
+    "reason": "Os testes verificam os links conforme a flag, mas usam `override_flag('beta-stats')`, que define a flag no próprio teste e dispensa o registro criado pela migration.",
+    "label": "feature"
+   },
+   {
+    "path": "src/olympia/stats/templates/stats/stats.html",
+    "reason": "O bloco `waffle.flag('beta-stats')` depende da flag criada pela migration, mas o novo texto com link para as estatísticas antigas, exibido em `beta`, não depende.",
+    "label": "mista"
+   }
+  ]
+ }
+}

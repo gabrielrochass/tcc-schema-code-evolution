@@ -1,0 +1,75 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C024",
+ "date": "2026-12-26T20:52:31+00:00",
+ "prompt_sha256": "8d6b9b927a68612886a7bcdc4ebad0030bc29a46586affb11c2aa787ea758906",
+ "cost": 0.00593792,
+ "response": {
+  "id": "gen-1798318340-2Ymm1EQOnP33J82nlU2I",
+  "object": "chat.completion",
+  "created": 1798318340,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"kobo/apps/languages/tests/test_services.py\", \"reason\": \"Os novos testes verificam get_configuration e seus retornos de location_code/model_code ('us-central1', 'latest_long'), que só existem graças aos novos campos criados pela migration.\"}, {\"label\": \"schema\", \"path\": \"kobo/apps/languages/templates/admin/languages_import.html\", \"reason\": \"O template adiciona e documenta as colunas asr_location_* e asr_model_* do CSV de importação, que alimentam diretamente os novos campos location_code/model_code do schema.\"}]}",
+     "refusal": null,
+     "reasoning": "Tests use get_configuration returning location_code/model_code which exist due to new fields → schema. Template documents new asr_location_*/asr_model_* columns → schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Tests use get_configuration returning location_code/model_code which exist due to new fields → schema. Template documents new asr_location_*/asr_model_* columns → schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4124,
+   "completion_tokens": 170,
+   "total_tokens": 4294,
+   "cost": 0.00593792,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00593792,
+    "upstream_inference_prompt_cost": 0.00518992,
+    "upstream_inference_completions_cost": 0.000748
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 34,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "kobo/apps/languages/tests/test_services.py",
+    "reason": "Os novos testes verificam get_configuration e seus retornos de location_code/model_code ('us-central1', 'latest_long'), que só existem graças aos novos campos criados pela migration."
+   },
+   {
+    "label": "schema",
+    "path": "kobo/apps/languages/templates/admin/languages_import.html",
+    "reason": "O template adiciona e documenta as colunas asr_location_* e asr_model_* do CSV de importação, que alimentam diretamente os novos campos location_code/model_code do schema."
+   }
+  ]
+ }
+}

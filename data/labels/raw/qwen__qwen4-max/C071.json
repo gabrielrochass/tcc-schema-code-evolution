@@ -1,0 +1,70 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C071",
+ "date": "2026-12-26T20:56:23+00:00",
+ "prompt_sha256": "e94996e413de4d4af6c0dcbddf18950a6a745828dd21019b211ae8f11bf38ac3",
+ "cost": 0.00549195,
+ "response": {
+  "id": "gen-1798318571-wb0TDxXKVYHQ8Uls8U3c",
+  "object": "chat.completion",
+  "created": 1798318571,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"music_publisher/tests/tests.py\", \"reason\": \"As alterações renomeiam `test_generally_controlled_missing_capacity` para `test_missing_capacity`, trocam a mensagem esperada para \\\"Must be set for all writers.\\\" e removem o teste de capacidade divergente em copublishing — tudo ligado à nova regra de validação em `WriterInWork.get_errors`, não às choices de `society_code`/`nwr_rev` alteradas na migration.\", \"label\": \"feature\"}]}",
+     "refusal": null,
+     "reasoning": "The migration alters choices (society codes) and nwr_rev choices — metadata/choices changes. The models change is a business rule validation (capacity required for all writers), not schema. The test changes relate to that validation rule, not schema. So label: feature.\n\nThe removed test about wrong capacity in copublishing modification — also business rule. So feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The migration alters choices (society codes) and nwr_rev choices — metadata/choices changes. The models change is a business rule validation (capacity required for all writers), not schema. The test changes relate to that validation rule, not schema. So label: feature.\n\nThe removed test about wrong capacity in copublishing modification — also business rule. So feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 3296,
+   "completion_tokens": 186,
+   "total_tokens": 3482,
+   "cost": 0.00549195,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00549195,
+    "upstream_inference_prompt_cost": 0.0046968,
+    "upstream_inference_completions_cost": 0.00079515
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 75,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "music_publisher/tests/tests.py",
+    "reason": "As alterações renomeiam `test_generally_controlled_missing_capacity` para `test_missing_capacity`, trocam a mensagem esperada para \"Must be set for all writers.\" e removem o teste de capacidade divergente em copublishing — tudo ligado à nova regra de validação em `WriterInWork.get_errors`, não às choices de `society_code`/`nwr_rev` alteradas na migration.",
+    "label": "feature"
+   }
+  ]
+ }
+}

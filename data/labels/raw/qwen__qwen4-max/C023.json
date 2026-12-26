@@ -1,0 +1,70 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C023",
+ "date": "2026-12-26T20:52:21+00:00",
+ "prompt_sha256": "fd93c63caca59349d792d5b5b3ea8e6c100d9c30edaece5c886f5d1c168269ae",
+ "cost": 0.004221705,
+ "response": {
+  "id": "gen-1798318331-TITmjBKseWFwGUSIC2is",
+  "object": "chat.completion",
+  "created": 1798318331,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"test_app/tests/oauth2_provider/views/test_application.py\", \"reason\": \"Todas as alterações giram em torno do novo campo: envio de 'app_url' nos payloads, asserts como `created_app.app_url == 'https://example.com'` e os novos testes de ausência, URL malformada e atualização para vazio, que só existem por causa do AddField.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "All changes revolve around app_url field. Schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "All changes revolve around app_url field. Schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 3137,
+   "completion_tokens": 104,
+   "total_tokens": 3241,
+   "cost": 0.004221705,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.004221705,
+    "upstream_inference_prompt_cost": 0.003777105,
+    "upstream_inference_completions_cost": 0.0004446
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 11,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "test_app/tests/oauth2_provider/views/test_application.py",
+    "reason": "Todas as alterações giram em torno do novo campo: envio de 'app_url' nos payloads, asserts como `created_app.app_url == 'https://example.com'` e os novos testes de ausência, URL malformada e atualização para vazio, que só existem por causa do AddField.",
+    "label": "schema"
+   }
+  ]
+ }
+}

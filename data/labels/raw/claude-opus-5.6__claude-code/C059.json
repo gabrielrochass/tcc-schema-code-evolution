@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C059",
+ "date": "2026-12-26",
+ "prompt_sha256": "99956150b608935c2bf9bcfccfb80281c5e80359705aff941f99aa84d592da25",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "core/test_weekly_monthly.py",
+    "reason": "Atualiza o comentário da versão do backup para registrar a entrada dos campos anuais (\"1.8.0 = yearly schedule fields joined the format\"), criados pela migration.",
+    "label": "schema"
+   },
+   {
+    "path": "templates/cpanel/scripts/_form_sidebar.html",
+    "reason": "Exibe os campos yearly_month, yearly_day e yearly_time e trata run_mode 'yearly', todos criados pela migration.",
+    "label": "schema"
+   }
+  ]
+ }
+}

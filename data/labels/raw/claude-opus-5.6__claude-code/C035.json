@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C035",
+ "date": "2026-12-26",
+ "prompt_sha256": "63dd9e290188be1a1a10e917fbae02d473486cc7ac760109223c52e4cb67abe4",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "rssant_api/views/story.py",
+    "reason": "Acrescenta sentence_count ao StorySchema da API, expondo o campo criado em StoryInfo.",
+    "label": "schema"
+   },
+   {
+    "path": "tests/feedlib/test_parser.py",
+    "reason": "Só ajusta a leitura do ident com split('::') no teste do parser de feeds. Não tem ligação com sentence_count nem com image_url.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

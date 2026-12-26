@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C055",
+ "date": "2026-12-26T20:55:28+00:00",
+ "prompt_sha256": "4926a4c9203cc19c2400234ba949a50ed8701c9949badd8aeea7332cda2a1eb1",
+ "cost": 0.009432075,
+ "response": {
+  "id": "gen-1798318495-SBWM6lgEn5MUNaz3VPaj",
+  "object": "chat.completion",
+  "created": 1798318495,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"exercise/staff_views.py\", \"reason\": \"O novo StartRegradeView consulta e cria registros do modelo recém-criado (`ExerciseTask.objects.filter(...).exists()` / `get_or_create(... task_type=ExerciseTask.TASK_TYPE.REGRADE)`), e a troca para ExerciseListBaseView serve ao mesmo contexto de regrade; sem o modelo novo a view não funciona.\", \"label\": \"schema\"}, {\"path\": \"exercise/templates/exercise/staff/_submissions_table.html\", \"reason\": \"O trecho acrescentado é apenas UI da funcionalidade: um botão que abre o modal (`data-target=\\\"#regrade-modal\\\"`) e o `{% include \\\"exercise/staff/_regrade_submissions.html\\\" %}` com o formulário de regrade em massa, que faria sentido mesmo sem o modelo de acompanhamento ExerciseTask.\", \"label\": \"feature\"}]}",
+     "refusal": null,
+     "reasoning": "We need to label two files.\n\nstaff_views.py: StartRegradeView uses ExerciseTask model (new schema) — depends. Also changes base class to ExerciseListBaseView which provides allow_regrade/regrade_button context — that likely depends on ExerciseTask too (viewbase.py not shown). The base view change: ExerciseListBaseView probably adds context about ongoing regrade task, checking ExerciseTask. Hmm, not shown. But the main relevant change StartRegradeView clearly depends on schema. The base class swap — is it independent? It's part of the feature; likely ExerciseListBaseView adds allow_regrade and regrade_button based on ExerciseTask existence. Without diff, uncertain, but likely schema-dependent. Safest: label schema for staff_views.py since all relevant changes serve the regrade tracking. But could be mista if base class change is independent. Given viewbase change likely uses ExerciseTask to compute regrade_button label (e.g., \"regrade running\"), it's schema-dependent. I'd label schema.\n\nTemplate: adds button gated by allow_regrade and regrade_button context, plus includes _regrade_submissions.html modal (form posting to start-regrade). Does the template depend on schema? The button would work without ExerciseTask — the modal form posts to StartRegradeView which needs ExerciseTask. Indirect usage counts as schema per rule 2? The allow_regrade/regrade_button context likely derives from ExerciseTask query. Hmm. The button itself is feature UI; the regrade_button text likely reflects task status. This is ambiguous. Many such tasks label template as feature since it's UI for the feature, not schema. But indirect: allow_regrade probably = teacher permission and no ongoing task. Let me think about actual a-plus code: viewbase ExerciseListBaseView:\n\n```python\nclass ExerciseListBaseView(ExerciseBaseView):\n    def get_common_objects(self):\n        super().get_common_objects()\n        self.allow_regrade = self.is_teacher\n        self.regrade_button = ...\n        task = ExerciseTask.objects.filter(exercise=self.exercise, task_type=REGRADE).first()\n        if task: ... check celery result state ...\n```\n\nLikely yes, it checks task status to show \"Regrade in progress\". So template depends on schema indirectly. Then label schema? Hmm, but the button rendering with allow_regrade would still make sense without schema... The question-test: if schema removed, would this change still make sense and work? The template variables would be undefined → button not shown. So it depends.\n\nI think labeling both schema is defensible, but the template's core purpose is the feature button. Risk. Given rule 2 explicitly says indirect use counts, and allow_regrade/regrade_button come from ExerciseTask-based context, I'd label template schema too... but I'm not certain about viewbase. Alternatively label template feature: the button and modal are pure UI for mass regrade, which could work without the ExerciseTask tracking model (the regrade task itself is Celery, not schema). Actually the mass regrade functionality itself doesn't need ExerciseTask — it's for preventing duplicates/showing progress. Removing ExerciseTask, StartRegradeView could just call regrade_exercises.delay. The button would still make sense. So template = feature? But allow_regrade variable... it's provided by viewbase which we can't see. Hmm.\n\nGiven uncertainty, the template's addition is UI for the feature; the button display depends on context vars whose derivation is unknown. I'd lean feature for the template since displaying a button and including a modal form doesn't inherently require the new model. But grader likely expects... Let's think what a careful annotator would say. The commit's schema is ExerciseTask for tracking ongoing regrades. The template shows regrade button with dynamic label (regrade_button) — likely \"Regrade all submissions\" vs \"Regrade in progress\". That label depends on task state. So schema-dependent indirectly → mista? The button+modal include is feature UI, the allow_regrade/regrade_button gating depends on schema. Hmm, mista requires at least one part depending and another relevant part not.\n\nI'll go with feature for the template: the button/modal is the feature's UI and would function without the ExerciseTask model. Actually, hmm — risk of being wrong either way. Let me weigh: the include of _regrade_submissions.html modal contains form to start-regrade URL — pure feature. The button gated by allow_regrade — permission-based likely. I'll say feature.\n\nFor staff_views.py: StartRegradeView explicitly queries ExerciseTask — schema. Base class change to ExerciseListBaseView is part of same feature but likely also schema-related; label schema (or mista). I'll label schema, mentioning the ExerciseTask get_or_create.\n\nHmm, but if base class change is independent (just refactoring to share context), it'd be mista. The ExerciseListBaseView is new in viewbase, created for this feature to supply regrade context — depends on ExerciseTask presumably. Keep schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "We need to label two files.\n\nstaff_views.py: StartRegradeView uses ExerciseTask model (new schema) — depends. Also changes base class to ExerciseListBaseView which provides allow_regrade/regrade_button context — that likely depends on ExerciseTask too (viewbase.py not shown). The base view change: ExerciseListBaseView probably adds context about ongoing regrade task, checking ExerciseTask. Hmm, not shown. But the main relevant change StartRegradeView clearly depends on schema. The base class swap — is it independent? It's part of the feature; likely ExerciseListBaseView adds allow_regrade and regrade_button based on ExerciseTask existence. Without diff, uncertain, but likely schema-dependent. Safest: label schema for staff_views.py since all relevant changes serve the regrade tracking. But could be mista if base class change is independent. Given viewbase change likely uses ExerciseTask to compute regrade_button label (e.g., \"regrade running\"), it's schema-dependent. I'd label schema.\n\nTemplate: adds button gated by allow_regrade and regrade_button context, plus includes _regrade_submissions.html modal (form posting to start-regrade). Does the template depend on schema? The button would work without ExerciseTask — the modal form posts to StartRegradeView which needs ExerciseTask. Indirect usage counts as schema per rule 2? The allow_regrade/regrade_button context likely derives from ExerciseTask query. Hmm. The button itself is feature UI; the regrade_button text likely reflects task status. This is ambiguous. Many such tasks label template as feature since it's UI for the feature, not schema. But indirect: allow_regrade probably = teacher permission and no ongoing task. Let me think about actual a-plus code: viewbase ExerciseListBaseView:\n\n```python\nclass ExerciseListBaseView(ExerciseBaseView):\n    def get_common_objects(self):\n        super().get_common_objects()\n        self.allow_regrade = self.is_teacher\n        self.regrade_button = ...\n        task = ExerciseTask.objects.filter(exercise=self.exercise, task_type=REGRADE).first()\n        if task: ... check celery result state ...\n```\n\nLikely yes, it checks task status to show \"Regrade in progress\". So template depends on schema indirectly. Then label schema? Hmm, but the button rendering with allow_regrade would still make sense without schema... The question-test: if schema removed, would this change still make sense and work? The template variables would be undefined → button not shown. So it depends.\n\nI think labeling both schema is defensible, but the template's core purpose is the feature button. Risk. Given rule 2 explicitly says indirect use counts, and allow_regrade/regrade_button come from ExerciseTask-based context, I'd label template schema too... but I'm not certain about viewbase. Alternatively label template feature: the button and modal are pure UI for mass regrade, which could work without the ExerciseTask tracking model (the regrade task itself is Celery, not schema). Actually the mass regrade functionality itself doesn't need ExerciseTask — it's for preventing duplicates/showing progress. Removing ExerciseTask, StartRegradeView could just call regrade_exercises.delay. The button would still make sense. So template = feature? But allow_regrade variable... it's provided by viewbase which we can't see. Hmm.\n\nGiven uncertainty, the template's addition is UI for the feature; the button display depends on context vars whose derivation is unknown. I'd lean feature for the template since displaying a button and including a modal form doesn't inherently require the new model. But grader likely expects... Let's think what a careful annotator would say. The commit's schema is ExerciseTask for tracking ongoing regrades. The template shows regrade button with dynamic label (regrade_button) — likely \"Regrade all submissions\" vs \"Regrade in progress\". That label depends on task state. So schema-dependent indirectly → mista? The button+modal include is feature UI, the allow_regrade/regrade_button gating depends on schema. Hmm, mista requires at least one part depending and another relevant part not.\n\nI'll go with feature for the template: the button/modal is the feature's UI and would function without the ExerciseTask model. Actually, hmm — risk of being wrong either way. Let me weigh: the include of _regrade_submissions.html modal contains form to start-regrade URL — pure feature. The button gated by allow_regrade — permission-based likely. I'll say feature.\n\nFor staff_views.py: StartRegradeView explicitly queries ExerciseTask — schema. Base class change to ExerciseListBaseView is part of same feature but likely also schema-related; label schema (or mista). I'll label schema, mentioning the ExerciseTask get_or_create.\n\nHmm, but if base class change is independent (just refactoring to share context), it'd be mista. The ExerciseListBaseView is new in viewbase, created for this feature to supply regrade context — depends on ExerciseTask presumably. Keep schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2893,
+   "completion_tokens": 1242,
+   "total_tokens": 4135,
+   "cost": 0.009432075,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.009432075,
+    "upstream_inference_prompt_cost": 0.004122525,
+    "upstream_inference_completions_cost": 0.00530955
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1055,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "exercise/staff_views.py",
+    "reason": "O novo StartRegradeView consulta e cria registros do modelo recém-criado (`ExerciseTask.objects.filter(...).exists()` / `get_or_create(... task_type=ExerciseTask.TASK_TYPE.REGRADE)`), e a troca para ExerciseListBaseView serve ao mesmo contexto de regrade; sem o modelo novo a view não funciona.",
+    "label": "schema"
+   },
+   {
+    "path": "exercise/templates/exercise/staff/_submissions_table.html",
+    "reason": "O trecho acrescentado é apenas UI da funcionalidade: um botão que abre o modal (`data-target=\"#regrade-modal\"`) e o `{% include \"exercise/staff/_regrade_submissions.html\" %}` com o formulário de regrade em massa, que faria sentido mesmo sem o modelo de acompanhamento ExerciseTask.",
+    "label": "feature"
+   }
+  ]
+ }
+}

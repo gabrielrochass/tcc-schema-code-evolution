@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C064",
+ "date": "2026-12-26",
+ "prompt_sha256": "f2e169ffb97f06f739537907294759aa1e0ba34b0f6f5f3219b8dbf5de95da52",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "members/views.py",
+    "reason": "A view troca DeveloperMember por IndividualMember no import, em model e na consulta de former_members, consequência direta do RenameModel.",
+    "label": "schema"
+   },
+   {
+    "path": "members/test_models.py",
+    "reason": "Os testes passam a importar e instanciar IndividualMember, o novo nome do modelo dado pelo RenameModel.",
+    "label": "schema"
+   },
+   {
+    "path": "djangoproject/templates/members/developermember_list.html",
+    "reason": "O template foi removido porque a ListView deriva o nome do template do nome do modelo; com o RenameModel, passa a valer individualmember_list.html.",
+    "label": "schema"
+   }
+  ]
+ }
+}

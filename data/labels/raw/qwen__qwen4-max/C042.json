@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C042",
+ "date": "2026-12-26T20:53:56+00:00",
+ "prompt_sha256": "7423904e0fb46c1574097cbdde3b1bfee6d4ddf6d9067a094b19ce94214b4d63",
+ "cost": 0.0042864,
+ "response": {
+  "id": "gen-1798318424-tjdmtDF3nmL2PXRInpFO",
+  "object": "chat.completion",
+  "created": 1798318424,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"nextcloudappstore/api/v1/tests/test_release_importer.py\", \"reason\": \"A única alteração é `self.assertEqual(CERTIFICATE_DIGEST, release.signature_digest)` (mais o import correspondente), que só existe e funciona por causa do campo novo criado pela migration.\", \"label\": \"schema\"}, {\"path\": \"nextcloudappstore/core/templates/app/upload.html\", \"reason\": \"Apenas remove a menção fixa a 'SHA512' no texto de ajuda ('how to create the signature'), refletindo a configurabilidade do algoritmo; o texto funciona independentemente do campo `signature_digest` existir.\", \"label\": \"feature\"}]}",
+     "refusal": null,
+     "reasoning": "Test file: asserts release.signature_digest equals CERTIFICATE_DIGEST — depends on new field → schema.\n\nupload.html: text change removing \"SHA512\" from static message — doesn't depend on new field; part of feature (configurable digest). Label feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Test file: asserts release.signature_digest equals CERTIFICATE_DIGEST — depends on new field → schema.\n\nupload.html: text change removing \"SHA512\" from static message — doesn't depend on new field; part of feature (configurable digest). Label feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2417,
+   "completion_tokens": 197,
+   "total_tokens": 2614,
+   "cost": 0.0042864,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0042864,
+    "upstream_inference_prompt_cost": 0.003444225,
+    "upstream_inference_completions_cost": 0.000842175
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 54,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "nextcloudappstore/api/v1/tests/test_release_importer.py",
+    "reason": "A única alteração é `self.assertEqual(CERTIFICATE_DIGEST, release.signature_digest)` (mais o import correspondente), que só existe e funciona por causa do campo novo criado pela migration.",
+    "label": "schema"
+   },
+   {
+    "path": "nextcloudappstore/core/templates/app/upload.html",
+    "reason": "Apenas remove a menção fixa a 'SHA512' no texto de ajuda ('how to create the signature'), refletindo a configurabilidade do algoritmo; o texto funciona independentemente do campo `signature_digest` existir.",
+    "label": "feature"
+   }
+  ]
+ }
+}

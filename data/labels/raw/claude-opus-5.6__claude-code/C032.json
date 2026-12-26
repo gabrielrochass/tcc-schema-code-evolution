@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C032",
+ "date": "2026-12-26",
+ "prompt_sha256": "cffb10556fcdbae02c053bf43253d67e79630147ff8492667b4bc96b77654f19",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "dfirtrack_main/tests/system/test_system_models.py",
+    "reason": "O teste novo verifica o verbose_name de system_assigned_to_user_id, campo criado pela migration.",
+    "label": "schema"
+   }
+  ]
+ }
+}

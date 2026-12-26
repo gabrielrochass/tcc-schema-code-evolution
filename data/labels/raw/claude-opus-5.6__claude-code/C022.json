@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C022",
+ "date": "2026-12-26",
+ "prompt_sha256": "7cc46a2e66d3ca43d8628d2ea2ce47f16f1a16235c439faabc7a91f00e560d49",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "saas/views/billing.py",
+    "reason": "O filtro plan__advance_discount__gt=0 é trocado por um join com a tabela do novo modelo AdvanceDiscount, porque o campo saiu de Plan. A troca para humanize.* é ajuste trivial de import.",
+    "label": "schema"
+   },
+   {
+    "path": "saas/templates/saas/billing/coupons.html",
+    "reason": "Troca coupon.percent por coupon.discount_value (dividido por 100), acompanhando a substituição do campo percent em Coupon.",
+    "label": "schema"
+   }
+  ]
+ }
+}

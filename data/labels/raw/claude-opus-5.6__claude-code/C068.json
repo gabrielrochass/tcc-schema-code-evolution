@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C068",
+ "date": "2026-12-26",
+ "prompt_sha256": "92fd001682a72352c73a5756f1c7650ede22d28446c2ffd7c84e8bd37c1c9481",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "tests/test_abstracts.py",
+    "reason": "A classe nova testa a restrição getpaid_unique_non_failed_payment_per_order, criada pelo AddConstraint, inclusive verificando seu nome em Payment._meta.constraints.",
+    "label": "schema"
+   },
+   {
+    "path": "example/orders/templates/home.html",
+    "reason": "O template passa a renderizar campos, erros e help_text do formulário um a um, como parte da atualização do app de exemplo; nada depende da restrição única em Payment.",
+    "label": "feature"
+   }
+  ]
+ }
+}

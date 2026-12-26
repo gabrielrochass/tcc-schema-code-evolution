@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C069",
+ "date": "2026-12-26",
+ "prompt_sha256": "35ede822265b36458126f9295b122425cf03152b410d8a6d4193e669b9f711b2",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "admin_interface/templates/admin/base_site.html",
+    "reason": "A única linha inclui recent-actions.css, template criado no commit para ocultar as ações recentes conforme o campo novo recent_actions_visible; é uso indireto do campo.",
+    "label": "schema"
+   }
+  ]
+ }
+}

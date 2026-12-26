@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C091",
+ "date": "2026-12-26T20:58:13+00:00",
+ "prompt_sha256": "a51b2ca935e1a5b06785b493c3bdadce5126e15d8be3325471100fe519bcee9a",
+ "cost": 0.005532705,
+ "response": {
+  "id": "gen-1798318681-K2f1kQgItL25sVQbnWLj",
+  "object": "chat.completion",
+  "created": 1798318681,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"api_v2/views/condition.py\", \"reason\": \"Todo o trecho novo (`ConditionConceptFilterSet` com filtros em `conditions__document__key` e `ConditionConceptViewSet` com `queryset = models.ConditionConcept.objects.all()`) só existe por causa do modelo/tabela criado na migration; sem ela o código quebraria.\", \"label\": \"schema\"}, {\"path\": \"api_v2/tests/responses/TestObjects.test_wish_example.received.json\", \"reason\": \"É apenas a remoção de um artefato de teste de aprovação (`received.json`) da spell Wish, sem qualquer referência a ConditionConcept ou às condições agregadas; limpeza incidental sem ligação com o schema nem com a funcionalidade do commit.\", \"label\": \"nao_relacionada\"}]}",
+     "refusal": null,
+     "reasoning": "The views file: entirely new ConditionConcept viewset/filter referencing new model — schema.\n\nThe received.json deletion: an approval-test artifact for wish spell, unrelated to condition concept — nao_relacionada.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The views file: entirely new ConditionConcept viewset/filter referencing new model — schema.\n\nThe received.json deletion: an approval-test artifact for wish spell, unrelated to condition concept — nao_relacionada.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 3745,
+   "completion_tokens": 208,
+   "total_tokens": 3953,
+   "cost": 0.005532705,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.005532705,
+    "upstream_inference_prompt_cost": 0.004643505,
+    "upstream_inference_completions_cost": 0.0008892
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 41,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "api_v2/views/condition.py",
+    "reason": "Todo o trecho novo (`ConditionConceptFilterSet` com filtros em `conditions__document__key` e `ConditionConceptViewSet` com `queryset = models.ConditionConcept.objects.all()`) só existe por causa do modelo/tabela criado na migration; sem ela o código quebraria.",
+    "label": "schema"
+   },
+   {
+    "path": "api_v2/tests/responses/TestObjects.test_wish_example.received.json",
+    "reason": "É apenas a remoção de um artefato de teste de aprovação (`received.json`) da spell Wish, sem qualquer referência a ConditionConcept ou às condições agregadas; limpeza incidental sem ligação com o schema nem com a funcionalidade do commit.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

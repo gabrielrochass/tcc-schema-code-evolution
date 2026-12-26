@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C007",
+ "date": "2026-12-26T20:50:55+00:00",
+ "prompt_sha256": "2e4a08ee93117570c3a56e76508ef1cdbd3c3babd1a37bf4707d5bc63cda217f",
+ "cost": 0.00425163,
+ "response": {
+  "id": "gen-1798318243-yb5YoXX2eqbqIvRkLJHG",
+  "object": "chat.completion",
+  "created": 1798318243,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"horilla_crm/contacts/api/views.py\", \"reason\": \"A lista de campos buscáveis troca \\\"phone\\\"/\\\"secondary_phone\\\" por \\\"contact_number\\\"/\\\"secondary_contact_number\\\", nomes que só existem após o rename feito pela migration; sem ela a busca quebraria.\", \"label\": \"schema\"}, {\"path\": \"horilla/contrib/mail/templates/email_suggestions.html\", \"reason\": \"O trecho apenas permite sobrescrever a URL de POST via `add_email_url`, parte do compartilhamento do widget de pills de e-mail, sem qualquer referência aos campos de telefone renomeados.\", \"label\": \"feature\"}]}",
+     "refusal": null,
+     "reasoning": "First file: search_fields renamed to contact_number — schema. Second: email pills widget sharing, feature (same commit functionality, not schema).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "First file: search_fields renamed to contact_number — schema. Second: email pills widget sharing, feature (same commit functionality, not schema).",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2969,
+   "completion_tokens": 167,
+   "total_tokens": 3136,
+   "cost": 0.00425163,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00425163,
+    "upstream_inference_prompt_cost": 0.003537705,
+    "upstream_inference_completions_cost": 0.000713925
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 28,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "horilla_crm/contacts/api/views.py",
+    "reason": "A lista de campos buscáveis troca \"phone\"/\"secondary_phone\" por \"contact_number\"/\"secondary_contact_number\", nomes que só existem após o rename feito pela migration; sem ela a busca quebraria.",
+    "label": "schema"
+   },
+   {
+    "path": "horilla/contrib/mail/templates/email_suggestions.html",
+    "reason": "O trecho apenas permite sobrescrever a URL de POST via `add_email_url`, parte do compartilhamento do widget de pills de e-mail, sem qualquer referência aos campos de telefone renomeados.",
+    "label": "feature"
+   }
+  ]
+ }
+}

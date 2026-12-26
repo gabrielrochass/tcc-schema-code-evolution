@@ -1,0 +1,72 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C041",
+ "date": "2026-12-26T20:53:52+00:00",
+ "prompt_sha256": "9a75a2836ac4a98d2308562acf1cb9123a42cba05e4394977ffc2ba761dffab9",
+ "cost": 0.00680152,
+ "response": {
+  "id": "gen-1798318421-utzYALUdBYoikZJT8IAM",
+  "object": "chat.completion",
+  "created": 1798318421,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"feature\", \"path\": \"blog/views.py\", \"reason\": \"As alterações são otimizações de query (select_related/prefetch_related) e a ativação de highlight na busca (EsSearchView.build_form); nenhuma depende dos índices adicionados pela migration — funcionam sem a mudança de schema.\"}, {\"label\": \"feature\", \"path\": \"blog/tests.py\", \"reason\": \"Os novos testes testam filtros de highlight de busca (highlight_search_term, highlight_content) e a página de search; nada usa ou valida os índices criados pela migration.\"}, {\"label\": \"feature\", \"path\": \"templates/blog/tags/article_info_highlight.html\", \"reason\": \"Template novo que exibe resultados de busca com highlights do Haystack; não usa, valida nem depende de qualquer campo, índice ou restrição criada pela migration.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4656,
+   "completion_tokens": 197,
+   "total_tokens": 4853,
+   "cost": 0.00680152,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00680152,
+    "upstream_inference_prompt_cost": 0.00593472,
+    "upstream_inference_completions_cost": 0.0008668
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "feature",
+    "path": "blog/views.py",
+    "reason": "As alterações são otimizações de query (select_related/prefetch_related) e a ativação de highlight na busca (EsSearchView.build_form); nenhuma depende dos índices adicionados pela migration — funcionam sem a mudança de schema."
+   },
+   {
+    "label": "feature",
+    "path": "blog/tests.py",
+    "reason": "Os novos testes testam filtros de highlight de busca (highlight_search_term, highlight_content) e a página de search; nada usa ou valida os índices criados pela migration."
+   },
+   {
+    "label": "feature",
+    "path": "templates/blog/tags/article_info_highlight.html",
+    "reason": "Template novo que exibe resultados de busca com highlights do Haystack; não usa, valida nem depende de qualquer campo, índice ou restrição criada pela migration."
+   }
+  ]
+ }
+}

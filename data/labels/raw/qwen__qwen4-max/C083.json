@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C083",
+ "date": "2026-12-26T20:57:29+00:00",
+ "prompt_sha256": "9ad8198be3c4efc214c26dd11145ddfb82d1f6385f45debc7d11bfd4891bda65",
+ "cost": 0.00371298,
+ "response": {
+  "id": "gen-1798318637-UavGqhJmD4vcyhV0K0up",
+  "object": "chat.completion",
+  "created": 1798318637,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"wafer/talks/views.py\", \"reason\": \"A única alteração troca o filtro `disable_submission=False` por `TalkType.objects.open_for_submission()`, cujo resultado só existe graças aos campos novos `submission_deadline` e `accept_late_submissions`; sem o schema a chamada não funcionaria.\", \"label\": \"schema\"}, {\"path\": \"wafer/talks/tests/test_talk_type.py\", \"reason\": \"Todo o arquivo novo testa `open_for_submission()` criando TalkTypes com `submission_deadline` e `accept_late_submissions`, campos criados pela migration; até o teste do flag antigo depende do novo manager baseado nesses campos.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "Both files depend on open_for_submission which filters on new fields. views.py: replaced filter with manager method — depends on schema. Tests: all tests use new fields/manager. Both schema.\n\nviews.py — could argue feature since it's the same feature but depends on new fields indirectly. Rule 2: indirect use counts as schema. So schema.\n\nTests: test_closed_when_flagged_as_such uses disable_submission existing field but via new manager; whole file schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Both files depend on open_for_submission which filters on new fields. views.py: replaced filter with manager method — depends on schema. Tests: all tests use new fields/manager. Both schema.\n\nviews.py — could argue feature since it's the same feature but depends on new fields indirectly. Rule 2: indirect use counts as schema. So schema.\n\nTests: test_closed_when_flagged_as_such uses disable_submission existing field but via new manager; whole file schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2342,
+   "completion_tokens": 250,
+   "total_tokens": 2592,
+   "cost": 0.00371298,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00371298,
+    "upstream_inference_prompt_cost": 0.00264423,
+    "upstream_inference_completions_cost": 0.00106875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 97,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "wafer/talks/views.py",
+    "reason": "A única alteração troca o filtro `disable_submission=False` por `TalkType.objects.open_for_submission()`, cujo resultado só existe graças aos campos novos `submission_deadline` e `accept_late_submissions`; sem o schema a chamada não funcionaria.",
+    "label": "schema"
+   },
+   {
+    "path": "wafer/talks/tests/test_talk_type.py",
+    "reason": "Todo o arquivo novo testa `open_for_submission()` criando TalkTypes com `submission_deadline` e `accept_late_submissions`, campos criados pela migration; até o teste do flag antigo depende do novo manager baseado nesses campos.",
+    "label": "schema"
+   }
+  ]
+ }
+}

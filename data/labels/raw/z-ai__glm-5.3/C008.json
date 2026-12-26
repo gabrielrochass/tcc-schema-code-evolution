@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C008",
+ "date": "2026-12-26T20:51:02+00:00",
+ "prompt_sha256": "e777c9ce8b37e4b5208fdcd17f2e62c6f4f57606a2859ebf4c0b82f1c85b5fb2",
+ "cost": 0.00354572,
+ "response": {
+  "id": "gen-1798318249-Cx7g8NJcchUdjoyi0cFz",
+  "object": "chat.completion",
+  "created": 1798318249,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"mista\", \"path\": \"tests/test_settings.py\", \"reason\": \"A maior parte troca TestModel por ExampleModel e depende diretamente do CreateModel da migration 0001_initial; porém, a remoção do teste `test_get_document_model` e do import de `get_document_model` decorre da remoção da função nas settings (mesma limpeza do commit, ex. remoção de `execute` em models.py), não do schema.\"}]}",
+     "refusal": null,
+     "reasoning": "Test file renamed TestModel→ExampleModel, created by migration. Entire diff depends on new model. Also removes get_document_model test — that's removal of deprecated function? Actually models.py removed execute; settings removed get_document_model. The removal of test_get_document_model relates to function removal in same commit, unrelated to schema — but that's a small part. The bulk depends on ExampleModel schema. Mixed? The get_document_model removal is a separate cleanup (removal of deprecated settings function). Hmm, but dominant change is model rename which depends on schema (CreateModel). The test_get_document_model deletion depends on settings.py change, not schema. That's a relevant non-schema chunk. I'd say mista... but the model rename could be seen as part of test suite fix. The migration created ExampleModel; the test changes use it → schema. The get_document_model removal → feature. So mista.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Test file renamed TestModel→ExampleModel, created by migration. Entire diff depends on new model. Also removes get_document_model test — that's removal of deprecated function? Actually models.py removed execute; settings removed get_document_model. The removal of test_get_document_model relates to function removal in same commit, unrelated to schema — but that's a small part. The bulk depends on ExampleModel schema. Mixed? The get_document_model removal is a separate cleanup (removal of deprecated settings function). Hmm, but dominant change is model rename which depends on schema (CreateModel). The test_get_document_model deletion depends on settings.py change, not schema. That's a relevant non-schema chunk. I'd say mista... but the model rename could be seen as part of test suite fix. The migration created ExampleModel; the test changes use it → schema. The get_document_model removal → feature. So mista.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2035,
+   "completion_tokens": 291,
+   "total_tokens": 2326,
+   "cost": 0.00354572,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00354572,
+    "upstream_inference_prompt_cost": 0.00226532,
+    "upstream_inference_completions_cost": 0.0012804
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 184,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "mista",
+    "path": "tests/test_settings.py",
+    "reason": "A maior parte troca TestModel por ExampleModel e depende diretamente do CreateModel da migration 0001_initial; porém, a remoção do teste `test_get_document_model` e do import de `get_document_model` decorre da remoção da função nas settings (mesma limpeza do commit, ex. remoção de `execute` em models.py), não do schema."
+   }
+  ]
+ }
+}

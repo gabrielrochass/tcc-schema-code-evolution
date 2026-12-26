@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C034",
+ "date": "2026-12-26",
+ "prompt_sha256": "40fc1e62c770d07a90b830ebf495949756821b1814b21bea3666ca0dbdc772d4",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "apps/knowledge/views/termbase.py",
+    "reason": "O arquivo novo expõe só o CRUD de Termbase via TermbaseSerializers. Sem a tabela termbase criada na migration, nenhum endpoint funcionaria.",
+    "label": "schema"
+   }
+  ]
+ }
+}

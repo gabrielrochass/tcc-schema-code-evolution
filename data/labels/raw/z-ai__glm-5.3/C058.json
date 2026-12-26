@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C058",
+ "date": "2026-12-26T20:55:22+00:00",
+ "prompt_sha256": "da77cff26199fbcd48e3faeed457f3c0c90e04debc6c1c8c04d038f41f2d2e23",
+ "cost": 0.00290532,
+ "response": {
+  "id": "gen-1798318512-At2AY7s8fh5UdFh7hFVM",
+  "object": "chat.completion",
+  "created": 1798318512,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"feature\", \"path\": \"fastrunner/views/run_all_auto_case.py\", \"reason\": \"A alteração apenas move a URL base do relatório de uma constante hardcoded para settings.BASE_REPORT_URL; não usa os novos campos ci_metadata/ci_job_id/ci_project_id e funcionaria sem a migration.\"}]}",
+     "refusal": null,
+     "reasoning": "Change: base_report_url hardcoded → settings. No dependence on schema fields. Feature/refactor.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Change: base_report_url hardcoded → settings. No dependence on schema fields. Feature/refactor.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2203,
+   "completion_tokens": 92,
+   "total_tokens": 2295,
+   "cost": 0.00290532,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00290532,
+    "upstream_inference_prompt_cost": 0.00250052,
+    "upstream_inference_completions_cost": 0.0004048
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 19,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "feature",
+    "path": "fastrunner/views/run_all_auto_case.py",
+    "reason": "A alteração apenas move a URL base do relatório de uma constante hardcoded para settings.BASE_REPORT_URL; não usa os novos campos ci_metadata/ci_job_id/ci_project_id e funcionaria sem a migration."
+   }
+  ]
+ }
+}

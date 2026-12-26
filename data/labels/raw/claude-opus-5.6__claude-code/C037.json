@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C037",
+ "date": "2026-12-26",
+ "prompt_sha256": "684e200987281ad76d586c75de587da4253c18ac84c09028443926af8e60c519",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "apps/accounts/views.py",
+    "reason": "_handle_photo_update grava e apaga user.avatar, campo novo, mas a troca de nome, e-mail e senha e a exclusão de conta são trechos relevantes que não dependem dele.",
+    "label": "mista"
+   },
+   {
+    "path": "templates/workspaces/detail.html",
+    "reason": "Remove a descrição do workspace e um </div>, sem relação com o avatar do usuário nem com a página de configurações da conta.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

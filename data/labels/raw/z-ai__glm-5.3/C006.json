@@ -1,0 +1,67 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C006",
+ "date": "2026-12-26T20:50:54+00:00",
+ "prompt_sha256": "23d336f1d78e005d8bc56ca074827dbd3396618da20fb23745f90394f1c178bb",
+ "cost": 0.00572012,
+ "response": {
+  "id": "gen-1798318243-za01L3LiryhDDWQC9dCd",
+  "object": "chat.completion",
+  "created": 1798318243,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"OpenBench/views.py\", \"reason\": \"As mudanças usam diretamente o novo schema: `select_related('spsa_run')` e o novo endpoint `api_spsa` que consome `spsa_param_digest(workload)` dos novos modelos SPSARun/SPSAParameter; sem as migrations isso não funcionaria.\"}, {\"label\": \"schema\", \"path\": \"Templates/OpenBench/workload.html\", \"reason\": \"O template troca `workload.spsa.*` (JSON antigo removido) por `workload.spsa_run.*`, exibindo os campos do novo modelo SPSARun criado pela migration.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4003,
+   "completion_tokens": 159,
+   "total_tokens": 4162,
+   "cost": 0.00572012,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00572012,
+    "upstream_inference_prompt_cost": 0.00502052,
+    "upstream_inference_completions_cost": 0.0006996
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "OpenBench/views.py",
+    "reason": "As mudanças usam diretamente o novo schema: `select_related('spsa_run')` e o novo endpoint `api_spsa` que consome `spsa_param_digest(workload)` dos novos modelos SPSARun/SPSAParameter; sem as migrations isso não funcionaria."
+   },
+   {
+    "label": "schema",
+    "path": "Templates/OpenBench/workload.html",
+    "reason": "O template troca `workload.spsa.*` (JSON antigo removido) por `workload.spsa_run.*`, exibindo os campos do novo modelo SPSARun criado pela migration."
+   }
+  ]
+ }
+}

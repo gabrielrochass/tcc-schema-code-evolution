@@ -1,0 +1,80 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C043",
+ "date": "2026-12-26T20:54:02+00:00",
+ "prompt_sha256": "4a5248eba4014ec1af6a082d414b0ce4942f7b0846536284ac945348d217c358",
+ "cost": 0.00293012,
+ "response": {
+  "id": "gen-1798318431-ipRb9CIgw7GahLI3pzii",
+  "object": "chat.completion",
+  "created": 1798318431,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"nao_relacionada\", \"path\": \"sample/views.py\", \"reason\": \"Contém apenas o boilerplate padrão do Django ('# Create your views here'), sem nenhuma relação com o schema ou com a funcionalidade de clonagem.\"}, {\"label\": \"nao_relacionada\", \"path\": \"sample/tests.py\", \"reason\": \"Apenas o boilerplate vazio de testes do Django; não usa nem testa os modelos criados pela migration.\"}, {\"label\": \"feature\", \"path\": \"model_clone/templates/admin/change_form_object_tools.html\", \"reason\": \"O template adiciona o link 'Duplicate' como object tool, parte da funcionalidade do commit de mover o submit row; não depende de nenhum campo/modelo criado pela migration.\"}]}",
+     "refusal": null,
+     "reasoning": "views/tests are boilerplate, no relation to schema. Template is part of admin duplicate feature (object tool link) — feature, not schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "views/tests are boilerplate, no relation to schema. Template is part of admin duplicate feature (object tool link) — feature, not schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1875,
+   "completion_tokens": 202,
+   "total_tokens": 2077,
+   "cost": 0.00293012,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00293012,
+    "upstream_inference_prompt_cost": 0.00204132,
+    "upstream_inference_completions_cost": 0.0008888
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 29,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "nao_relacionada",
+    "path": "sample/views.py",
+    "reason": "Contém apenas o boilerplate padrão do Django ('# Create your views here'), sem nenhuma relação com o schema ou com a funcionalidade de clonagem."
+   },
+   {
+    "label": "nao_relacionada",
+    "path": "sample/tests.py",
+    "reason": "Apenas o boilerplate vazio de testes do Django; não usa nem testa os modelos criados pela migration."
+   },
+   {
+    "label": "feature",
+    "path": "model_clone/templates/admin/change_form_object_tools.html",
+    "reason": "O template adiciona o link 'Duplicate' como object tool, parte da funcionalidade do commit de mover o submit row; não depende de nenhum campo/modelo criado pela migration."
+   }
+  ]
+ }
+}

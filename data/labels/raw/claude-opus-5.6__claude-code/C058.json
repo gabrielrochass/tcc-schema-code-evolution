@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C058",
+ "date": "2026-12-26",
+ "prompt_sha256": "da77cff26199fbcd48e3faeed457f3c0c90e04debc6c1c8c04d038f41f2d2e23",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "fastrunner/views/run_all_auto_case.py",
+    "reason": "Só troca a URL fixa base_report_url por settings.BASE_REPORT_URL em uma view já existente; é refatoração de configuração, sem uso dos campos ci_* nem da integração com o gitlab-ci.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

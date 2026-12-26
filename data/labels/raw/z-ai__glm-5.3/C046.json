@@ -1,0 +1,67 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C046",
+ "date": "2026-12-26T20:54:19+00:00",
+ "prompt_sha256": "e49d43365b01fa832c4ad3436ef0ea3deae813f9bdf4277907836c5da1964d59",
+ "cost": 0.00214472,
+ "response": {
+  "id": "gen-1798318449-hsUgbsxtf9764gMdwUjH",
+  "object": "chat.completion",
+  "created": 1798318449,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"helpdesk/views/staff.py\", \"reason\": \"A única mudança adiciona 'dedicated_time': queue.dedicated_time ao dicionário, exibindo o novo campo criado pela migration; sem o campo, o código falharia (AttributeError).\"}, {\"label\": \"schema\", \"path\": \"helpdesk/templates/helpdesk/report_index.html\", \"reason\": \"O template passa a exibir queue.dedicated_time, que só existe devido ao AddField da migration.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1578,
+   "completion_tokens": 118,
+   "total_tokens": 1696,
+   "cost": 0.00214472,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00214472,
+    "upstream_inference_prompt_cost": 0.00162552,
+    "upstream_inference_completions_cost": 0.0005192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "helpdesk/views/staff.py",
+    "reason": "A única mudança adiciona 'dedicated_time': queue.dedicated_time ao dicionário, exibindo o novo campo criado pela migration; sem o campo, o código falharia (AttributeError)."
+   },
+   {
+    "label": "schema",
+    "path": "helpdesk/templates/helpdesk/report_index.html",
+    "reason": "O template passa a exibir queue.dedicated_time, que só existe devido ao AddField da migration."
+   }
+  ]
+ }
+}

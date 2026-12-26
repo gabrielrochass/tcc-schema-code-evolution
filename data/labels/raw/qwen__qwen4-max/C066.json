@@ -1,0 +1,70 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C066",
+ "date": "2026-12-26T20:55:55+00:00",
+ "prompt_sha256": "dc35348f4c6a0279f9ccd9af97bd50b4b79b8313ec2a9f0e5aa87920884608a6",
+ "cost": 0.004201755,
+ "response": {
+  "id": "gen-1798318544-E6lJK7cRmsSv1gR99sY7",
+  "object": "chat.completion",
+  "created": 1798318544,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"invoicing/templates/invoicing/formatters/html.html\", \"reason\": \"A nova coluna exibe `{{ item.discount|default:0 }}`, campo criado em Item pela migration, e o bloco removido usava `invoice.discount` e `invoice.discount_value`, eliminados junto com o campo em Invoice; o ajuste de layout (col-md-6 → col-md-12) é consequência trivial dessa remoção.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "The template adds item.discount column and removes invoice.discount/discount_value block — both depend on schema change. Label schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The template adds item.discount column and removes invoice.discount/discount_value block — both depend on schema change. Label schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 3048,
+   "completion_tokens": 129,
+   "total_tokens": 3177,
+   "cost": 0.004201755,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.004201755,
+    "upstream_inference_prompt_cost": 0.00365028,
+    "upstream_inference_completions_cost": 0.000551475
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 24,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "invoicing/templates/invoicing/formatters/html.html",
+    "reason": "A nova coluna exibe `{{ item.discount|default:0 }}`, campo criado em Item pela migration, e o bloco removido usava `invoice.discount` e `invoice.discount_value`, eliminados junto com o campo em Invoice; o ajuste de layout (col-md-6 → col-md-12) é consequência trivial dessa remoção.",
+    "label": "schema"
+   }
+  ]
+ }
+}

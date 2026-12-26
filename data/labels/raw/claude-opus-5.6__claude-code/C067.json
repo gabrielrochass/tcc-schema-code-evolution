@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C067",
+ "date": "2026-12-26",
+ "prompt_sha256": "c922387c207f22cd84cb12825d735529ba9daaf6bd3ca052604b8fff7e84e1b3",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "machina/apps/forum/views.py",
+    "reason": "O select_related('last_post', 'last_post__poster') só funciona porque last_post deixou de ser cached_property e virou ForeignKey na migration.",
+    "label": "schema"
+   }
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C052",
+ "date": "2026-12-26T20:54:55+00:00",
+ "prompt_sha256": "7eed8924d0be50243e7aad329438e18aec6f6ef18bf1381d4c9d0789a71f36e1",
+ "cost": 0.00538012,
+ "response": {
+  "id": "gen-1798318483-JpNemkkWCaZvgaaphoY0",
+  "object": "chat.completion",
+  "created": 1798318483,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"koalixcrm/auth/oidc_views.py\", \"reason\": \"A alteração passa adiante o claim 'iss' explicitamente para o 'issuer check' do group sync, que compara contra o campo OidcTenant.issuer recém-criado; sem o modelo novo esse uso não faria sentido.\"}, {\"label\": \"schema\", \"path\": \"koalixcrm/core/tests/test_grant_service_account_command.py\", \"reason\": \"Todos os testes consultam/criam ServiceAccountGrant, tabela criada pela migration 0011; sem a mudança de schema os testes falham.\"}]}",
+     "refusal": null,
+     "reasoning": "oidc_views.py: adds 'iss' claim passthrough — needed for issuer check against OidcTenant.issuer, depends on schema. → schema.\n\nTest file: tests command writing ServiceAccountGrant rows — depends on schema. → schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "oidc_views.py: adds 'iss' claim passthrough — needed for issuer check against OidcTenant.issuer, depends on schema. → schema.\n\nTest file: tests command writing ServiceAccountGrant rows — depends on schema. → schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 3647,
+   "completion_tokens": 195,
+   "total_tokens": 3842,
+   "cost": 0.00538012,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00538012,
+    "upstream_inference_prompt_cost": 0.00452212,
+    "upstream_inference_completions_cost": 0.000858
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 50,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "koalixcrm/auth/oidc_views.py",
+    "reason": "A alteração passa adiante o claim 'iss' explicitamente para o 'issuer check' do group sync, que compara contra o campo OidcTenant.issuer recém-criado; sem o modelo novo esse uso não faria sentido."
+   },
+   {
+    "label": "schema",
+    "path": "koalixcrm/core/tests/test_grant_service_account_command.py",
+    "reason": "Todos os testes consultam/criam ServiceAccountGrant, tabela criada pela migration 0011; sem a mudança de schema os testes falham."
+   }
+  ]
+ }
+}

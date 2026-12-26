@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C082",
+ "date": "2026-12-26",
+ "prompt_sha256": "108c0b4a42420e78f35fdb601b25c672633b9baedfca5b6e8872f67e28b9341a",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "bom/views/views.py",
+    "reason": "`update(sourcing_enabled=...)` decorre do campo renomeado, mas a troca de `mouser_parts()` por `flat_bom.sourcing_parts()` é refatoração de método e variável, sem depender da coluna.",
+    "label": "mista"
+   },
+   {
+    "path": "bom/third_party_apis/test_apis.py",
+    "reason": "Os testes cobrem `MouserProvider`, `offers_to_seller_parts` e o cache da API, que são a refatoração da integração; nenhum depende dos campos renomeados.",
+    "label": "feature"
+   },
+   {
+    "path": "bom/templates/bom/settings.html",
+    "reason": "A única mudança troca `part_class.mouser_enabled` por `part_class.sourcing_enabled`, consequência direta do RenameField.",
+    "label": "schema"
+   }
+  ]
+ }
+}

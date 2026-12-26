@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C052",
+ "date": "2026-12-26T20:54:55+00:00",
+ "prompt_sha256": "7eed8924d0be50243e7aad329438e18aec6f6ef18bf1381d4c9d0789a71f36e1",
+ "cost": 0.006766755,
+ "response": {
+  "id": "gen-1798318480-g5tjLynhC48bwAovjJDY",
+  "object": "chat.completion",
+  "created": 1798318480,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"koalixcrm/auth/oidc_views.py\", \"reason\": \"A única alteração é propagar `'iss': claims.get('iss')` explicitamente \\\"for the group sync's issuer check\\\", que só existe porque o modelo OidcTenant (campo `issuer` único) foi criado; sem a tabela de tenants registered o claim não teria consumidor.\", \"label\": \"schema\"}, {\"path\": \"koalixcrm/core/tests/test_grant_service_account_command.py\", \"reason\": \"Todo o arquivo importa e asserta sobre `ServiceAccountGrant.objects.filter/create`, ou seja, testa a existência e a unicidade das linhas do modelo criado pela migration; sem o modelo nenhum teste roda.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "oidc_views.py: adds 'iss' passthrough for issuer check against OidcTenant.issuer. Without the schema (OidcTenant model), the issuer check wouldn't exist. But the change itself is just carrying a claim through — it's plumbing that supports the group sync feature which depends on OidcTenant. Does it depend on schema? The 'iss' claim is used to look up OidcTenant by issuer. Without OidcTenant model, carrying iss would be pointless. Indirect use counts as schema per rule 2. Hmm, but rule 2 talks about tests calling functions whose result only exists due to new field. Here the added line's purpose is the issuer check against OidcTenant registrations — depends on schema. I'd label schema. Alternatively feature: it's just passing a standard claim, works regardless. But the reason for change is the tenant lookup. I lean schema.\n\nTest file: entirely tests ServiceAccountGrant creation — schema.\n\nActually consider: oidc_views change is one line carrying 'iss'; without OidcTenant, no issuer check exists, so line has no purpose. Label schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "oidc_views.py: adds 'iss' passthrough for issuer check against OidcTenant.issuer. Without the schema (OidcTenant model), the issuer check wouldn't exist. But the change itself is just carrying a claim through — it's plumbing that supports the group sync feature which depends on OidcTenant. Does it depend on schema? The 'iss' claim is used to look up OidcTenant by issuer. Without OidcTenant model, carrying iss would be pointless. Indirect use counts as schema per rule 2. Hmm, but rule 2 talks about tests calling functions whose result only exists due to new field. Here the added line's purpose is the issuer check against OidcTenant registrations — depends on schema. I'd label schema. Alternatively feature: it's just passing a standard claim, works regardless. But the reason for change is the tenant lookup. I lean schema.\n\nTest file: entirely tests ServiceAccountGrant creation — schema.\n\nActually consider: oidc_views change is one line carrying 'iss'; without OidcTenant, no issuer check exists, so line has no purpose. Label schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4053,
+   "completion_tokens": 394,
+   "total_tokens": 4447,
+   "cost": 0.006766755,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.006766755,
+    "upstream_inference_prompt_cost": 0.005082405,
+    "upstream_inference_completions_cost": 0.00168435
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 236,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "koalixcrm/auth/oidc_views.py",
+    "reason": "A única alteração é propagar `'iss': claims.get('iss')` explicitamente \"for the group sync's issuer check\", que só existe porque o modelo OidcTenant (campo `issuer` único) foi criado; sem a tabela de tenants registered o claim não teria consumidor.",
+    "label": "schema"
+   },
+   {
+    "path": "koalixcrm/core/tests/test_grant_service_account_command.py",
+    "reason": "Todo o arquivo importa e asserta sobre `ServiceAccountGrant.objects.filter/create`, ou seja, testa a existência e a unicidade das linhas do modelo criado pela migration; sem o modelo nenhum teste roda.",
+    "label": "schema"
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C080",
+ "date": "2026-12-26T20:57:14+00:00",
+ "prompt_sha256": "cd59ddcd02ed813229e45208241fc447ff1141ba256d4831fe2d536ae9fbbecd",
+ "cost": 0.00367432,
+ "response": {
+  "id": "gen-1798318623-GACMdHoY518dCbvNnCds",
+  "object": "chat.completion",
+  "created": 1798318623,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"onadata/apps/viewer/views.py\", \"reason\": \"A view agora verifica attachment.deleted_at, o campo criado pela migration; sem o campo novo (rename de replaced_at para deleted_at) a verificação falharia.\"}, {\"label\": \"mista\", \"path\": \"onadata/apps/api/tests/viewsets/test_attachment_viewset.py\", \"reason\": \"O trecho que renomeia consultas de replaced_at para deleted_at depende do schema, mas o novo teste test_storage_counters_still_accurate_on_hard_delete e as limpezas de variáveis locais (xform → self.xform) pertencem à correção do duplo subtrair e não dependem do campo novo.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2526,
+   "completion_tokens": 164,
+   "total_tokens": 2690,
+   "cost": 0.00367432,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00367432,
+    "upstream_inference_prompt_cost": 0.00295272,
+    "upstream_inference_completions_cost": 0.0007216
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "onadata/apps/viewer/views.py",
+    "reason": "A view agora verifica attachment.deleted_at, o campo criado pela migration; sem o campo novo (rename de replaced_at para deleted_at) a verificação falharia."
+   },
+   {
+    "label": "mista",
+    "path": "onadata/apps/api/tests/viewsets/test_attachment_viewset.py",
+    "reason": "O trecho que renomeia consultas de replaced_at para deleted_at depende do schema, mas o novo teste test_storage_counters_still_accurate_on_hard_delete e as limpezas de variáveis locais (xform → self.xform) pertencem à correção do duplo subtrair e não dependem do campo novo."
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C072",
+ "date": "2026-12-26",
+ "prompt_sha256": "c2803d4fa779b2fd6383c03a2968285dc86bcd7da5caa9c0ee738984afd858c4",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "tests/core/conftest.py",
+    "reason": "A fixture cria GlobalPartner com campos que já existiam; a migration só altera o rótulo da choice 500 ('Bronze ($500)'), e o valor sponsor_level_annual=500 já era válido.",
+    "label": "feature"
+   },
+   {
+    "path": "templates/includes/_main_sponsors.html",
+    "reason": "O template troca os patrocinadores fixos por laços sobre partner.website_url, logo e style, campos já existentes; não exibe o rótulo da choice alterada na migration.",
+    "label": "feature"
+   }
+  ]
+ }
+}

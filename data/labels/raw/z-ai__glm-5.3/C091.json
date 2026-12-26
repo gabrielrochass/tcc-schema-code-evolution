@@ -1,0 +1,75 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C091",
+ "date": "2026-12-26T20:58:17+00:00",
+ "prompt_sha256": "a51b2ca935e1a5b06785b493c3bdadce5126e15d8be3325471100fe519bcee9a",
+ "cost": 0.00504312,
+ "response": {
+  "id": "gen-1798318685-ZWtgdok03se4jjuTaaMA",
+  "object": "chat.completion",
+  "created": 1798318685,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"api_v2/views/condition.py\", \"reason\": \"Todo o diff adiciona o ConditionConceptViewSet e o ConditionConceptFilterSet, que referenciam diretamente o novo modelo models.ConditionConcept e seus campos (key, conditions) criados pela migration; sem o schema, o viewset não existiria nem funcionaria.\"}, {\"label\": \"nao_relacionada\", \"path\": \"api_v2/tests/responses/TestObjects.test_wish_example.received.json\", \"reason\": \"A exclusão deste snapshot de resposta de teste do spell 'wish' não tem ligação com o ConditionConcept nem com a funcionalidade do commit; é remoção de fixture de teste não relacionada ao schema.\"}]}",
+     "refusal": null,
+     "reasoning": "views/condition.py: new viewset for ConditionConcept — depends on new model → schema.\n\nTest JSON deleted: no relation to schema or feature → nao_relacionada.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "views/condition.py: new viewset for ConditionConcept — depends on new model → schema.\n\nTest JSON deleted: no relation to schema or feature → nao_relacionada.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 3400,
+   "completion_tokens": 197,
+   "total_tokens": 3597,
+   "cost": 0.00504312,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00504312,
+    "upstream_inference_prompt_cost": 0.00417632,
+    "upstream_inference_completions_cost": 0.0008668
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 35,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "api_v2/views/condition.py",
+    "reason": "Todo o diff adiciona o ConditionConceptViewSet e o ConditionConceptFilterSet, que referenciam diretamente o novo modelo models.ConditionConcept e seus campos (key, conditions) criados pela migration; sem o schema, o viewset não existiria nem funcionaria."
+   },
+   {
+    "label": "nao_relacionada",
+    "path": "api_v2/tests/responses/TestObjects.test_wish_example.received.json",
+    "reason": "A exclusão deste snapshot de resposta de teste do spell 'wish' não tem ligação com o ConditionConcept nem com a funcionalidade do commit; é remoção de fixture de teste não relacionada ao schema."
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C045",
+ "date": "2026-12-26T20:54:17+00:00",
+ "prompt_sha256": "4177cea5c7a1248823fd9fa48f1190d9a4f4c3f9154e80ffd7cfc591376831b6",
+ "cost": 0.011860275,
+ "response": {
+  "id": "gen-1798318439-tbWSAm4z6gJEDfTzRkRv",
+  "object": "chat.completion",
+  "created": 1798318439,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"cl/alerts/views.py\", \"reason\": \"A troca de `existing_alert.update(...)` por `da_alert.save()` serve apenas para acionar a nova lógica de `save()` que atualiza `date_created`; nada usa o novo valor de choices de `event_type`.\", \"label\": \"feature\"}, {\"path\": \"cl/alerts/tests.py\", \"reason\": \"Há testes que só exercitam a atualização de `date_created` e o relatório (`test_docket_alert_patch`, `OldDocketAlertsReportToggleTest`), independentes do schema, e também `OldDocketAlertsWebhooksTest` que cria `WebhookFactory(event_type=WebhookEventType.OLD_DOCKET_ALERTS_REPORT)`, valor que só existe pela alteração do campo.\", \"label\": \"mista\"}, {\"path\": \"cl/users/templates/includes/old_alerts_report_webhook_dummy_curl.txt\", \"reason\": \"O exemplo novo documenta o payload do evento `\\\"event_type\\\":4`, valor que só passa a existir com o novo choice `OLD_DOCKET_ALERTS_REPORT` adicionado ao campo `event_type`.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "The schema change is only adding a choice value OLD_DOCKET_ALERTS_REPORT = 4 to event_type choices (AlterField choices). That's the schema change.\n\nviews.py: change uses save() instead of update() to force date_created update — depends on model save() method, not schema. So feature.\n\ntests.py: contains tests for date_created toggling (feature) and OldDocketAlertsWebhooksTest using WebhookEventType.OLD_DOCKET_ALERTS_REPORT (schema-dependent). So mista.\n\ncurl template: new file with \"event_type\":4 — depends on new choice value. But is it schema? The dummy payload documents new webhook event type 4, which only exists due to the new choice. Rule 2: indirect use counts. The event_type 4 value exists only because of the new choice. So schema. Hmm, but the template mostly documents payload structure of old alerts report (feature). The decisive bit \"event_type\":4 depends on schema. Could be mista? The whole file is a new dummy example for the new webhook event; its existence hinges on the new event type. I'd label schema — the entire file exists to document event type 4. Actually one could argue mista since payload fields old_alerts etc. are feature. But the file's purpose is the new event type example; without the new choice, event_type 4 invalid. Label schema.\n\nHmm, careful: choices alteration is metadata-ish but rule 5 says only RunPython/verbose_name/help_text; choices AlterField counts as schema. Yes.\n\nFor tests.py mista clearly.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The schema change is only adding a choice value OLD_DOCKET_ALERTS_REPORT = 4 to event_type choices (AlterField choices). That's the schema change.\n\nviews.py: change uses save() instead of update() to force date_created update — depends on model save() method, not schema. So feature.\n\ntests.py: contains tests for date_created toggling (feature) and OldDocketAlertsWebhooksTest using WebhookEventType.OLD_DOCKET_ALERTS_REPORT (schema-dependent). So mista.\n\ncurl template: new file with \"event_type\":4 — depends on new choice value. But is it schema? The dummy payload documents new webhook event type 4, which only exists due to the new choice. Rule 2: indirect use counts. The event_type 4 value exists only because of the new choice. So schema. Hmm, but the template mostly documents payload structure of old alerts report (feature). The decisive bit \"event_type\":4 depends on schema. Could be mista? The whole file is a new dummy example for the new webhook event; its existence hinges on the new event type. I'd label schema — the entire file exists to document event type 4. Actually one could argue mista since payload fields old_alerts etc. are feature. But the file's purpose is the new event type example; without the new choice, event_type 4 invalid. Label schema.\n\nHmm, careful: choices alteration is metadata-ish but rule 5 says only RunPython/verbose_name/help_text; choices AlterField counts as schema. Yes.\n\nFor tests.py mista clearly.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 6583,
+   "completion_tokens": 580,
+   "total_tokens": 7163,
+   "cost": 0.011860275,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.011860275,
+    "upstream_inference_prompt_cost": 0.009380775,
+    "upstream_inference_completions_cost": 0.0024795
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 331,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "cl/alerts/views.py",
+    "reason": "A troca de `existing_alert.update(...)` por `da_alert.save()` serve apenas para acionar a nova lógica de `save()` que atualiza `date_created`; nada usa o novo valor de choices de `event_type`.",
+    "label": "feature"
+   },
+   {
+    "path": "cl/alerts/tests.py",
+    "reason": "Há testes que só exercitam a atualização de `date_created` e o relatório (`test_docket_alert_patch`, `OldDocketAlertsReportToggleTest`), independentes do schema, e também `OldDocketAlertsWebhooksTest` que cria `WebhookFactory(event_type=WebhookEventType.OLD_DOCKET_ALERTS_REPORT)`, valor que só existe pela alteração do campo.",
+    "label": "mista"
+   },
+   {
+    "path": "cl/users/templates/includes/old_alerts_report_webhook_dummy_curl.txt",
+    "reason": "O exemplo novo documenta o payload do evento `\"event_type\":4`, valor que só passa a existir com o novo choice `OLD_DOCKET_ALERTS_REPORT` adicionado ao campo `event_type`.",
+    "label": "schema"
+   }
+  ]
+ }
+}

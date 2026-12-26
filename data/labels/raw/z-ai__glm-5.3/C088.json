@@ -1,0 +1,67 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C088",
+ "date": "2026-12-26T20:58:02+00:00",
+ "prompt_sha256": "05326eec234860ebfc0e4f389ad6a55b80260dfc33a7c9021572ee756739f975",
+ "cost": 0.00298472,
+ "response": {
+  "id": "gen-1798318671-AjgAjUZUosxnJoljt1lS",
+  "object": "chat.completion",
+  "created": 1798318671,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"feature\", \"path\": \"bookwyrm/views/imports/manually_review.py\", \"reason\": \"As novas views approve_import_item/delete_import_item usam apenas campos já existentes (book_guess, book, fail_reason); não dependem do novo campo 'source' nem da alteração de resolve(). A funcionalidade pertence ao mesmo commit mas funcionaria sem a migration.\"}, {\"label\": \"feature\", \"path\": \"bookwyrm/templates/import/manual_review.html\", \"reason\": \"O template adiciona forms POST para aprovar/deletar itens, sem referenciar o campo novo 'source'; a mudança funciona sem a alteração de schema.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2090,
+   "completion_tokens": 146,
+   "total_tokens": 2236,
+   "cost": 0.00298472,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00298472,
+    "upstream_inference_prompt_cost": 0.00234232,
+    "upstream_inference_completions_cost": 0.0006424
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "feature",
+    "path": "bookwyrm/views/imports/manually_review.py",
+    "reason": "As novas views approve_import_item/delete_import_item usam apenas campos já existentes (book_guess, book, fail_reason); não dependem do novo campo 'source' nem da alteração de resolve(). A funcionalidade pertence ao mesmo commit mas funcionaria sem a migration."
+   },
+   {
+    "label": "feature",
+    "path": "bookwyrm/templates/import/manual_review.html",
+    "reason": "O template adiciona forms POST para aprovar/deletar itens, sem referenciar o campo novo 'source'; a mudança funciona sem a alteração de schema."
+   }
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C015",
+ "date": "2026-12-26",
+ "prompt_sha256": "af4ed57e459fafd8302772005edfac3afdbaada3650cb15512791afe3205c76a",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "promgen/views.py",
+    "reason": "Os filtros passam a comparar value com str(request.user.pk), parte da correção de código do notificador. A migration só converte registros antigos, e a consulta funciona para os novos sem ela.",
+    "label": "feature"
+   },
+   {
+    "path": "promgen/tests/notification/test_user_email.py",
+    "reason": "Os testes criam seus próprios registros com value=str(one.owner.pk) para o novo comportamento do notificador e não dependem da conversão de dados da migration.",
+    "label": "feature"
+   },
+   {
+    "path": "promgen/templates/promgen/service_action_button_group.html",
+    "reason": "O formulário passa a enviar request.user.pk em vez do username para novas inscrições, o que funciona sem a conversão dos registros antigos.",
+    "label": "feature"
+   }
+  ]
+ }
+}

@@ -31,13 +31,13 @@ flowchart TD
     end
 
     subgraph "4. Correlacao"
-        I --> J["git log --diff-filter=A\ncommit que introduziu cada migration"]
-        J --> K["git diff-tree --numstat\narquivos e LOC alteradas"]
+        I --> J["Historico das migrations\n(sem --follow)\ncommit que introduziu cada uma"]
+        J --> K["git diff-tree\narquivos alterados"]
     end
 
     subgraph "5. Classificacao e Metricas"
         K --> L["Classificacao por camada\nDjango (model, view, admin...)"]
-        L --> M["Calculo de metricas\nchurn, spread, co-evolution ratio"]
+        L --> M["Metricas por commit\npresenca por camada, baseline,\namostra rotulada"]
     end
 
     subgraph "6. Analise"
@@ -53,14 +53,18 @@ flowchart TD
     style CV fill:#8e44ad,color:#fff
 ```
 
-A pipeline é implementada por quatro scripts Python, cada um responsável por uma ou mais etapas. A Tabela 1 resume a correspondência entre etapas, scripts e artefatos produzidos.
+A pipeline é implementada por scripts Python, cada um responsável por uma ou mais etapas. A Tabela 1 resume a correspondência entre etapas, scripts e artefatos produzidos.
 
 | Etapa | Script | Entrada | Saída |
 |-------|--------|---------|-------|
 | Coleta + Filtragem | `mine_repositories_full.py` | GitHub Search API | `candidates_full.csv` |
 | Classificação | `classify_repos.py` | `candidates_full.json` + GitHub API | `corpus_classification_auto.json` |
 | Extração | `extract_migrations.py` | Repositórios clonados | `migrations.json` |
-| Correlação + Métricas | `analyze_coevolution.py` | Repositórios clonados | `coevolution.json` |
+| Ligação migration-commit | `analyze_coevolution.py` | Repositórios clonados | `coevolution.json` |
+| Grupo de comparação | `sample_baseline.py` | Repositórios clonados | `baseline_commits.json` |
+| Métricas e testes | `compute_metrics.py` | Arquivos JSON acima | `results/metrics.json`, `results/metrics.md` |
+| Amostra e rotulagem | `sample_commits.py`, `label_with_llms.py`, `aggregate_labels.py` | `coevolution.json` e clones | `data/labels/`, `results/labels.json` |
+| Figuras | `generate_figures.py` | Resultados acima | `results/figures/` |
 
 Todos os scripts estão disponíveis no repositório do projeto e podem ser executados de forma independente ou sequencial, garantindo a reprodutibilidade dos resultados.
 
@@ -82,13 +86,13 @@ flowchart LR
     style E fill:#27ae60,color:#fff
 ```
 
-Para ser incluído no corpus, um repositório deve satisfazer simultaneamente os seguintes critérios: (1) ser um projeto Django real, verificado pela presença de `manage.py` e de Django como dependência em `requirements.txt` ou `pyproject.toml`; (2) ter Python como linguagem principal; (3) não ser um fork; (4) ter recebido push nos últimos dois anos, indicando atividade recente; (5) ter pelo menos 20 estrelas no GitHub, como proxy de relevância e uso da comunidade; (6) conter pelo menos 15 arquivos de migration, assegurando histórico suficiente de evolução de schema; e (7) possuir pelo menos uma app Django com migrations.
+Para ser incluído no corpus, um repositório deve satisfazer simultaneamente os seguintes critérios: (1) ser um projeto Django real, verificado pela presença de `manage.py` e de Django como dependência em `requirements.txt` ou `pyproject.toml`; (2) ter Python como linguagem principal; (3) não ser um fork; (4) ter recebido push nos últimos dois anos, indicando atividade recente; (5) ter pelo menos 20 estrelas no GitHub, como filtro de projetos pessoais ou de teste, e não como medida de qualidade; (6) conter pelo menos 15 arquivos de migration, assegurando histórico suficiente de evolução de schema; e (7) possuir pelo menos uma app Django com migrations.
 
-O limiar de 15 migrations foi escolhido para garantir que o repositório possua histórico suficiente de evolução de schema para análise estatística significativa, filtrando projetos com schema trivial ou estático.
+O limiar de 15 migrations foi escolhido para garantir que o repositório possua histórico suficiente de evolução de schema para análise, filtrando projetos com schema trivial ou estático. O valor é uma escolha do autor; a Seção 5.1.2 mostra que exigir 20, 30 ou 50 migrations quase não altera os resultados.
 
 ### 4.2.2 Processo de mineração
 
-A coleta foi realizada por meio da GitHub Search API, utilizando a infraestrutura adaptada do projeto STAR-RG/django-smells. O processo de mineração passou por duas iterações. A primeira versão (v1) utilizava uma estratégia de bucket-filling que parava ao preencher quotas de tamanho (Small/Medium/Large), avaliando apenas 300 candidatos em 3 páginas de resultados e identificando 17 repositórios elegíveis. Essa estratégia revelou-se insuficiente: a parada antecipada causava perda sistemática de repositórios com muitas migrations nas páginas posteriores.
+A coleta foi realizada por meio da GitHub Search API, utilizando a infraestrutura adaptada do projeto django-smells (TEIXEIRA; SILVA, 2026). O processo de mineração passou por duas iterações. A primeira versão (v1) utilizava uma estratégia de bucket-filling que parava ao preencher quotas de tamanho (Small/Medium/Large), avaliando apenas 300 candidatos em 3 páginas de resultados e identificando 17 repositórios elegíveis. Essa estratégia revelou-se insuficiente: a parada antecipada causava perda sistemática de repositórios com muitas migrations nas páginas posteriores.
 
 A segunda versão (v2) adotou uma estratégia de full-scan sem parada antecipada, avaliando todas as 10 páginas de resultados (1.000 candidatos). Essa mudança resultou em um ganho de 7,7 vezes no tamanho do corpus: de 17 para 131 repositórios com 15 ou mais migrations. A v2 também incorporou retry com exponential backoff para lidar com erros de conexão da API do GitHub.
 
@@ -96,7 +100,7 @@ A segunda versão (v2) adotou uma estratégia de full-scan sem parada antecipada
 
 Os 131 repositórios elegíveis foram classificados manualmente por sua natureza em três categorias: aplicação full-stack (app), biblioteca reutilizável (lib) ou projeto excluído (exclude). A classificação considerou o nome e descrição do repositório, o propósito do projeto, a presença de views, templates e admin (indicativos de aplicação completa versus componente reutilizável) e o padrão de uso (instalação via pip versus deploy independente).
 
-Sete repositórios foram excluídos por serem projetos didáticos, demos ou tutoriais cujas migrations não representam evolução orgânica de schema. O corpus final contém 124 repositórios: 86 aplicações full-stack e 38 bibliotecas reutilizáveis, totalizando 11.855 migrations.
+Sete repositórios foram excluídos por serem projetos didáticos, demos ou tutoriais cujas migrations não representam evolução orgânica de schema. O corpus final contém 124 repositórios: 86 aplicações full-stack e 38 bibliotecas reutilizáveis, totalizando 11.855 migrations segundo a contagem feita na mineração. Nos clones analisados há 12.173 arquivos de migration, porque os projetos continuaram evoluindo entre as duas etapas e a mineração usava uma contagem mais simples.
 
 ### 4.2.4 Validação da classificação
 
@@ -137,84 +141,90 @@ As operações extraídas são agrupadas em cinco categorias, conforme a Tabela 
 
 Essa abordagem via AST é mais confiável do que a extração de SQL embutido utilizada em estudos anteriores (QIU; LI; SU, 2013), pois explora a estrutura canônica e padronizada das migrations Django, eliminando ambiguidades de parsing textual.
 
-### 4.3.2 Correlação migration-commit
+O extrator reconhece as operações padrão do Django. Operações próprias de extensões, como `AddIndexConcurrently`, ou de criação mais recente, como `RenameIndex`, não são reconhecidas. Das 12.173 migrations, 488 ficaram sem nenhuma operação reconhecida, por esse motivo ou por estarem vazias, e não entram na análise.
 
-Para cada migration extraída, o commit que a introduziu no repositório é identificado por meio do comando `git log --diff-filter=A --format=%H -- <migration_path>`, que retorna o SHA do commit que adicionou o arquivo. Em seguida, `git diff-tree --numstat <SHA>` lista todos os arquivos alterados nesse commit, juntamente com o número de linhas adicionadas e removidas em cada arquivo. A Figura 4 ilustra essa associação.
+### 4.3.2 Ligação entre migration e commit
 
-```mermaid
-flowchart LR
-    A["migration file"] --> B["git log\n--diff-filter=A\n--format=%H"]
-    B --> C["SHA do commit\nque adicionou"]
-    C --> D["git diff-tree\n--numstat SHA"]
-    D --> E["Lista de arquivos\n+ LOC add/rem"]
+Para cada migration, busca-se o commit que a introduziu. O histórico das pastas de migrations de cada repositório é lido uma única vez com `git log --full-history -M100% --diff-filter=ADR --name-status`, e a origem do arquivo é determinada por três regras:
 
-    style A fill:#3498db,color:#fff
-    style E fill:#27ae60,color:#fff
-```
+1. vale a adição que iniciou a vida atual do arquivo; se ele foi apagado e recriado, conta a recriação;
+2. mudanças de pasta ou de nome são seguidas somente quando o conteúdo é idêntico (`-M100%`);
+3. se o Git falhar, o erro é registrado e a execução termina com falha, em vez de tratar o caso como ausência de dados.
 
-A definição operacional de co-evolução adotada neste estudo é a de same-commit co-evolution: uma migration e o código da aplicação são considerados co-evoluídos quando ambos são modificados no mesmo commit que introduziu a migration. Essa é a definição mais simples e reprodutível entre as alternativas possíveis, como discutido na Seção 4.5.
+O comando `git log --follow` não é usado. Ele associa arquivos por semelhança de conteúdo, com limiar padrão de 50%, e migrations são geradas a partir de um mesmo molde. No BookWyrm, por exemplo, a migration `0012_attachment`, criada em novembro de 2020 no commit `88e470571`, era ligada a um commit de fevereiro de 2020 que criou outra migration, `0004_tag`. Usado em uma versão anterior deste estudo, o comando produziu ligações diferentes em 30,2% dos casos (Seção 5.4).
+
+Algumas situações tornam a origem duvidosa. Elas são marcadas nos dados, e as cinco primeiras retiram o commit da análise principal:
+
+| Situação | Migrations | Tratamento |
+|---|---|---|
+| Movida e editada no mesmo commit | 345 | Excluída |
+| Renumerada, em geral para resolver conflito | 236 | Excluída |
+| Importação inicial do repositório | 166 | Excluída |
+| Junção de migrations antigas (*squash*) | 98 | Excluída |
+| Aparece apenas em commit de merge | 28 | Excluída |
+| Apagada e recriada | 313 | Mantida |
+| Adicionada em mais de um ramo | 157 | Mantida |
+
+Uma migration pode ter mais de uma marca. As exclusões reduzem os commits de 7.429 para 7.114, e a Seção 5.4 mostra o efeito. Uma amostra aleatória de 30 ligações alteradas pela correção foi conferida por um segundo método, `git show`, sem divergências.
+
+Para cada commit, `git diff-tree --root --name-only` lista os arquivos alterados. A opção `--root` é necessária para que o primeiro commit de um repositório não apareça como vazio. Linhas alteradas não são medidas, pois isso exigiria baixar o conteúdo dos arquivos e não é necessário para as métricas adotadas.
+
+A definição operacional de co-evolução é a de mudança no mesmo commit: uma migration e outro arquivo co-evoluem quando ambos mudam no commit que introduziu a migration. É a definição mais comum em estudos de co-mudança (OLIVA; GEROSA, 2015) e a mais simples de reproduzir. Ela indica co-ocorrência, não causa.
 
 ### 4.3.3 Classificação de arquivos por camada
 
-Cada arquivo alterado no commit é classificado por seu papel na arquitetura Django, com base em padrões de nomenclatura e caminho de diretório. A Tabela 3 apresenta os critérios de classificação e a Figura 5 ilustra a árvore de decisão.
+Cada arquivo é classificado por nome e caminho, na ordem da tabela. A primeira regra que se aplica define a camada.
 
-| Categoria | Critério |
-|-----------|----------|
-| migration | Dentro de `/migrations/` |
-| model | `models.py` ou dentro de `/models/` |
-| view | `views.py` ou dentro de `/views/` |
-| serializer | `serializers.py` ou dentro de `/serializers/` |
-| form | `forms.py` ou dentro de `/forms/` |
-| admin | `admin.py` |
-| test | Contém 'test' no caminho |
-| url | `urls.py` |
-| template | Arquivo `.html` |
-| other_python | Outros arquivos `.py` |
-| other | Demais arquivos |
+| Ordem | Categoria | Critério |
+|---|-----------|----------|
+| 1 | migration | Dentro de uma pasta `migrations` |
+| 2 | test | Pasta de testes (`tests`, `test_*`, `e2e` etc.) ou nome como `test_*.py`, `tests.py`, `conftest.py` |
+| 3 | tradução | Pasta `locale` ou `locales`, ou arquivo `.po`/`.mo` |
+| 4 | model, view, serializer, form, admin, url | Arquivo `.py` com o nome correspondente (`views.py`, `api_views.py`, `viewsets.py`) ou em pasta de mesmo nome |
+| 5 | outros `.py` | Demais arquivos Python |
+| 6 | template | Pasta `templates` ou extensão `.html`, `.jinja` e similares |
+| 7 | frontend | Pasta `static` ou JavaScript, TypeScript, Vue e CSS |
+| 8 | outros | Demais arquivos |
 
-```mermaid
-flowchart TD
-    A["Arquivo alterado\nno commit"] --> B{"/migrations/?"}
-    B -->|Sim| C["migration"]
-    B -->|Nao| D{"models.py\nou /models/?"}
-    D -->|Sim| E["model"]
-    D -->|Nao| F{"views.py\nou /views/?"}
-    F -->|Sim| G["view"]
-    F -->|Nao| H{"admin.py?"}
-    H -->|Sim| I["admin"]
-    H -->|Nao| J{"Contem 'test'?"}
-    J -->|Sim| K["test"]
-    J -->|Nao| L["... demais\ncategorias"]
-
-    style C fill:#e74c3c,color:#fff
-    style E fill:#2980b9,color:#fff
-    style G fill:#27ae60,color:#fff
-    style I fill:#8e44ad,color:#fff
-    style K fill:#f39c12,color:#fff
-```
-
-Essa classificação heurística segue convenções amplamente adotadas no ecossistema Django. Embora possa haver ambiguidades em casos específicos (por exemplo, um arquivo `admin_views.py` seria classificado como view, não como admin), esses casos são raros e a abordagem é consistente e reprodutível.
+Testes são verificados antes das camadas do Django: `tests/views/test_login.py` é um teste, não uma view. Chamamos de **camadas dependentes** view, template, test, admin, serializer, form e url, que podem depender dos modelos.
 
 ---
 
-## 4.4 Métricas
+## 4.4 Métricas e Análise
 
-As métricas utilizadas neste estudo foram definidas para responder às três perguntas de pesquisa. A Tabela 4 resume cada métrica, sua descrição e a pergunta de pesquisa que ela endereça.
+### 4.4.1 Métricas
+
+A unidade de análise é o commit distinto. Contar por migration repetiria commits que criam várias de uma vez.
 
 | Métrica | Descrição | RQ |
 |---------|-----------|-----|
-| **Co-evolution ratio** | Proporção de commits que introduzem migrations e que também alteram pelo menos um arquivo de código fora do diretório de migrations | RQ1 |
-| **Code churn** | Total de linhas adicionadas e removidas nos arquivos de código (excluindo as próprias migrations) em cada commit de migration | RQ1, RQ2 |
-| **Spread** | Número de arquivos de código distintos alterados por commit de migration | RQ1, RQ2 |
-| **Category distribution** | Frequência com que cada camada arquitetural Django aparece nos commits de migration | RQ2 |
-| **Operation type distribution** | Frequência e impacto (churn, spread) de cada tipo de operação de migration | RQ2 |
-| **Group comparison** | Todas as métricas acima segmentadas por grupo: aplicações full-stack versus bibliotecas reutilizáveis | RQ3 |
+| **Co-evolution ratio** | Proporção de commits com migration que alteram ao menos um outro arquivo | RQ1, RQ3 |
+| **Alcance** | Proporção que altera ao menos uma camada dependente | RQ1, RQ2, RQ3 |
+| **Presença por camada** (principal) | Proporção de commits em que a camada aparece ao menos uma vez | RQ1, RQ2, RQ3 |
+| **Soma de arquivos** (secundária) | Total de arquivos alterados por camada | RQ1 |
+| **Spread** | Número de arquivos alterados por commit, sem as migrations | RQ1 |
 
-O **co-evolution ratio** é a métrica central para a RQ1. Um valor alto indica que desenvolvedores tipicamente adaptam o código da aplicação no mesmo commit em que introduzem a migration, sugerindo forte acoplamento entre schema e código. Um valor baixo pode indicar que as adaptações ocorrem em commits posteriores (acoplamento temporal fraco) ou que a mudança de schema não exige adaptações no código (acoplamento estrutural fraco).
+A soma de arquivos é mantida para mostrar o efeito da forma de contar, já que é dominada por commits muito grandes. Pelo mesmo motivo, os resultados são refeitos só com commits de até 50 arquivos. Não há um corte padrão na literatura, e commits grandes podem conter mudanças relevantes (HINDLE; GERMAN; HOLT, 2008); por isso o corte é usado como teste de sensibilidade, não como filtro.
 
-O **spread** e o **code churn** complementam o co-evolution ratio ao medir a amplitude do impacto: quantos arquivos são afetados e quanto código é modificado quando uma mudança de schema é introduzida.
+### 4.4.2 Comparações e testes
 
-A **category distribution** é central para a RQ2. Ao cruzar a camada afetada com o tipo de operação de migration, é possível identificar padrões de propagação — por exemplo, se operações de CreateModel tipicamente co-modificam mais camadas do que operações de AddField.
+**Commits sem migration.** Para cada repositório foram sorteados até 600 commits sem merge, posteriores ao primeiro commit com migration, e mantidos os que alteram algum arquivo Python e nenhuma migration. Cada commit com migration foi pareado com um deles, do mesmo repositório e com o mesmo número de arquivos fora de models e migrations. Os dois lados precisam alterar ao menos um arquivo Python fora de models e migrations. Uma segunda versão exige também a mesma presença de models. Commits que só alteram models ficam fora da comparação.
+
+**Incerteza.** Commits do mesmo projeto não são independentes. Os intervalos de 95% vêm de 2.000 reamostragens de repositórios inteiros, e o teste do pareamento é o de Wilcoxon sobre a diferença média de cada repositório com pelo menos cinco pares.
+
+**Aplicações e bibliotecas.** Teste de Mann-Whitney bilateral sobre a proporção de cada repositório com pelo menos cinco commits, acompanhado da correlação parcial de postos que desconta o número de commits. A análise é repetida sem migrations de projetos de teste ou exemplo.
+
+Os valores de p são corrigidos pelo método de Holm dentro de cada família de testes. As sementes aleatórias são fixas.
+
+### 4.4.3 Rotulagem de uma amostra
+
+Para investigar por que os arquivos mudaram, foram sorteados 100 commits da análise principal com até 30 arquivos, no máximo um por repositório, alternando view, teste e template. Em cada commit, um arquivo de cada uma dessas camadas foi sorteado, somando 195 arquivos.
+
+O codebook (`docs/codebook.md`) define cinco rótulos: schema, mesma funcionalidade, mista, não relacionada e incerta. A pergunta de decisão é: *se a mudança de schema fosse retirada do commit, e todo o resto fosse mantido, esta alteração ainda faria sentido e funcionaria?* Um arquivo é contado como dependente do schema quando recebe o rótulo schema ou mista.
+
+Quatro modelos de linguagem de fornecedores diferentes rotularam todos os arquivos com o mesmo texto, sem ver as respostas uns dos outros. O rótulo final é o de mais da metade dos avaliadores. A concordância é medida pelo α de Krippendorff, por kappa e por AC1. Modelos, parâmetros, custos e falhas estão em `docs/rotulagem-llm.md`.
+
+Concordância entre modelos não garante que os rótulos estejam corretos (BALTES et al., 2025), e a capacidade dos modelos de substituir pessoas varia conforme a tarefa (AHMED et al., 2025). Por isso está prevista a rotulagem de 20 commits pelo autor, sem acesso às respostas: 10 sorteados e 10 em que os modelos mais divergiram, sem identificação de grupo. Só os 10 sorteados servem para estimar a concordância geral. Há precedente de verificação manual em estudos da área: Qiu, Li e Su (2013) examinaram 146 revisões, 10% do total.
 
 ---
 
@@ -222,13 +232,17 @@ A **category distribution** é central para a RQ2. Ao cruzar a camada afetada co
 
 ### 4.5.1 Validade de construto
 
-A principal ameaça à validade de construto é a definição de co-evolução como same-commit. Essa definição pode superestimar o acoplamento quando um commit contém mudanças não relacionadas à migration (kitchen-sink commits), ou subestimá-lo quando o código é adaptado em commits posteriores. Para mitigar a primeira ameaça, o estudo oferece a opção de filtrar commits com mais de 50 arquivos alterados (flag `--max-commit-files`). A segunda ameaça é discutida como limitação explícita: a definição same-commit fornece um limite inferior conservador do grau real de co-evolução.
+A principal ameaça à validade de construto é a definição de co-evolução como same-commit. Essa definição pode superestimar o acoplamento quando um commit contém mudanças não relacionadas à migration (kitchen-sink commits), ou subestimá-lo quando o código é adaptado em commits posteriores. A primeira ameaça é real: estudos sobre correções de bugs em Java mostram que commits com mudanças misturadas são comuns, com estimativas que variam conforme a definição (HERZIG; ZELLER, 2013; HERBOLD et al., 2022). Ela é tratada pela contagem por presença, pela comparação com commits sem migration e pela amostra rotulada. A segunda não é tratada. O valor medido, portanto, não é limite inferior nem superior da co-evolução real.
+
+A rotulagem depende do julgamento sobre o que é consequência do schema. Os rótulos atuais vêm apenas de modelos de linguagem, que recebem diffs cortados quando muito longos (20 dos 100 commits tiveram algum corte) e podem compartilhar vieses. Um dos modelos também auxiliou na redação do codebook; os resultados sem ele são reportados.
 
 ### 4.5.2 Validade interna
 
 A classificação de arquivos por camada é baseada em heurísticas de nomenclatura. Projetos que não seguem as convenções padrão do Django podem ser classificados incorretamente. No entanto, as convenções utilizadas são amplamente adotadas e recomendadas pela documentação oficial do Django, minimizando esse risco.
 
-A causalidade entre migration e código é assumida, não verificada: o fato de um arquivo de código ser alterado no mesmo commit que uma migration não prova que a alteração foi motivada pela mudança de schema. Essa é uma limitação inerente à abordagem de same-commit co-evolution, compartilhada com estudos anteriores (QIU; LI; SU, 2013).
+A co-ocorrência no mesmo commit não prova que um arquivo mudou por causa do schema. A comparação com commits sem migration controla o repositório e o número de arquivos, mas não outros fatores, como o tipo de tarefa. Ela também exclui commits que só alteram models e os que não encontraram par.
+
+A ligação entre migration e commit pode falhar em arquivos movidos com edição, que são marcados e excluídos. Uma revisão independente do código, feita por outro agente de IA, refez os principais cálculos e levou a correções antes da versão final.
 
 ### 4.5.3 Validade externa
 
@@ -236,7 +250,7 @@ O corpus é composto exclusivamente por projetos Django open-source hospedados n
 
 ### 4.5.4 Confiabilidade
 
-A classificação manual dos repositórios em apps e libs foi realizada por um único classificador (o autor deste trabalho) e validada por um classificador heurístico automatizado com concordância substancial (kappa = 0,63). Todos os scripts da pipeline são open-source e disponíveis no repositório do projeto, permitindo reprodução independente dos resultados.
+A classificação manual dos repositórios em apps e libs foi realizada por um único classificador (o autor deste trabalho) e validada por um classificador heurístico automatizado com concordância substancial (kappa = 0,63). Não houve um segundo avaliador humano. Todos os scripts da pipeline são open-source e disponíveis no repositório do projeto, permitindo reprodução independente dos resultados.
 
 ---
 
@@ -246,37 +260,31 @@ A reprodutibilidade é uma preocupação central deste trabalho. A pipeline foi 
 
 ### 4.6.1 Design da pipeline para reprodução
 
-Cada etapa da pipeline é implementada como um script Python independente, com interface de linha de comando documentada e artefatos de entrada/saída bem definidos. Isso permite que cada etapa seja executada, inspecionada e, se necessário, substituída de forma isolada. Os scripts não dependem de frameworks de orquestração, banco de dados ou serviços externos — apenas da biblioteca padrão do Python, do módulo `requests` para a GitHub API e do Git instalado localmente.
+Cada etapa é um script Python independente, com entrada e saída em JSON, que pode ser executado e inspecionado isoladamente. As versões das bibliotecas estão fixadas em `requirements.txt`. O commit analisado de cada repositório está gravado em `coevolution.json`, e `clone_corpus.py` faz o checkout desse commit, de modo que uma nova execução parte do mesmo histórico.
 
-A opção de clone parcial (`git clone --filter=blob:none`) preserva todo o histórico de commits — essencial para a correlação migration-commit — sem baixar todos os blobs antecipadamente, reduzindo o tempo de clone e o espaço em disco. Blobs são baixados sob demanda quando acessados pelo `git log` ou `git diff-tree`.
+O clone parcial (`git clone --filter=blob:none`) preserva o histórico sem baixar o conteúdo de todas as versões. A ligação entre migrations e commits usa apenas a árvore de arquivos e funciona sem rede depois do clone. Só a rotulagem precisa baixar conteúdo, e apenas dos commits sorteados.
+
+Testes automatizados (`tests/`) cobrem as regras de ligação em repositórios sintéticos, commits conhecidos do BookWyrm e do Healthchecks e o classificador de camadas.
 
 ### 4.6.2 Artefatos disponibilizados
 
-O repositório do projeto (disponível no GitHub) contém os seguintes artefatos para reprodução:
-
-| Artefato | Descrição | Caminho |
-|----------|-----------|---------|
-| Scripts da pipeline | Mineração, extração, análise, clone, geração de figuras | `scripts/` |
-| Classificação do corpus | JSON com 131 repos classificados (app/lib/exclude) | `data/processed/corpus_classification.json` |
-| Classificação automatizada | JSON com sinais estruturais e regras aplicadas | `data/processed/corpus_classification_auto.json` |
-| Dados de extração | 12.173 migrations com operações extraídas via AST | `data/processed/migrations.json` |
-| Dados de co-evolução | 11.624 pares migration-commit com métricas | `data/processed/coevolution.json` |
-| Figuras | 9 figuras em PDF e PNG geradas por `generate_figures.py` | `results/figures/` |
+| Artefato | Caminho |
+|----------|---------|
+| Scripts e testes | `scripts/`, `tests/` |
+| Classificação do corpus | `data/processed/corpus_classification.json` |
+| Operações extraídas | `data/processed/migrations.json` |
+| Ligações, marcas e arquivos de cada commit | `data/processed/coevolution.json` |
+| Commits sem migration | `data/processed/baseline_commits.json` |
+| Dados da versão anterior, para comparação | `data/processed/legacy/` |
+| Amostra e respostas dos modelos | `data/labels/` |
+| Métricas, rótulos agregados e figuras | `results/` |
 
 ### 4.6.3 Instruções de reprodução
 
-A reprodução completa dos resultados segue cinco passos sequenciais:
-
-1. **Clonar o repositório do projeto** e instalar dependências (`pip install requests python-dotenv matplotlib`).
-2. **Clonar os 124 repositórios do corpus** com `python scripts/clone_corpus.py`, que lê a lista de `corpus_classification.json` e executa clones parciais.
-3. **Extrair operações de migration** com `python scripts/extract_migrations.py data/repos/ --batch --output data/processed/migrations.json`.
-4. **Analisar co-evolução** com `python scripts/analyze_coevolution.py data/repos/ --batch --output data/processed/coevolution.json`.
-5. **Gerar figuras** com `python scripts/generate_figures.py`.
-
-O tempo total de execução da pipeline é de aproximadamente 90 minutos em uma conexão de banda larga doméstica, sendo o clone dos repositórios (~10 min), o checkout (~25 min) e a análise de co-evolução (~45 min) as etapas mais demoradas. O espaço em disco necessário é de aproximadamente 7 GB para os repositórios clonados.
+O Apêndice A traz o passo a passo. As métricas e figuras podem ser refeitas só com os arquivos do repositório, sem clonar o corpus. As respostas dos modelos de linguagem estão arquivadas porque uma nova consulta pode não devolver exatamente o mesmo texto.
 
 ### 4.6.4 Extensibilidade
 
-A pipeline foi projetada para ser extensível a outros contextos. Para aplicá-la a um corpus diferente (por exemplo, projetos de outro framework ORM), basta substituir o script de mineração e adaptar a classificação de arquivos por camada. As etapas de correlação migration-commit e cálculo de métricas são genéricas e independentes do framework.
+A pipeline foi projetada para ser extensível a outros contextos. Para aplicá-la a um corpus diferente (por exemplo, projetos de outro framework ORM), basta substituir o script de mineração e adaptar a classificação de arquivos por camada. As etapas de ligação e de cálculo de métricas dependem do Django apenas pelo nome da pasta de migrations e pela classificação de camadas.
 
-Para adicionar novas métricas ou dimensões de análise, o formato JSON dos artefatos intermediários permite processamento direto com ferramentas padrão (Python, pandas, jq). Os dados brutos de cada par migration-commit incluem todas as informações necessárias para análises adicionais: lista de arquivos alterados, contagem de linhas por arquivo, tipos de operação e classificação por camada.
+Para adicionar novas métricas ou dimensões de análise, o formato JSON dos artefatos intermediários permite processamento direto com ferramentas padrão (Python, pandas, jq). Os dados de cada commit incluem a lista completa de arquivos alterados, o que permite testar outra classificação de camadas sem acessar os repositórios.

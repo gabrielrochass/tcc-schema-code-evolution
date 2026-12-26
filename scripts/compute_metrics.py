@@ -249,6 +249,7 @@ def main():
     kept = [k for k in order if not flags[k].intersection(EXCLUDED)]
     main_rows = [(k[0], v2[k]) for k in kept]
     repos = per_repo(main_rows)
+    per_repo_migrations = Counter(m["repository"] for m in load("migrations.json"))
 
     def has_python(paths):
         return any(f.endswith(".py") and classify_file(f) not in ("model", "migration") for f in paths)
@@ -291,6 +292,9 @@ def main():
         "main_also_without_readded_multi_add": describe(
             [(k[0], v2[k]) for k in kept if not flags[k] & {"readded", "multi_add"}]),
         "up_to_50_files": describe([(k[0], v2[k]) for k in kept if len(files[k]) <= 50]),
+        # Would another minimum number of migrations change the picture?
+        "min_migrations": {str(t): describe([(k[0], v2[k]) for k in kept if per_repo_migrations[k[0]] >= t])
+                           for t in (15, 20, 30, 50)},
         "ci95": {k: bootstrap_by_repo(main_rows, lambda c, k=k: c[k]) for k in LAYERS},
         "ci95_with_code": bootstrap_by_repo(
             main_rows, lambda c: any(v and k != "migration" for k, v in c.items())),

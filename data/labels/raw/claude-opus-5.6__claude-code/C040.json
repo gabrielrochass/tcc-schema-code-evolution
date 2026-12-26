@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C040",
+ "date": "2026-12-26",
+ "prompt_sha256": "88240c9a1bf3c5cc1345f6daebd0197046bd2f3ca4d45149e7a4ff2146963286",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "hordak/views/statement_import.py",
+    "reason": "Todas as views usam model = TransactionImport e os dados dele (uuid, date_format, hordak_import), modelo criado pela migration.",
+    "label": "schema"
+   },
+   {
+    "path": "hordak/tests/forms/test_statement_import.py",
+    "reason": "Os testes criam e consultam TransactionImport e contam obj.columns, ou seja, os dois modelos criados pela migration.",
+    "label": "schema"
+   },
+   {
+    "path": "hordak/templates/hordak/statement_import/import_create.html",
+    "reason": "Renderiza o formulário de criação do novo modelo TransactionImport ({{ form }} em import_create). Sem o modelo, a página não teria função.",
+    "label": "schema"
+   }
+  ]
+ }
+}

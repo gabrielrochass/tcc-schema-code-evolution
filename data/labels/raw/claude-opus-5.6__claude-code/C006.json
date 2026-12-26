@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C006",
+ "date": "2026-12-26",
+ "prompt_sha256": "23d336f1d78e005d8bc56ca074827dbd3396618da20fb23745f90394f1c178bb",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "OpenBench/views.py",
+    "reason": "select_related('spsa_run') usa a relação criada pela migration, e api_spsa exporta, via spsa_utils, os parâmetros de SPSA que passaram a ficar nos novos modelos (uso indireto). A limpeza de imports é trivial.",
+    "label": "schema"
+   },
+   {
+    "path": "Templates/OpenBench/workload.html",
+    "reason": "Troca workload.spsa.* (JSONField removido) por workload.spsa_run.alpha, gamma, a_ratio etc., campos do novo modelo SPSARun.",
+    "label": "schema"
+   }
+  ]
+ }
+}

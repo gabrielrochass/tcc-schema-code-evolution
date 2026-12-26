@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C065",
+ "date": "2026-12-26",
+ "prompt_sha256": "6f3055c2127245cfceca68d50a1c9a374f02e01a119e20068ebab3fef9001e97",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "src/require2fa/views.py",
+    "reason": "O arquivo contém apenas o comentário padrão '# Create your views here.', sem ligação com o schema nem com a funcionalidade.",
+    "label": "nao_relacionada"
+   },
+   {
+    "path": "src/myapp/tests/test_2fa_middleware.py",
+    "reason": "Os testes removidos configuravam SiteConfiguration(required_2fa=True), campo substituído pelo modelo TwoFactorConfig, mas também testavam myapp.middleware.Require2FAMiddleware (_is_static_request), removido pela extração do middleware para outro app, que independe do schema.",
+    "label": "mista"
+   }
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C028",
+ "date": "2026-12-26T20:52:57+00:00",
+ "prompt_sha256": "ea48512d0d576281f257429480074f6a4b96876833c90767e28096001af06238",
+ "cost": 0.00533463,
+ "response": {
+  "id": "gen-1798318360-W5ODSxCaWpOGAvR70X3q",
+  "object": "chat.completion",
+  "created": 1798318360,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"lms/djangoapps/instructor/views/api.py\", \"reason\": \"O único trecho alterado é a troca da chamada `generate_certificates_for_all_students` por `generate_certificates_for_students`, um rename da API que não usa nem depende do modelo/tabela `CertificateGenerationHistory` criado pela migration.\", \"label\": \"feature\"}, {\"path\": \"lms/djangoapps/instructor_task/tests/test_api.py\", \"reason\": \"O novo `test_certificate_generation_history` consulta `CertificateGenerationHistory.objects.filter(... is_regeneration=...)`, o que só existe por causa do CreateModel; ao mesmo tempo, as demais alterações são apenas a adaptação ao rename `generate_certificates_for_students`, que funcionaria sem a mudança de schema.\", \"label\": \"mista\"}]}",
+     "refusal": null,
+     "reasoning": "The api.py change is just a rename of function generate_certificates_for_all_students -> generate_certificates_for_students. Does that depend on schema? No — rename is part of feature/refactor, not schema. It's related to the same commit feature (certificate generation history) but not dependent on schema. Label: feature. Could be nao_relacionada (rename refactor)? It's part of the same functionality of certificate generation, arguably feature. The rename accompanies the API change that adds history recording. I'd say feature.\n\ntest_api.py: has rename changes (feature) plus new test asserting CertificateGenerationHistory records exist (schema). So mista? Rule 4: trivial adjustments (imports, spaces) follow the label of the trecho that required them. The rename of function calls in existing test is not trivial import — it's a rename adaptation, relevant? It's arguably a mechanical rename, not schema-dependent. Hmm. The new test test_certificate_generation_history depends on schema. The rename changes are part of feature but not schema-dependent — they're mechanical adjustments to renamed API. Is that \"trecho relevante que não depende\"? Renaming function references is arguably trivial/mechanical adaptation. Many graders would label mista. But rule 4 covers imports/spaces only. The rename in existing test is a required adaptation to a non-schema change (function rename), so it's a relevant non-schema portion → mista.\n\nHmm, but one could argue the whole file's changes serve the schema test... The rename isn't required by schema. I'd lean mista. Actually consider: the rename is purely mechanical follow-through of API rename; if schema removed, rename still needed and test still works. The new test would fail. So file has both → mista.\n\nI'll go mista.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The api.py change is just a rename of function generate_certificates_for_all_students -> generate_certificates_for_students. Does that depend on schema? No — rename is part of feature/refactor, not schema. It's related to the same commit feature (certificate generation history) but not dependent on schema. Label: feature. Could be nao_relacionada (rename refactor)? It's part of the same functionality of certificate generation, arguably feature. The rename accompanies the API change that adds history recording. I'd say feature.\n\ntest_api.py: has rename changes (feature) plus new test asserting CertificateGenerationHistory records exist (schema). So mista? Rule 4: trivial adjustments (imports, spaces) follow the label of the trecho that required them. The rename of function calls in existing test is not trivial import — it's a rename adaptation, relevant? It's arguably a mechanical rename, not schema-dependent. Hmm. The new test test_certificate_generation_history depends on schema. The rename changes are part of feature but not schema-dependent — they're mechanical adjustments to renamed API. Is that \"trecho relevante que não depende\"? Renaming function references is arguably trivial/mechanical adaptation. Many graders would label mista. But rule 4 covers imports/spaces only. The rename in existing test is a required adaptation to a non-schema change (function rename), so it's a relevant non-schema portion → mista.\n\nHmm, but one could argue the whole file's changes serve the schema test... The rename isn't required by schema. I'd lean mista. Actually consider: the rename is purely mechanical follow-through of API rename; if schema removed, rename still needed and test still works. The new test would fail. So file has both → mista.\n\nI'll go mista.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2628,
+   "completion_tokens": 534,
+   "total_tokens": 3162,
+   "cost": 0.00533463,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00533463,
+    "upstream_inference_prompt_cost": 0.00305178,
+    "upstream_inference_completions_cost": 0.00228285
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 366,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "lms/djangoapps/instructor/views/api.py",
+    "reason": "O único trecho alterado é a troca da chamada `generate_certificates_for_all_students` por `generate_certificates_for_students`, um rename da API que não usa nem depende do modelo/tabela `CertificateGenerationHistory` criado pela migration.",
+    "label": "feature"
+   },
+   {
+    "path": "lms/djangoapps/instructor_task/tests/test_api.py",
+    "reason": "O novo `test_certificate_generation_history` consulta `CertificateGenerationHistory.objects.filter(... is_regeneration=...)`, o que só existe por causa do CreateModel; ao mesmo tempo, as demais alterações são apenas a adaptação ao rename `generate_certificates_for_students`, que funcionaria sem a mudança de schema.",
+    "label": "mista"
+   }
+  ]
+ }
+}

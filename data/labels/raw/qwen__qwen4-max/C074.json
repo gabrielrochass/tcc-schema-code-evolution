@@ -1,0 +1,80 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C074",
+ "date": "2026-12-26T20:56:43+00:00",
+ "prompt_sha256": "6eeabfe4881fa243f80044143ad13cf397bdea6d66c40f9fde541b2bb2ab3785",
+ "cost": 0.009437205,
+ "response": {
+  "id": "gen-1798318590-YWlNCNSxgPtD97cxdwme",
+  "object": "chat.completion",
+  "created": 1798318590,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"tcms/testruns/views.py\", \"reason\": \"Todas as alterações são a troca de `TestCaseRun`/`TestCaseRunStatus` por `TestExecution`/`TestExecutionStatus` e dos codenames `testruns.*_testcaserun` por `*_testexecution`, exatamente o RenameModel e o rename_permissions da migration.\", \"label\": \"schema\"}, {\"path\": \"tcms/core/contrib/linkreference/tests.py\", \"reason\": \"O único trecho alterado é `user_should_have_perm(cls.tester, 'testruns.change_testexecution')`, que só existe após o RunPython que renomeia os codenames das permissões.\", \"label\": \"schema\"}, {\"path\": \"tcms/templates/run/get.html\", \"reason\": \"A mudança funcional é `{% if perms.testruns.change_testexecution %}`, dependente do codename renomeado pela migration; o restante do diff é apenas conversão de fim de linha/espaços, ajuste trivial que não torna o arquivo misto.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "All three depend on rename. views.py: all changes are renames of model classes and permission codenames — schema. tests.py: permission codename change — schema (RunPython rename_permissions). get.html: permission change plus whitespace/line-ending changes — trivial adjustments follow label, so schema (not mista).\n\nWhitespace changes are line-ending conversions — trivial, rule 4. So schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "All three depend on rename. views.py: all changes are renames of model classes and permission codenames — schema. tests.py: permission codename change — schema (RunPython rename_permissions). get.html: permission change plus whitespace/line-ending changes — trivial adjustments follow label, so schema (not mista).\n\nWhitespace changes are line-ending conversions — trivial, rule 4. So schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 6191,
+   "completion_tokens": 306,
+   "total_tokens": 6497,
+   "cost": 0.009437205,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.009437205,
+    "upstream_inference_prompt_cost": 0.008129055,
+    "upstream_inference_completions_cost": 0.00130815
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 80,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "tcms/testruns/views.py",
+    "reason": "Todas as alterações são a troca de `TestCaseRun`/`TestCaseRunStatus` por `TestExecution`/`TestExecutionStatus` e dos codenames `testruns.*_testcaserun` por `*_testexecution`, exatamente o RenameModel e o rename_permissions da migration.",
+    "label": "schema"
+   },
+   {
+    "path": "tcms/core/contrib/linkreference/tests.py",
+    "reason": "O único trecho alterado é `user_should_have_perm(cls.tester, 'testruns.change_testexecution')`, que só existe após o RunPython que renomeia os codenames das permissões.",
+    "label": "schema"
+   },
+   {
+    "path": "tcms/templates/run/get.html",
+    "reason": "A mudança funcional é `{% if perms.testruns.change_testexecution %}`, dependente do codename renomeado pela migration; o restante do diff é apenas conversão de fim de linha/espaços, ajuste trivial que não torna o arquivo misto.",
+    "label": "schema"
+   }
+  ]
+ }
+}

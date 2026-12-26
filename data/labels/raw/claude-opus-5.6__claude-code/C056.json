@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C056",
+ "date": "2026-12-26",
+ "prompt_sha256": "63fd9bcece09b48c4c6f7175a81112e545fc63f23af5dae5883bf8be768be6f2",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "apps/monitor/views.py",
+    "reason": "As views de listagem e de recebimento consultam e gravam MonitorServer (data, interval, secret_key), modelo criado pela migration.",
+    "label": "schema"
+   },
+   {
+    "path": "apps/monitor/tests.py",
+    "reason": "Arquivo gerado pelo startapp, só com import e comentário; não testa nada do modelo nem da funcionalidade.",
+    "label": "nao_relacionada"
+   },
+   {
+    "path": "apps/blog/templates/blog/tags/navbar.html",
+    "reason": "Adiciona ao menu o link para monitor:index e troca um ícone; faz parte da funcionalidade, mas não usa o modelo criado.",
+    "label": "feature"
+   }
+  ]
+ }
+}

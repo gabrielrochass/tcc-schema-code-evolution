@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C090",
+ "date": "2026-12-26",
+ "prompt_sha256": "2310e3c1b91708d2be55ae87074cf60a9614859c65e1fc93c555d6db8cb7f54b",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "pghistory/tests/test_core.py",
+    "reason": "O teste novo usa `test_models.SnapshotImageField`, mas a migration está cortada e o diff de `tests/models.py` não aparece; não dá para saber se esse modelo foi criado neste commit.",
+    "label": "incerta"
+   },
+   {
+    "path": "pghistory/admin/templates/admin/change_list_object_tools.html",
+    "reason": "Apenas troca a tag `translate` por `trans` e ajusta a indentação; não tem ligação com o schema nem com a renomeação do módulo.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

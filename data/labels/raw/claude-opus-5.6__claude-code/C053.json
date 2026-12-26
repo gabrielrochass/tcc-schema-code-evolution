@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C053",
+ "date": "2026-12-26",
+ "prompt_sha256": "f4e035791e503a7d162ab54077aa606c030afd03c1224a29ef9bb950e11585fe",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "filer/server/views.py",
+    "reason": "Passa o objeto File inteiro ao servidor e cria File(file=thumbnail, mime_type=file_obj.mime_type) para que o campo novo mime_type esteja disponível na resposta.",
+    "label": "schema"
+   },
+   {
+    "path": "tests/test_server_backends.py",
+    "reason": "Cria o File com mime_type e passa self.filer_file em vez de .file, porque os servidores agora leem o campo novo do objeto.",
+    "label": "schema"
+   }
+  ]
+ }
+}

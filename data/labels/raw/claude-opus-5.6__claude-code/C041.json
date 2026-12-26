@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C041",
+ "date": "2026-12-26",
+ "prompt_sha256": "9a75a2836ac4a98d2308562acf1cb9123a42cba05e4394977ffc2ba761dffab9",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "blog/views.py",
+    "reason": "Adiciona select_related/prefetch_related e highlight() na busca; a migration só cria índices, e nada disso depende deles para funcionar ou fazer sentido.",
+    "label": "feature"
+   },
+   {
+    "path": "blog/tests.py",
+    "reason": "Testa os filtros highlight_search_term e highlight_content e a página de busca, sem relação com os índices criados.",
+    "label": "feature"
+   },
+   {
+    "path": "templates/blog/tags/article_info_highlight.html",
+    "reason": "Template novo que exibe os trechos destacados da busca (highlighted.title/body); não usa os índices da migration.",
+    "label": "feature"
+   }
+  ]
+ }
+}

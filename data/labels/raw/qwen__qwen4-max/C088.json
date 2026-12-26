@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C088",
+ "date": "2026-12-26T20:58:02+00:00",
+ "prompt_sha256": "05326eec234860ebfc0e4f389ad6a55b80260dfc33a7c9021572ee756739f975",
+ "cost": 0.003523455,
+ "response": {
+  "id": "gen-1798318670-OxZKRK3QelZCDkVZIWNH",
+  "object": "chat.completion",
+  "created": 1798318670,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"bookwyrm/views/imports/manually_review.py\", \"reason\": \"As novas views `approve_import_item`/`delete_import_item` manipulam apenas campos já existentes (`book_guess`, `book`, `fail_reason`) e disparam `import_item_task`; nada referencia o novo campo `ImportJob.source`, que é a única operação da migration.\", \"label\": \"feature\"}, {\"path\": \"bookwyrm/templates/import/manual_review.html\", \"reason\": \"O diff apenas transforma os botões em formulários POST apontando para as novas URLs `import-approve`/`import-delete`, sem usar o campo `source` criado pela migration.\", \"label\": \"feature\"}]}",
+     "refusal": null,
+     "reasoning": "The schema change is adding ImportJob.source field. The views approve/delete import items use book_guess, book, fail_reason — existing fields. Not dependent on source. So feature.\n\nTemplate: forms with URLs — feature.\n\nBoth feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The schema change is adding ImportJob.source field. The views approve/delete import items use book_guess, book, fail_reason — existing fields. Not dependent on source. So feature.\n\nTemplate: forms with URLs — feature.\n\nBoth feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2365,
+   "completion_tokens": 198,
+   "total_tokens": 2563,
+   "cost": 0.003523455,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003523455,
+    "upstream_inference_prompt_cost": 0.002677005,
+    "upstream_inference_completions_cost": 0.00084645
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 49,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "bookwyrm/views/imports/manually_review.py",
+    "reason": "As novas views `approve_import_item`/`delete_import_item` manipulam apenas campos já existentes (`book_guess`, `book`, `fail_reason`) e disparam `import_item_task`; nada referencia o novo campo `ImportJob.source`, que é a única operação da migration.",
+    "label": "feature"
+   },
+   {
+    "path": "bookwyrm/templates/import/manual_review.html",
+    "reason": "O diff apenas transforma os botões em formulários POST apontando para as novas URLs `import-approve`/`import-delete`, sem usar o campo `source` criado pela migration.",
+    "label": "feature"
+   }
+  ]
+ }
+}

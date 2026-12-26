@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C049",
+ "date": "2026-12-26T20:54:36+00:00",
+ "prompt_sha256": "45bc16d19d7b8286f6015811e001b4ec792c10b64793e4d074e10e5688a00103",
+ "cost": 0.00384408,
+ "response": {
+  "id": "gen-1798318461-J5KaNCDdaxRtj3HLz67E",
+  "object": "chat.completion",
+  "created": 1798318461,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"utils/captcha/views.py\", \"reason\": \"O diff apenas remove o import não usado `from base64 import b64encode`, limpeza decorrente do helper `img2base64` em utils/shortcuts; nada toca session_keys nem o rastreamento de sessões.\", \"label\": \"nao_relacionada\"}, {\"path\": \"account/tests.py\", \"reason\": \"A única alteração remove `self.assertEqual(resp_data[\\\"real_name\\\"], \\\"test_name\\\")`, asserção sobre real_name que não depende do novo campo session_keys nem do registro de ip/user_agent/last_login.\", \"label\": \"nao_relacionada\"}]}",
+     "refusal": null,
+     "reasoning": "Two files.\n\nutils/captcha/views.py: removes unused import b64encode, moved to utils/shortcuts img2base64. Not schema-related; part of refactor unrelated to session keys. Label nao_relacionada (formatting/refactor aside). It's a cleanup of unused import due to img2base64 helper — unrelated to schema and to main feature. nao_relacionada.\n\naccount/tests.py: removes assertion real_name == \"test_name\". Does that depend on session_keys? No. It's related to admin user serializer changes maybe removing real_name from response. Not schema (session_keys). Is it related to the feature? The commit is about session keys; removing real_name assertion likely due to admin view changes... Hmm. Could be feature or nao_relacionada. The assertion removal doesn't depend on session_keys field. It's likely part of the same commit's changes to admin views (maybe real_name removed from serializer). Without evidence, could label incerta? The rule: feature = belongs to same functionality/fix of commit but doesn't depend on schema. Removing real_name assertion seems unrelated to session tracking — likely a separate fix. But we can't tell. I'd lean nao_relacionada? Hmm, safer: incerta? The diff shows only removal of an assertion about real_name, no relation to session_keys. It's clearly not schema. Between feature and nao_relacionada: the commit's main feature is session ip/user_agent tracking; real_name assertion removal isn't part of that. So nao_relacionada.\n\nActually maybe admin.py changes removed real_name editing... still not session feature. I'll say nao_relacionada with reason.\n\nHmm, but could be considered \"feature\" if admin view change is part of same commit functionality. Risky. I'll pick nao_relacionada.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Two files.\n\nutils/captcha/views.py: removes unused import b64encode, moved to utils/shortcuts img2base64. Not schema-related; part of refactor unrelated to session keys. Label nao_relacionada (formatting/refactor aside). It's a cleanup of unused import due to img2base64 helper — unrelated to schema and to main feature. nao_relacionada.\n\naccount/tests.py: removes assertion real_name == \"test_name\". Does that depend on session_keys? No. It's related to admin user serializer changes maybe removing real_name from response. Not schema (session_keys). Is it related to the feature? The commit is about session keys; removing real_name assertion likely due to admin view changes... Hmm. Could be feature or nao_relacionada. The assertion removal doesn't depend on session_keys field. It's likely part of the same commit's changes to admin views (maybe real_name removed from serializer). Without evidence, could label incerta? The rule: feature = belongs to same functionality/fix of commit but doesn't depend on schema. Removing real_name assertion seems unrelated to session tracking — likely a separate fix. But we can't tell. I'd lean nao_relacionada? Hmm, safer: incerta? The diff shows only removal of an assertion about real_name, no relation to session_keys. It's clearly not schema. Between feature and nao_relacionada: the commit's main feature is session ip/user_agent tracking; real_name assertion removal isn't part of that. So nao_relacionada.\n\nActually maybe admin.py changes removed real_name editing... still not session feature. I'll say nao_relacionada with reason.\n\nHmm, but could be considered \"feature\" if admin view change is part of same commit functionality. Risky. I'll pick nao_relacionada.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1612,
+   "completion_tokens": 524,
+   "total_tokens": 2136,
+   "cost": 0.00384408,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00384408,
+    "upstream_inference_prompt_cost": 0.00160398,
+    "upstream_inference_completions_cost": 0.0022401
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 377,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "utils/captcha/views.py",
+    "reason": "O diff apenas remove o import não usado `from base64 import b64encode`, limpeza decorrente do helper `img2base64` em utils/shortcuts; nada toca session_keys nem o rastreamento de sessões.",
+    "label": "nao_relacionada"
+   },
+   {
+    "path": "account/tests.py",
+    "reason": "A única alteração remove `self.assertEqual(resp_data[\"real_name\"], \"test_name\")`, asserção sobre real_name que não depende do novo campo session_keys nem do registro de ip/user_agent/last_login.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

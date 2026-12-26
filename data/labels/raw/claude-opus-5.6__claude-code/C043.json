@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C043",
+ "date": "2026-12-26",
+ "prompt_sha256": "4a5248eba4014ec1af6a082d414b0ce4942f7b0846536284ac945348d217c358",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "sample/views.py",
+    "reason": "Arquivo gerado pelo startapp, só com import e comentário; não usa os modelos nem implementa a duplicação.",
+    "label": "nao_relacionada"
+   },
+   {
+    "path": "sample/tests.py",
+    "reason": "Arquivo gerado pelo startapp, só com import e comentário; não testa os modelos nem a funcionalidade.",
+    "label": "nao_relacionada"
+   },
+   {
+    "path": "model_clone/templates/admin/change_form_object_tools.html",
+    "reason": "Adiciona o link \"Duplicate\" no admin quando include_duplicate_object_link é verdadeiro; é genérico e não depende dos modelos Author e Book do app de exemplo.",
+    "label": "feature"
+   }
+  ]
+ }
+}

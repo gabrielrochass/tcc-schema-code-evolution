@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C071",
+ "date": "2026-12-26T20:56:27+00:00",
+ "prompt_sha256": "e94996e413de4d4af6c0dcbddf18950a6a745828dd21019b211ae8f11bf38ac3",
+ "cost": 0.00426972,
+ "response": {
+  "id": "gen-1798318575-r2la53KwqFvHmNTnS3wh",
+  "object": "chat.completion",
+  "created": 1798318575,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"feature\", \"path\": \"music_publisher/tests/tests.py\", \"reason\": \"Os testes foram ajustados para a nova validação 'Must be set for all writers.' e à remoção da regra de capacidade duplicada, que vêm da alteração de regra de negócio em models.py, não da migration (que só muda choices de society_code/nwr_rev). Sem a migration, os testes continuariam coerentes.\"}]}",
+     "refusal": null,
+     "reasoning": "Tests changed to match new validation \"Must be set for all writers.\" and removal of removed rule. That's tied to the models change (capacity now required for all), not to the migration (society codes choices, nwr_rev choices). Migration is metadata/choices changes; the tests depend on the model validation change in models.py, which is not schema. So label: feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Tests changed to match new validation \"Must be set for all writers.\" and removal of removed rule. That's tied to the models change (capacity now required for all), not to the migration (society codes choices, nwr_rev choices). Migration is metadata/choices changes; the tests depend on the model validation change in models.py, which is not schema. So label: feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2901,
+   "completion_tokens": 180,
+   "total_tokens": 3081,
+   "cost": 0.00426972,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00426972,
+    "upstream_inference_prompt_cost": 0.00347772,
+    "upstream_inference_completions_cost": 0.000792
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 78,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "feature",
+    "path": "music_publisher/tests/tests.py",
+    "reason": "Os testes foram ajustados para a nova validação 'Must be set for all writers.' e à remoção da regra de capacidade duplicada, que vêm da alteração de regra de negócio em models.py, não da migration (que só muda choices de society_code/nwr_rev). Sem a migration, os testes continuariam coerentes."
+   }
+  ]
+ }
+}

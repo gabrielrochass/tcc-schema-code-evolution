@@ -1,0 +1,80 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C050",
+ "date": "2026-12-26T20:54:48+00:00",
+ "prompt_sha256": "f05f1825b7ca9724816491acca7f6d901a15732327bdcd9589f328e51e4e05c6",
+ "cost": 0.009639555,
+ "response": {
+  "id": "gen-1798318468-knGff47YHy8qWwY6k7tS",
+  "object": "chat.completion",
+  "created": 1798318468,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"django_ledger/views/mixins.py\", \"reason\": \"O único acréscimo é o getter `get_authorized_entity_instance` que devolve `self.AUTHORIZED_ENTITY_MODEL`, um helper de view para o suporte a múltiplos CoA que não usa nem depende do campo `locked`/`active`.\", \"label\": \"feature\"}, {\"path\": \"django_ledger/tests/base.py\", \"reason\": \"Adiciona o helper `create_entity_model` chamando `EntityModel.create_entity(name=..., use_accrual_method=..., fy_start_month=..., admin=...)`, sem qualquer referência ao campo removido/criado; o resto é só reordenação do import de `settings`.\", \"label\": \"feature\"}, {\"path\": \"django_ledger/templates/django_ledger/code_of_accounts/coa_update.html\", \"reason\": \"O arquivo inteiro é removido por ser um template duplicado/obsoleto no diretório com nome errado (`code_of_accounts` em vez de `chart_of_accounts`); seu conteúdo era apenas `{{ form.as_p }}`, sem qualquer uso de `locked`/`active`, tratando-se de limpeza à parte.\", \"label\": \"nao_relacionada\"}]}",
+     "refusal": null,
+     "reasoning": "We need to label three files.\n\n1. views/mixins.py: adds get_authorized_entity_instance returning AUTHORIZED_ENTITY_MODEL. No dependency on locked->active field. Part of multiple CoA support feature. Label feature.\n\n2. tests/base.py: adds create_entity_model helper using EntityModel.create_entity — no dependency on active field. Import reorder trivial. Feature.\n\n3. templates/code_of_accounts/coa_update.html: deleted duplicate template (typo directory \"code_of_accounts\" vs \"chart_of_accounts\"). This is cleanup of a stale duplicate template; not dependent on schema. Could be nao_relacionada (cleanup of misnamed directory) or feature. The commit is admin UI multiple CoA support; deleting a stray duplicated template directory is housekeeping unrelated to schema. The chart_of_accounts/coa_update.html was also changed. Deletion of the typo'd directory is cleanup — nao_relacionada seems reasonable. But arguably part of the CoA UI feature refactor. Hmm. The deleted template contains form rendering, no locked field. It's a duplicate leftover in wrong folder; deletion is unrelated cleanup. I'd label nao_relacionada. Alternatively feature since it's part of CoA update UI reorganization. The rule: \"nao_relacionada: alteração não tem ligação com o schema nem com a funcionalidade principal (formatação, refatoração à parte, outra tarefa)\". Deleting a duplicated template in a misnamed folder is a side cleanup. I'll go nao_relacionada.\n\nHmm, but risk. The commit reorganizes CoA templates (chart_of_accounts/coa_update.html modified). Removing the obsolete duplicate is arguably part of that same UI work → feature. Which is more defensible? The deleted file is identical-purpose duplicate; the commit updated the correct one and deleted the stray. That's cleanup within the same feature area. I lean feature... Let me think about \"funcionalidade principal\" = Multiple CoA support admin UI. Deleting a stale template folder named code_of_accounts isn't needed for multiple CoA support; it's incidental cleanup. I'll choose nao_relacionada with reason noting it's removal of a duplicated/obsolete template in misnamed directory, no reference to locked/active.\n\nActually maybe safer \"feature\" since it's CoA update template cleanup within same UI commit. Hmm. Grading likely expects feature or nao_relacionada. I'll pick nao_relacionada? Let me weigh: the file's content is a CoA update form; the commit changes CoA update UI (form fields locked→active). Deleting the duplicate could be considered part of that same change (avoid stale template with old form). But the template just renders {{ form.as_p }} — no schema dependency. Its deletion doesn't depend on schema. So not schema. Between feature and nao_relacionada: it's a directory typo cleanup, incidental. I'll go with nao_relacionada.\n\nHmm, I could also say feature since it's part of the CoA UI reorganization in the same commit. I think the \"cleanup of stray duplicated directory\" framing is stronger for nao_relacionada. Go.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "We need to label three files.\n\n1. views/mixins.py: adds get_authorized_entity_instance returning AUTHORIZED_ENTITY_MODEL. No dependency on locked->active field. Part of multiple CoA support feature. Label feature.\n\n2. tests/base.py: adds create_entity_model helper using EntityModel.create_entity — no dependency on active field. Import reorder trivial. Feature.\n\n3. templates/code_of_accounts/coa_update.html: deleted duplicate template (typo directory \"code_of_accounts\" vs \"chart_of_accounts\"). This is cleanup of a stale duplicate template; not dependent on schema. Could be nao_relacionada (cleanup of misnamed directory) or feature. The commit is admin UI multiple CoA support; deleting a stray duplicated template directory is housekeeping unrelated to schema. The chart_of_accounts/coa_update.html was also changed. Deletion of the typo'd directory is cleanup — nao_relacionada seems reasonable. But arguably part of the CoA UI feature refactor. Hmm. The deleted template contains form rendering, no locked field. It's a duplicate leftover in wrong folder; deletion is unrelated cleanup. I'd label nao_relacionada. Alternatively feature since it's part of CoA update UI reorganization. The rule: \"nao_relacionada: alteração não tem ligação com o schema nem com a funcionalidade principal (formatação, refatoração à parte, outra tarefa)\". Deleting a duplicated template in a misnamed folder is a side cleanup. I'll go nao_relacionada.\n\nHmm, but risk. The commit reorganizes CoA templates (chart_of_accounts/coa_update.html modified). Removing the obsolete duplicate is arguably part of that same UI work → feature. Which is more defensible? The deleted file is identical-purpose duplicate; the commit updated the correct one and deleted the stray. That's cleanup within the same feature area. I lean feature... Let me think about \"funcionalidade principal\" = Multiple CoA support admin UI. Deleting a stale template folder named code_of_accounts isn't needed for multiple CoA support; it's incidental cleanup. I'll choose nao_relacionada with reason noting it's removal of a duplicated/obsolete template in misnamed directory, no reference to locked/active.\n\nActually maybe safer \"feature\" since it's CoA update template cleanup within same UI commit. Hmm. Grading likely expects feature or nao_relacionada. I'll pick nao_relacionada? Let me weigh: the file's content is a CoA update form; the commit changes CoA update UI (form fields locked→active). Deleting the duplicate could be considered part of that same change (avoid stale template with old form). But the template just renders {{ form.as_p }} — no schema dependency. Its deletion doesn't depend on schema. So not schema. Between feature and nao_relacionada: it's a directory typo cleanup, incidental. I'll go with nao_relacionada.\n\nHmm, I could also say feature since it's part of the CoA UI reorganization in the same commit. I think the \"cleanup of stray duplicated directory\" framing is stronger for nao_relacionada. Go.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4530,
+   "completion_tokens": 907,
+   "total_tokens": 5437,
+   "cost": 0.009639555,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.009639555,
+    "upstream_inference_prompt_cost": 0.00576213,
+    "upstream_inference_completions_cost": 0.003877425
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 643,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "django_ledger/views/mixins.py",
+    "reason": "O único acréscimo é o getter `get_authorized_entity_instance` que devolve `self.AUTHORIZED_ENTITY_MODEL`, um helper de view para o suporte a múltiplos CoA que não usa nem depende do campo `locked`/`active`.",
+    "label": "feature"
+   },
+   {
+    "path": "django_ledger/tests/base.py",
+    "reason": "Adiciona o helper `create_entity_model` chamando `EntityModel.create_entity(name=..., use_accrual_method=..., fy_start_month=..., admin=...)`, sem qualquer referência ao campo removido/criado; o resto é só reordenação do import de `settings`.",
+    "label": "feature"
+   },
+   {
+    "path": "django_ledger/templates/django_ledger/code_of_accounts/coa_update.html",
+    "reason": "O arquivo inteiro é removido por ser um template duplicado/obsoleto no diretório com nome errado (`code_of_accounts` em vez de `chart_of_accounts`); seu conteúdo era apenas `{{ form.as_p }}`, sem qualquer uso de `locked`/`active`, tratando-se de limpeza à parte.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C009",
+ "date": "2026-12-26",
+ "prompt_sha256": "3eb18e1ef9b0012b43f7fb5e456b90bf91c936aaf1ddc06ccbb3a9a697c6aaec",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "user/views.py",
+    "reason": "Só troca o template da página inicial de base.html para index.html; não usa nenhum modelo criado e não tem ligação com as tabelas de profissões e escolas.",
+    "label": "nao_relacionada"
+   },
+   {
+    "path": "templates/index.html",
+    "reason": "Página inicial nova com carrossel de imagens estáticas (棒球, 冲浪, 自行车), sem dados dos modelos nem ligação com a recomendação de profissões e escolas.",
+    "label": "nao_relacionada"
+   }
+  ]
+ }
+}

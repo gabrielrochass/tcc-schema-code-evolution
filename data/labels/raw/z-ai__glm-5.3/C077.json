@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C077",
+ "date": "2026-12-26T20:57:01+00:00",
+ "prompt_sha256": "c904979b786f444a4fa86f3979076c175eb30a27680131a5485eeeb0aea7e327",
+ "cost": 0.00478852,
+ "response": {
+  "id": "gen-1798318610-gE4Kiq3Tl1d2QQYs6NnY",
+  "object": "chat.completion",
+  "created": 1798318610,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"tests/test_migrations.py\", \"reason\": \"Os novos testes (TwitchIdentifierKeyMigrationTests) validam diretamente o efeito da migration 0021 (repair_twitch_id_keys, atualização de id_key 'id'→'sub'), e o ajuste do executor.migrate para graph.leaf_nodes() é necessário porque a nova migration se tornou o leaf node. Sem a migration, esses testes não fariam sentido.\"}]}",
+     "refusal": null,
+     "reasoning": "Tests test the new migration's RunPython data repair. Migration is data-only (RunPython), but the rule: schema change is data-only; file is schema if it depends on that effect. Tests directly test the repair effect → schema. Note leaf_nodes change fixes bug from new migration — still related.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Tests test the new migration's RunPython data repair. Migration is data-only (RunPython), but the rule: schema change is data-only; file is schema if it depends on that effect. Tests directly test the repair effect → schema. Note leaf_nodes change fixes bug from new migration — still related.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 3303,
+   "completion_tokens": 170,
+   "total_tokens": 3473,
+   "cost": 0.00478852,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00478852,
+    "upstream_inference_prompt_cost": 0.00404052,
+    "upstream_inference_completions_cost": 0.000748
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 61,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "tests/test_migrations.py",
+    "reason": "Os novos testes (TwitchIdentifierKeyMigrationTests) validam diretamente o efeito da migration 0021 (repair_twitch_id_keys, atualização de id_key 'id'→'sub'), e o ajuste do executor.migrate para graph.leaf_nodes() é necessário porque a nova migration se tornou o leaf node. Sem a migration, esses testes não fariam sentido."
+   }
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C044",
+ "date": "2026-12-26",
+ "prompt_sha256": "27d0d099fb1215237f20041d350941f4ca5f8eee29ca78dc7bfeab125717de9b",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "src/true_coders/views.py",
+    "reason": "Troca a ordenação fixa \"-priority\" pela do manager porque a anotação priority foi removida e a ordem agora vem do campo novo activity_score; é uma dependência indireta do schema.",
+    "label": "schema"
+   },
+   {
+    "path": "src/clist/tests_resource_activity.py",
+    "reason": "ActivityFormulaTest e ActivityQueryTest testam o cálculo em memória, sem os campos novos, enquanto ActivityCommandTest e ActivityPageTest gravam e verificam activity_score e activity_updated_at.",
+    "label": "mista"
+   },
+   {
+    "path": "src/templates/resources.html",
+    "reason": "A nova coluna \"Activity\" exibe resource.activity_score, campo criado pela migration.",
+    "label": "schema"
+   }
+  ]
+ }
+}

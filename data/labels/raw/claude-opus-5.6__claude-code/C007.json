@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C007",
+ "date": "2026-12-26",
+ "prompt_sha256": "2e4a08ee93117570c3a56e76508ef1cdbd3c3babd1a37bf4707d5bc63cda217f",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "horilla_crm/contacts/api/views.py",
+    "reason": "Substitui 'phone' e 'secondary_phone' por 'contact_number' e 'secondary_contact_number', acompanhando a troca de campos em Contact.",
+    "label": "schema"
+   },
+   {
+    "path": "horilla/contrib/mail/templates/email_suggestions.html",
+    "reason": "Torna configurável a URL do hx-post (add_email_url) para compartilhar o widget de e-mails, parte anunciada no commit que não depende dos campos de telefone.",
+    "label": "feature"
+   }
+  ]
+ }
+}

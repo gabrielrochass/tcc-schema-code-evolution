@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C086",
+ "date": "2026-12-26",
+ "prompt_sha256": "63c620533417684ab766e3890c8ff3711ffe8ae7153c140f7e1eb7e135d55aee",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "cms/tests/test_page.py",
+    "reason": "Os testes esperam `IntegrityError` em colisões de slug/caminho entre páginas diferentes, mas a constraint da migration é só sobre (`page`, `language`), que já era única; o erro vem da nova verificação no código.",
+    "label": "feature"
+   }
+  ]
+ }
+}

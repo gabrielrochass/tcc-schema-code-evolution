@@ -1,0 +1,80 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C045",
+ "date": "2026-12-26T20:54:17+00:00",
+ "prompt_sha256": "4177cea5c7a1248823fd9fa48f1190d9a4f4c3f9154e80ffd7cfc591376831b6",
+ "cost": 0.00912472,
+ "response": {
+  "id": "gen-1798318444-TZDa1TbK3qLqxYXI2yqB",
+  "object": "chat.completion",
+  "created": 1798318444,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"feature\", \"path\": \"cl/alerts/views.py\", \"reason\": \"A mudança troca update() por save() para acionar a atualização de date_created, que depende do novo método save() em models.py (regra de negócio), não da AlterField do event_type do webhook feita na migration.\"}, {\"label\": \"mista\", \"path\": \"cl/alerts/tests.py\", \"reason\": \"Parte dos testes depende do schema (WebhookFactory com event_type=WebhookEventType.OLD_DOCKET_ALERTS_REPORT, criado pela AlterField), enquanto outros testes (date_created em PUT/PATCH/toggle, report.old_dockets) dependem apenas da lógica de save() e do comando, não do schema.\"}, {\"label\": \"schema\", \"path\": \"cl/users/templates/includes/old_alerts_report_webhook_dummy_curl.txt\", \"reason\": \"O template inteiro documenta o payload do novo webhook com \\\"event_type\\\":4 (OLD_DOCKET_ALERTS_REPORT), que só existe por causa da AlterField que adicionou essa choice.\"}]}",
+     "refusal": null,
+     "reasoning": "views.py: change uses save() to trigger date_created update — depends on models.py save() override, which is business logic in models, not schema change (migration only altered webhook event_type). So feature.\n\ntests.py: mixed — some tests use WebhookEventType.OLD_DOCKET_ALERTS_REPORT (schema), others test date_created (feature). → mista.\n\ndummy_curl.txt: displays event_type 4, old alerts report webhook — depends on schema (new event type choice). → schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "views.py: change uses save() to trigger date_created update — depends on models.py save() override, which is business logic in models, not schema change (migration only altered webhook event_type). So feature.\n\ntests.py: mixed — some tests use WebhookEventType.OLD_DOCKET_ALERTS_REPORT (schema), others test date_created (feature). → mista.\n\ndummy_curl.txt: displays event_type 4, old alerts report webhook — depends on schema (new event type choice). → schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 5866,
+   "completion_tokens": 340,
+   "total_tokens": 6206,
+   "cost": 0.00912472,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00912472,
+    "upstream_inference_prompt_cost": 0.00762872,
+    "upstream_inference_completions_cost": 0.001496
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 102,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "feature",
+    "path": "cl/alerts/views.py",
+    "reason": "A mudança troca update() por save() para acionar a atualização de date_created, que depende do novo método save() em models.py (regra de negócio), não da AlterField do event_type do webhook feita na migration."
+   },
+   {
+    "label": "mista",
+    "path": "cl/alerts/tests.py",
+    "reason": "Parte dos testes depende do schema (WebhookFactory com event_type=WebhookEventType.OLD_DOCKET_ALERTS_REPORT, criado pela AlterField), enquanto outros testes (date_created em PUT/PATCH/toggle, report.old_dockets) dependem apenas da lógica de save() e do comando, não do schema."
+   },
+   {
+    "label": "schema",
+    "path": "cl/users/templates/includes/old_alerts_report_webhook_dummy_curl.txt",
+    "reason": "O template inteiro documenta o payload do novo webhook com \"event_type\":4 (OLD_DOCKET_ALERTS_REPORT), que só existe por causa da AlterField que adicionou essa choice."
+   }
+  ]
+ }
+}

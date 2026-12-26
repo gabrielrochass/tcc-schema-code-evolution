@@ -20,7 +20,7 @@ Três perguntas de pesquisa guiam a investigação, construindo uma narrativa pr
 
 **RQ1: Qual o grau de acoplamento entre mudanças de schema e mudanças no código de aplicação nos commits de projetos Django open-source?**
 
-Esta pergunta mede o co-evolution ratio — a proporção de commits que introduzem migrations e que também alteram arquivos de código fora do diretório de migrations. A hipótese é que a maioria dos commits com migration também altera `models.py` (pois `makemigrations` parte de mudanças no modelo), mas uma parcela relevante não alcança camadas downstream como views, admin e testes, indicando acoplamento parcial.
+Esta pergunta mede o co-evolution ratio: a proporção de commits que introduzem migrations e que também alteram outros arquivos. Como a mudança conjunta de models e migrations é esperada em um framework com ORM, a pergunta se desdobra em outra: **quando entra uma migration, o que mais muda, em especial views, testes e templates, e quanto disso acontece por causa do schema?** A hipótese é que a maioria dos commits com migration também altera `models.py` (pois `makemigrations` parte de mudanças no modelo), mas uma parcela relevante não alcança camadas downstream como views, admin e testes, indicando acoplamento parcial.
 
 **RQ2: Quais camadas da arquitetura Django são mais frequentemente co-modificadas em resposta a evoluções de schema, e como essa distribuição se relaciona com o tipo de operação de migration realizada?**
 
@@ -34,13 +34,13 @@ Esta pergunta compara as métricas de RQ1 e RQ2 entre dois grupos: aplicações 
 
 Este trabalho oferece quatro contribuições:
 
-1. **Caracterização empírica do acoplamento schema-código em Django.** Quantificação do co-evolution ratio, code churn e spread em 124 projetos Django open-source, fornecendo o primeiro retrato empírico desse fenômeno no ecossistema Django.
+1. **Caracterização empírica do acoplamento schema-código em Django.** Medição de quais camadas mudam nos commits que introduzem migrations em 124 projetos Django open-source, comparação com commits sem migration e exame, em uma amostra, do motivo das mudanças.
 
-2. **Mapeamento da propagação por camada arquitetural.** Identificação de quais camadas da arquitetura Django (model, view, admin, serializer, form, template, test, URL) são mais frequentemente afetadas por mudanças de schema, cruzada com o tipo de operação de migration — uma dimensão de análise inédita na literatura.
+2. **Mapeamento da propagação por camada arquitetural.** Identificação de quais camadas da arquitetura Django (model, view, admin, serializer, form, template, test, URL) são mais frequentemente afetadas por mudanças de schema, cruzada com o tipo de operação de migration.
 
-3. **Comparação entre aplicações e bibliotecas.** Segmentação do corpus em 86 aplicações full-stack e 38 bibliotecas reutilizáveis para investigar se a natureza do projeto influencia os padrões de co-evolução — uma questão não explorada em trabalhos anteriores.
+3. **Comparação entre aplicações e bibliotecas.** Segmentação do corpus em 86 aplicações full-stack e 38 bibliotecas reutilizáveis para investigar se a natureza do projeto influencia os padrões de co-evolução.
 
-4. **Pipeline reprodutível.** Disponibilização de scripts open-source para mineração de repositórios Django, extração de operações de migration via AST e análise de co-evolução, permitindo reprodução e extensão dos resultados.
+4. **Pipeline reprodutível.** Disponibilização de scripts open-source para mineração de repositórios Django, extração de operações de migration via AST, ligação ao commit de origem e cálculo de métricas, permitindo reprodução e extensão dos resultados.
 
 ## 1.4 Estrutura do Documento
 

@@ -1,0 +1,67 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C087",
+ "date": "2026-12-26T20:57:58+00:00",
+ "prompt_sha256": "e645259f874b22d57ae7d5c6aac450329b584ef41dfe55db276f77732549c6c9",
+ "cost": 0.00266852,
+ "response": {
+  "id": "gen-1798318668-q0HKvEtG3IyMrsGeSSYo",
+  "object": "chat.completion",
+  "created": 1798318668,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"nao_relacionada\", \"path\": \"shynet/analytics/views/ingress.py\", \"reason\": \"O diff só reordena imports e adiciona uma linha em branco; nada usa o campo ignored_ips nem depende da mudança de schema.\"}, {\"label\": \"schema\", \"path\": \"shynet/dashboard/templates/dashboard/includes/service_form.html\", \"reason\": \"Adiciona {{form.ignored_ips|a17t}} para exibir o novo campo, e o `open` em caso de erros serve para mostrar erros de validação desse campo; depende diretamente do campo criado pela migration.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1883,
+   "completion_tokens": 140,
+   "total_tokens": 2023,
+   "cost": 0.00266852,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00266852,
+    "upstream_inference_prompt_cost": 0.00205252,
+    "upstream_inference_completions_cost": 0.000616
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "nao_relacionada",
+    "path": "shynet/analytics/views/ingress.py",
+    "reason": "O diff só reordena imports e adiciona uma linha em branco; nada usa o campo ignored_ips nem depende da mudança de schema."
+   },
+   {
+    "label": "schema",
+    "path": "shynet/dashboard/templates/dashboard/includes/service_form.html",
+    "reason": "Adiciona {{form.ignored_ips|a17t}} para exibir o novo campo, e o `open` em caso de erros serve para mostrar erros de validação desse campo; depende diretamente do campo criado pela migration."
+   }
+  ]
+ }
+}

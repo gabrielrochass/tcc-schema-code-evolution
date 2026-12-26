@@ -1,0 +1,16 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C031",
+ "date": "2026-12-26",
+ "prompt_sha256": "24dffcc7e709d30c6797f865275f9963e010cb89abdde8ba9dae193c3dc0b4d1",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "notifications/views.py",
+    "reason": "O filtro status=MARKED_UNREAD e a view que marca tudo como lido leem e gravam o campo status criado pela migration.",
+    "label": "schema"
+   }
+  ]
+ }
+}

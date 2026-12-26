@@ -1,0 +1,70 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C047",
+ "date": "2026-12-26T20:54:22+00:00",
+ "prompt_sha256": "2357d1716221be3701298d983f70f5769eea4aa8b7c50b0c81d828cbf22ca6f2",
+ "cost": 0.005621625,
+ "response": {
+  "id": "gen-1798318449-AFA4oOB0VnUEC3yp33Cs",
+  "object": "chat.completion",
+  "created": 1798318449,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"tests/crm/test_lead_conversion.py\", \"reason\": \"O trecho decisivo é `data.pop('avatar', None)`, que remove do payload do formulário o campo de avatar recém-criado no Lead; sem o novo campo essa linha não teria sentido. O restante são apenas ajustes triviais de espaçamento/indentação.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "The file has formatting changes (whitespace) plus `data.pop('avatar', None)` which depends on the new avatar field in the form data. Formatting is trivial — rule 4 says trivial adjustments follow the label of the trecho that required them. Here formatting is unrelated whitespace cleanup, not required by schema. Hmm. The decisive change is avatar pop → schema. The whitespace changes are incidental formatting, not a \"relevant trecho\". Rule: \"mista\" requires at least one schema-dependent trecho and another relevant trecho not dependent. Pure formatting isn't relevant functionality; typically label schema. I'd say schema, noting formatting trivial.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The file has formatting changes (whitespace) plus `data.pop('avatar', None)` which depends on the new avatar field in the form data. Formatting is trivial — rule 4 says trivial adjustments follow the label of the trecho that required them. Here formatting is unrelated whitespace cleanup, not required by schema. Hmm. The decisive change is avatar pop → schema. The whitespace changes are incidental formatting, not a \"relevant trecho\". Rule: \"mista\" requires at least one schema-dependent trecho and another relevant trecho not dependent. Pure formatting isn't relevant functionality; typically label schema. I'd say schema, noting formatting trivial.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 3321,
+   "completion_tokens": 208,
+   "total_tokens": 3529,
+   "cost": 0.005621625,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.005621625,
+    "upstream_inference_prompt_cost": 0.004732425,
+    "upstream_inference_completions_cost": 0.0008892
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 126,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "tests/crm/test_lead_conversion.py",
+    "reason": "O trecho decisivo é `data.pop('avatar', None)`, que remove do payload do formulário o campo de avatar recém-criado no Lead; sem o novo campo essa linha não teria sentido. O restante são apenas ajustes triviais de espaçamento/indentação.",
+    "label": "schema"
+   }
+  ]
+ }
+}

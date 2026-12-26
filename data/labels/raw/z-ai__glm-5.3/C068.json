@@ -1,0 +1,75 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C068",
+ "date": "2026-12-26T20:56:11+00:00",
+ "prompt_sha256": "92fd001682a72352c73a5756f1c7650ede22d28446c2ffd7c84e8bd37c1c9481",
+ "cost": 0.00341512,
+ "response": {
+  "id": "gen-1798318560-uKrFuoZnAGB0QNEAUpDW",
+  "object": "chat.completion",
+  "created": 1798318560,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"tests/test_abstracts.py\", \"reason\": \"A classe nova TestUniqueNonFailedPaymentPerOrder testa diretamente a UniqueConstraint condicional criada na migration (IntegrityError ao duplicar pagamento não-falho, verificação de 'getpaid_unique_non_failed_payment_per_order' em _meta.constraints); sem a constraint os testes falham.\"}, {\"label\": \"feature\", \"path\": \"example/orders/templates/home.html\", \"reason\": \"Apenas melhora a renderização de erros e help_text do formulário; nada usa ou depende da constraint de unique payment, funcionaria igual sem a migration.\"}]}",
+     "refusal": null,
+     "reasoning": "test_abstracts.py: tests the constraint — schema. home.html: form rendering, unrelated to constraint — feature/nao_relacionada. It improves form error display — part of example app update, not schema. Label: feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "test_abstracts.py: tests the constraint — schema. home.html: form rendering, unrelated to constraint — feature/nao_relacionada. It improves form error display — part of example app update, not schema. Label: feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2256,
+   "completion_tokens": 191,
+   "total_tokens": 2447,
+   "cost": 0.00341512,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00341512,
+    "upstream_inference_prompt_cost": 0.00257472,
+    "upstream_inference_completions_cost": 0.0008404
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 48,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "tests/test_abstracts.py",
+    "reason": "A classe nova TestUniqueNonFailedPaymentPerOrder testa diretamente a UniqueConstraint condicional criada na migration (IntegrityError ao duplicar pagamento não-falho, verificação de 'getpaid_unique_non_failed_payment_per_order' em _meta.constraints); sem a constraint os testes falham."
+   },
+   {
+    "label": "feature",
+    "path": "example/orders/templates/home.html",
+    "reason": "Apenas melhora a renderização de erros e help_text do formulário; nada usa ou depende da constraint de unique payment, funcionaria igual sem a migration."
+   }
+  ]
+ }
+}

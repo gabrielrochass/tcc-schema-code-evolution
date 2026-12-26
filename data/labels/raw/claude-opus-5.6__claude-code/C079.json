@@ -1,0 +1,21 @@
+{
+ "model": "claude-opus-5-6 (Claude Code subagent, 20 commits per agent)",
+ "commit": "C079",
+ "date": "2026-12-26",
+ "prompt_sha256": "3781c6063fbc6c89856f17587efc895b079a8d6708ca9331dcb6376651aa2acb",
+ "cost": 0,
+ "answer": {
+  "files": [
+   {
+    "path": "accounts/views/email_preferences.py",
+    "reason": "A view passa a enfileirar a atualização (enqueue_email_preference_update_for_user) e a degradar a leitura quando o Relay falha; funciona com qualquer valor padrão de max_attempts.",
+    "label": "feature"
+   },
+   {
+    "path": "accounts/tests_email_preferences.py",
+    "reason": "Os testes verificam as respostas 'queued' e 'available' e o status 503 com funções simuladas; nenhum depende do novo padrão max_attempts=24.",
+    "label": "feature"
+   }
+  ]
+ }
+}

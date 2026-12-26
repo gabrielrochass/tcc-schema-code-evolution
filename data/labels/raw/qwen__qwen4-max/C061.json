@@ -1,0 +1,70 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C061",
+ "date": "2026-12-26T20:55:35+00:00",
+ "prompt_sha256": "b847bd94efc46c37f6e73280a088b46c734e7c8b26fa8060794fda1981e4c62e",
+ "cost": 0.003785655,
+ "response": {
+  "id": "gen-1798318524-cGOhjcgNkBW57dYAEkyJ",
+  "object": "chat.completion",
+  "created": 1798318524,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"pydis_site/apps/api/viewsets/bot/aoc_completionist_block.py\", \"reason\": \"Todo o viewset novo existe para expor o modelo criado pela migration: `queryset = AocCompletionistBlock.objects.all()`, `serializer_class = AocCompletionistBlockSerializer` e `filter_fields = (\\\"user__id\\\",)` só funcionam com a tabela `AocCompletionistBlock` e seus campos `user`/`is_blocked`.\", \"label\": \"schema\"}]}",
+     "refusal": null,
+     "reasoning": "The viewset entirely depends on the new model AocCompletionistBlock created by migration. Label schema.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The viewset entirely depends on the new model AocCompletionistBlock created by migration. Label schema.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2744,
+   "completion_tokens": 133,
+   "total_tokens": 2877,
+   "cost": 0.003785655,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003785655,
+    "upstream_inference_prompt_cost": 0.00321708,
+    "upstream_inference_completions_cost": 0.000568575
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 21,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "pydis_site/apps/api/viewsets/bot/aoc_completionist_block.py",
+    "reason": "Todo o viewset novo existe para expor o modelo criado pela migration: `queryset = AocCompletionistBlock.objects.all()`, `serializer_class = AocCompletionistBlockSerializer` e `filter_fields = (\"user__id\",)` só funcionam com a tabela `AocCompletionistBlock` e seus campos `user`/`is_blocked`.",
+    "label": "schema"
+   }
+  ]
+ }
+}

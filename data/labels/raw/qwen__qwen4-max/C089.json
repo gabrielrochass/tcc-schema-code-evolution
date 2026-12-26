@@ -1,0 +1,70 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C089",
+ "date": "2026-12-26T20:58:06+00:00",
+ "prompt_sha256": "7bdeafcc1c903eae75431eaf0a2d9d702d1f52a92e11784ed9a5857eb19cd7db",
+ "cost": 0.004139625,
+ "response": {
+  "id": "gen-1798318673-xOGm9IzwGCr6JOsUuuDh",
+  "object": "chat.completion",
+  "created": 1798318673,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"django_multitenant/tests/models.py\", \"reason\": \"O arquivo adiciona o campo `opened = models.BooleanField(default=True)` criado na migration 0009 (trecho schema), mas também converte `Task` para `TenantModelMixin, models.Model` e define `TaskQueryset`/`TaskManager(TenantManagerMixin, ...)`, que é a estrutura de manager customizado necessária para reproduzir o bug do commit e existiria independentemente do campo novo.\", \"label\": \"mista\"}]}",
+     "refusal": null,
+     "reasoning": "The file adds `opened` field (schema) plus custom queryset/manager classes (feature, testing the fix for custom class queryset). The manager/queryset methods filter on opened, so they depend on the field... but the custom manager class itself is the feature being tested. The queryset methods `opened()`/`closed()` filter on the new field — indirect dependency. However, the core purpose is defining a custom manager class to test the mixin fix; that would work without the field if methods filtered on name. Hmm, rule 2: indirect use counts as schema. The queryset methods depend on the new field. So it's mista: field addition + manager class definition (feature) — but the manager methods depend on field. Still, the class TaskManager(TenantManagerMixin, models.Manager) and Task switching to TenantModelMixin is independent of schema. So mista.\n\nI'd label mista.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The file adds `opened` field (schema) plus custom queryset/manager classes (feature, testing the fix for custom class queryset). The manager/queryset methods filter on opened, so they depend on the field... but the custom manager class itself is the feature being tested. The queryset methods `opened()`/`closed()` filter on the new field — indirect dependency. However, the core purpose is defining a custom manager class to test the mixin fix; that would work without the field if methods filtered on name. Hmm, rule 2: indirect use counts as schema. The queryset methods depend on the new field. So it's mista: field addition + manager class definition (feature) — but the manager methods depend on field. Still, the class TaskManager(TenantManagerMixin, models.Manager) and Task switching to TenantModelMixin is independent of schema. So mista.\n\nI'd label mista.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2005,
+   "completion_tokens": 300,
+   "total_tokens": 2305,
+   "cost": 0.004139625,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.004139625,
+    "upstream_inference_prompt_cost": 0.002857125,
+    "upstream_inference_completions_cost": 0.0012825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 185,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "django_multitenant/tests/models.py",
+    "reason": "O arquivo adiciona o campo `opened = models.BooleanField(default=True)` criado na migration 0009 (trecho schema), mas também converte `Task` para `TenantModelMixin, models.Model` e define `TaskQueryset`/`TaskManager(TenantManagerMixin, ...)`, que é a estrutura de manager customizado necessária para reproduzir o bug do commit e existiria independentemente do campo novo.",
+    "label": "mista"
+   }
+  ]
+ }
+}

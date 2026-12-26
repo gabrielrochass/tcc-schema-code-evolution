@@ -1,0 +1,62 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C031",
+ "date": "2026-12-26T20:53:10+00:00",
+ "prompt_sha256": "24dffcc7e709d30c6797f865275f9963e010cb89abdde8ba9dae193c3dc0b4d1",
+ "cost": 0.00176072,
+ "response": {
+  "id": "gen-1798318380-OBm7DWHa1yCrTEcuMxwY",
+  "object": "chat.completion",
+  "created": 1798318380,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"notifications/views.py\", \"reason\": \"Toda a alteração depende do novo campo status: o filtro `status=Notification.MARKED_UNREAD` no get_queryset e a nova view MarkedAllAsReadNotificationView que marca notificações como lidas manipulam diretamente o campo criado pela migration.\"}]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1420,
+   "completion_tokens": 81,
+   "total_tokens": 1501,
+   "cost": 0.00176072,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00176072,
+    "upstream_inference_prompt_cost": 0.00140432,
+    "upstream_inference_completions_cost": 0.0003564
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "notifications/views.py",
+    "reason": "Toda a alteração depende do novo campo status: o filtro `status=Notification.MARKED_UNREAD` no get_queryset e a nova view MarkedAllAsReadNotificationView que marca notificações como lidas manipulam diretamente o campo criado pela migration."
+   }
+  ]
+ }
+}

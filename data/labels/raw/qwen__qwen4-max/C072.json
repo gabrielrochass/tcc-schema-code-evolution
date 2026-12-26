@@ -1,0 +1,75 @@
+{
+ "model": "qwen/qwen4-max",
+ "commit": "C072",
+ "date": "2026-12-26T20:56:33+00:00",
+ "prompt_sha256": "c2803d4fa779b2fd6383c03a2968285dc86bcd7da5caa9c0ee738984afd858c4",
+ "cost": 0.007467855,
+ "response": {
+  "id": "gen-1798318579-80EnBRSourrjxuyxwhwZ",
+  "object": "chat.completion",
+  "created": 1798318579,
+  "model": "qwen/qwen4-max",
+  "provider": "Alibaba",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"path\": \"tests/core/conftest.py\", \"reason\": \"A fixture `global_partners` apenas cria objetos GlobalPartner com valores numéricos já válidos (500, 1000, 2500...); nada nela depende do rótulo de choice alterado pela migration ('Bronze ($500)'), funcionando igual sem ela.\", \"label\": \"feature\"}, {\"path\": \"templates/includes/_main_sponsors.html\", \"reason\": \"O template substitui logos estáticos por loops sobre `diamond/platinum/gold/...` usando `partner.logo.url`, `website_url` e `style`, campos já existentes no modelo; não usa o texto do choice alterado, então funcionaria sem a migration.\", \"label\": \"feature\"}]}",
+     "refusal": null,
+     "reasoning": "The migration only changes the choices label for 500 (display label \"Bronze ($500)\"). That's a metadata-ish change but AlterField choices — it's schema per rules? Choices change is a field alteration; but rule 5 mentions data/metadata only (RunPython, verbose_name, help_text). Choices alter is AlterField — arguably schema but effectively label. The fixture creates GlobalPartner objects with sponsor_level_annual=500 etc. Does it depend on the choices label change? No — values unchanged, model existed already. So fixture is feature.\n\nTemplate loops over partners from context processor — depends on GlobalPartner model existing (already existed from 0001), not on the choices change. So feature.\n\nBoth feature.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The migration only changes the choices label for 500 (display label \"Bronze ($500)\"). That's a metadata-ish change but AlterField choices — it's schema per rules? Choices change is a field alteration; but rule 5 mentions data/metadata only (RunPython, verbose_name, help_text). Choices alter is AlterField — arguably schema but effectively label. The fixture creates GlobalPartner objects with sponsor_level_annual=500 etc. Does it depend on the choices label change? No — values unchanged, model existed already. So fixture is feature.\n\nTemplate loops over partners from context processor — depends on GlobalPartner model existing (already existed from 0001), not on the choices change. So feature.\n\nBoth feature.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4758,
+   "completion_tokens": 323,
+   "total_tokens": 5081,
+   "cost": 0.007467855,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.007467855,
+    "upstream_inference_prompt_cost": 0.00608703,
+    "upstream_inference_completions_cost": 0.001380825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 156,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "path": "tests/core/conftest.py",
+    "reason": "A fixture `global_partners` apenas cria objetos GlobalPartner com valores numéricos já válidos (500, 1000, 2500...); nada nela depende do rótulo de choice alterado pela migration ('Bronze ($500)'), funcionando igual sem ela.",
+    "label": "feature"
+   },
+   {
+    "path": "templates/includes/_main_sponsors.html",
+    "reason": "O template substitui logos estáticos por loops sobre `diamond/platinum/gold/...` usando `partner.logo.url`, `website_url` e `style`, campos já existentes no modelo; não usa o texto do choice alterado, então funcionaria sem a migration.",
+    "label": "feature"
+   }
+  ]
+ }
+}

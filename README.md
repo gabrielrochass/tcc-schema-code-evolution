@@ -12,98 +12,73 @@ Investigar empiricamente como mudancas de schema (via Django migrations) se rela
 - **RQ2:** Quais camadas da arquitetura Django sao mais frequentemente co-modificadas em resposta a evolucoes de schema, e como essa distribuicao se relaciona com o tipo de operacao de migration realizada?
 - **RQ3:** Os padroes de co-evolucao observados diferem entre aplicacoes Django full-stack e bibliotecas reutilizaveis?
 
+## Principais resultados
+
+- 11.685 migrations ligadas a 7.429 commits, em 122 repositorios com dados.
+- 88,6% dos commits com migration alteram outros arquivos; 67,6% alcancam uma camada dependente de models.
+- Admin, form, test e serializer aparecem mais do que em commits comparaveis sem migration. View, template e url, nao.
+- Preliminar: quatro LLMs consideram que ~59% dos arquivos de view, teste e template mudaram por causa do schema. Falta a validacao humana.
+
+Todos os numeros: [results/metrics.md](results/metrics.md). Decisoes e alternativas: [docs/relatorio-decisoes.md](docs/relatorio-decisoes.md).
+
 ## Pipeline
 
 ```
-GitHub Search API
-    -> Encontrar projetos Django
-    -> Filtrar por quantidade de migrations
-    -> Clone parcial (preserva historico)
-    -> Extrair operacoes das migrations (AST)
-    -> Correlacionar com commits (git log)
-    -> Medir impacto no codigo (git diff-tree)
-    -> Agregar metricas por tipo de operacao
+mine_repositories_full.py   busca no GitHub e filtros
+classify_repos.py           confere a classificacao app/lib
+clone_corpus.py             clone parcial, no commit analisado
+extract_migrations.py       operacoes das migrations (AST)
+analyze_coevolution.py      liga cada migration ao commit de origem
+sample_baseline.py          commits sem migration, para comparacao
+compute_metrics.py          metricas e testes -> results/metrics.*
+sample_commits.py           sorteia commits para rotulagem
+label_with_llms.py          rotulos de LLMs (OpenRouter, pago)
+aggregate_labels.py         concordancia e planilha humana
+generate_figures.py         figuras
 ```
+
+`classify_files.py` define as camadas. `mine_repositories.py` e a primeira versao da mineracao, mantida como registro.
+
+## Como usar
+
+```bash
+pip install -r requirements.txt
+
+# So metricas e figuras, com os dados do repositorio
+python scripts/compute_metrics.py
+python scripts/generate_figures.py
+
+# Desde o clone (~7 GB)
+python scripts/clone_corpus.py
+python scripts/extract_migrations.py data/repos --batch --output data/processed/migrations.json
+python scripts/analyze_coevolution.py data/repos --batch --output data/processed/coevolution.json
+python scripts/sample_baseline.py --output data/processed/baseline_commits.json
+
+# Testes
+python -m unittest discover tests
+```
+
+Chaves vao no `.env`, que nao e versionado: `GITHUB_TOKEN` (mineracao) e `OPENROUTER_API_KEY` (rotulagem). Passo a passo: [docs/apendice-reproducao.md](docs/apendice-reproducao.md).
 
 ## Estrutura
 
 ```
-tcc-schema-code-evolution/
-├── docs/                   # Documentacao do TCC
-│   ├── 00-resumo-abstract.md          # Resumo + Abstract
-│   ├── 01-introducao.md              # Cap 1 - Introducao
-│   ├── 02-fundamentacao-teorica.md   # Cap 2 - Fundamentacao teorica
-│   ├── 03-trabalhos-relacionados.md  # Cap 3 - Trabalhos relacionados
-│   ├── 04-metodologia.md             # Cap 4 - Metodologia
-│   ├── 05-resultados.md              # Cap 5 - Resultados
-│   ├── 06-conclusao.md               # Cap 6 - Conclusao
-│   ├── 07-referencias.md             # Referencias ABNT
-│   ├── apendice-reproducao.md        # Apendice A - Guia de reproducao
-│   ├── Modelo-monografia-tcc.pdf     # Template UFPE
-│   ├── proposal/                     # Proposta de TCC
-│   │   └── proposta-tcc-oficial.pdf
-│   └── rascunhos/                    # Rascunhos e notas de trabalho
-│       ├── 01-tema.md
-│       ├── 02-perguntas-pesquisa.md
-│       ├── 03-trabalhos-relacionados.md
-│       ├── 05-decisoes.md
-│       └── 06-selecao-corpus.md
-├── papers/                 # Fichamentos de artigos
-├── scripts/                # Scripts da pipeline
-│   ├── mine_repositories.py      # Mineracao com buckets (v1)
-│   ├── mine_repositories_full.py # Mineracao full-scan sem buckets (v2)
-│   ├── extract_migrations.py     # Parser AST de migrations
-│   └── analyze_coevolution.py    # Analise de co-evolucao
-├── experiments/            # Experimentos intermediarios
-├── data/
-│   ├── raw/               # Dados brutos (candidates.csv)
-│   └── processed/         # Dados processados (coevolution.json)
-└── results/
-    ├── figures/
-    └── tables/
+docs/            capitulos (00 a 07), apendice, codebook, relatorio de decisoes
+  latex/         versao LaTeX (DESATUALIZADA, ver aviso abaixo)
+  reuniao/       notas para o orientador
+  versions/      PDFs compilados
+  proposal/      proposta oficial
+  rascunhos/     ideias e notas antigas
+papers/          artigos e fichamentos
+scripts/ tests/  pipeline e testes
+data/raw/        resultado da mineracao
+data/processed/  dados da analise (legacy/ guarda a versao anterior)
+data/labels/     amostra, respostas das LLMs e planilha humana
+results/         metricas, rotulos agregados e figuras
 ```
 
-## Como usar
-
-### Requisitos
-
-```bash
-pip install requests python-dotenv
-```
-
-Precisa de `GITHUB_TOKEN` no ambiente ou em `.env` (apenas para mineracao).
-
-### 1. Minerar repositorios
-
-```bash
-# v1 — mineracao com buckets (rapida, ~5 min, amostra balanceada)
-python scripts/mine_repositories.py --dry-run
-python scripts/mine_repositories.py --output data/raw/candidates.csv
-
-# v2 — full-scan sem buckets (todas 10 paginas, ~23 min, corpus completo)
-python scripts/mine_repositories_full.py --dry-run
-python scripts/mine_repositories_full.py --output data/raw/candidates_full.csv
-```
-
-### 2. Extrair migrations de um repo clonado
-
-```bash
-python scripts/extract_migrations.py /path/to/cloned/repo
-python scripts/extract_migrations.py /path/to/repos/ --batch --output data/processed/migrations.json
-```
-
-### 3. Analisar co-evolucao
-
-```bash
-python scripts/analyze_coevolution.py /path/to/cloned/repo
-python scripts/analyze_coevolution.py /path/to/repos/ --batch --output data/processed/coevolution.json
-
-# Com filtro de outliers
-python scripts/analyze_coevolution.py /path/to/repos/ --batch --max-commit-files 50
-```
+**Aviso:** `docs/latex/monografia.tex` e anterior a correcao dos dados. Nao copiar para o Overleaf.
 
 ## Referencias
 
-- Qiu, Li & Su (2013). *An Empirical Analysis of the Co-evolution of Schema and Code in Database Applications.*
-- Meurice, Nagy & Cleve (2016). *Detecting and Preventing Program Inconsistencies under Database Schema Evolution.*
-- STAR-RG/django-smells — infraestrutura base para mineracao de repos Django.
+Lista completa em [docs/07-referencias.md](docs/07-referencias.md). A mineracao foi adaptada de [STAR-RG/django-smells](https://github.com/STAR-RG/django-smells).
