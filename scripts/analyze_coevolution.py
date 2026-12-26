@@ -18,6 +18,9 @@ silently dropped; compute_metrics.py decides what to exclude:
   root_commit   introduced by a commit without parents (initial import)
   moved_edited  the commit also deletes a migration with the same file name,
                 so it is probably a move with edits and not a creation
+  renumbered    the commit also deletes, in the same folder, a migration whose
+                name differs only in the number (conflict fixed by renaming)
+  test_project  the migration belongs to a test, example or demo project
   readded       the path was removed and added again (the last life is used)
   multi_add     several commits add the path in the same life (parallel branches)
   merge_only    the file only appears in a merge commit
@@ -33,6 +36,7 @@ import argparse
 import ast
 import json
 import os
+import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -43,6 +47,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from extract_migrations import extract_operations, find_migration_files
 
 PATHSPECS = ["*/migrations/*.py", "migrations/*.py"]
+TEST_PROJECT = re.compile(
+    r"(^|/)([^/]*[_-])?(tests?|testing|testapp|testproject|examples?|demo|sandbox|samples?)([_-][^/]*)?/",
+    re.IGNORECASE)
 
 
 class GitError(RuntimeError):
@@ -66,7 +73,7 @@ def git(repo, *args, stdin=None, timeout=600):
 def read_history(repo, merges=False):
     """Read add/delete/rename events of migration files, newest commit first.
 
-    Returns (events by path, deleted basenames by commit). An event is
+    Returns (events by path, deleted paths by commit). An event is
     (position, sha, kind, other_path), kind in {"add", "delete", "arrive", "leave"}.
     """
     args = ["log", "--topo-order", "--full-history", "-M100%", "--diff-filter=ADR",
@@ -85,7 +92,7 @@ def read_history(repo, merges=False):
                 events[paths[0]].append((pos, sha, "add", None))
             elif kind == "D":
                 events[paths[0]].append((pos, sha, "delete", None))
-                deleted[sha].add(os.path.basename(paths[0]))
+                deleted[sha].add(paths[0])
             elif kind.startswith("R"):
                 old, new = paths
                 events[new].append((pos, sha, "arrive", old))
@@ -98,7 +105,7 @@ def find_origin(events, path):
 
     Walks the events from newest to oldest. The current life ends (going back)
     at the first deletion found after at least one addition. Exact renames are
-    followed to the previous path. Returns (sha or None, flags).
+    followed to the previous path. Returns (sha or None, flags, original path).
     """
     flags, seen, start = set(), set(), -1
     origin = None
@@ -124,7 +131,20 @@ def find_origin(events, path):
             break
         flags.add("renamed")
         path, start = other, pos
-    return origin, flags
+    return origin, flags, path
+
+
+def move_flags(path, deleted):
+    """Flags for a file created by a commit that deletes a look-alike."""
+    folder, name = os.path.split(path)
+    flags = set()
+    if any(os.path.basename(d) == name for d in deleted):
+        flags.add("moved_edited")
+    stem = re.sub(r"^\d+_", "", name)
+    if any(os.path.split(d)[0] == folder and d != path
+           and re.sub(r"^\d+_", "", os.path.basename(d)) == stem for d in deleted):
+        flags.add("renumbered")
+    return flags
 
 
 def declares_replaces(filepath):
@@ -172,17 +192,18 @@ def analyze_repo(repo_path):
         if not ops:
             skipped["no_operations"] += 1
             continue
-        sha, flags = find_origin(events, mf["rel_path"])
+        sha, flags, origin_path = find_origin(events, mf["rel_path"])
         if sha is None:
             if merge_events is None:
                 merge_events, _ = read_history(repo_path, merges=True)
-            sha, _ = find_origin(merge_events, mf["rel_path"])
+            sha, _, origin_path = find_origin(merge_events, mf["rel_path"])
             flags = {"merge_only"}
         if sha is None:
             skipped["no_commit"] += 1
             continue
-        if mf["filename"] in deleted[sha]:
-            flags.add("moved_edited")
+        flags |= move_flags(origin_path, deleted[sha])
+        if TEST_PROJECT.search(mf["rel_path"]):
+            flags.add("test_project")
         if declares_replaces(mf["abs_path"]):
             flags.add("squash")
         migrations.append({

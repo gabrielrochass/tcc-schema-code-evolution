@@ -1,7 +1,7 @@
 """Sample commits WITHOUT migrations, as a comparison group for RQ1.
 
-For each repository, draws up to N random non-merge commits (fixed seed) and
-keeps those that touch at least one Python file and no migration. Only trees are
+For each repository, draws up to N random non-merge commits (fixed seed), dated
+after its first commit with a migration, and keeps those that touch at least one Python file and no migration. Only trees are
 read, so nothing is downloaded.
 
 Usage:
@@ -13,6 +13,7 @@ import json
 import random
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,8 +22,10 @@ from analyze_coevolution import git
 from classify_files import classify_file
 
 
-def sample_repo(repo, head, n, seed):
-    shas = git(repo, "rev-list", "--no-merges", "--min-parents=1", head).split()
+def sample_repo(repo, head, since, n, seed):
+    if not since:
+        return []
+    shas = git(repo, "rev-list", "--no-merges", "--min-parents=1", f"--since={since}", head).split()
     chosen = random.Random(f"{seed}:{repo.name}").sample(sorted(shas), min(n, len(shas)))
     files, current = {s: [] for s in chosen}, None
     if not chosen:
@@ -47,10 +50,15 @@ def main():
     p.add_argument("--seed", type=int, default=2026)
     p.add_argument("--jobs", type=int, default=8)
     a = p.parse_args()
-    heads = {k: v["head"] for k, v in
-             json.loads(a.links.read_text(encoding="utf-8"))["repositories"].items()}
+    links = json.loads(a.links.read_text(encoding="utf-8"))
+    heads = {k: v["head"] for k, v in links["repositories"].items()}
+    since = {}
+    for c in links["commits"]:
+        t = datetime.fromisoformat(c["date"])
+        since[c["repository"]] = min(t, since.get(c["repository"], t))
     with ThreadPoolExecutor(a.jobs) as pool:
-        parts = list(pool.map(lambda r: sample_repo(a.repos / r, heads[r], a.per_repo, a.seed),
+        parts = list(pool.map(lambda r: sample_repo(
+            a.repos / r, heads[r], since[r].isoformat() if r in since else None, a.per_repo, a.seed),
                               sorted(heads)))
     rows = [c for part in parts for c in part]
     with open(a.output, "w", encoding="utf-8", newline="\n") as f:

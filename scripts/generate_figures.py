@@ -1,347 +1,258 @@
-"""Generate all TCC figures from pipeline data.
+"""Generate every figure of the thesis.
 
-Usage:
-    python scripts/generate_figures.py
+All values come from results/metrics.json, results/labels.json and the processed
+data; nothing is typed in by hand except the selection funnel (fig. 2), whose
+numbers are documented in data/raw/SUMMARY.md.
+
+Usage: python scripts/generate_figures.py
 """
 
 import json
-import os
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.ticker as mticker
 
-# --- Config ---
-PROJECT = Path(__file__).resolve().parent.parent
-COEVO_FILE = PROJECT / "data" / "processed" / "coevolution.json"
-MIG_FILE = PROJECT / "data" / "processed" / "migrations.json"
-CLASS_FILE = PROJECT / "data" / "processed" / "corpus_classification.json"
-OUT = PROJECT / "results" / "figures"
-OUT.mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parent.parent
+PROCESSED = ROOT / "data" / "processed"
+OUT = ROOT / "results" / "figures"
+BLUE, GREEN, RED, ORANGE, GRAY = "#2980b9", "#27ae60", "#c0392b", "#f39c12", "#95a5a6"
+NAMES = {"other_python": "outros .py", "other": "outros", "locale": "tradução"}
 
-# Style
 plt.rcParams.update({
-    "font.family": "serif",
-    "font.size": 11,
-    "axes.titlesize": 13,
-    "axes.labelsize": 12,
-    "figure.dpi": 300,
-    "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.15,
+    "font.family": "serif", "font.size": 11, "axes.titlesize": 13, "axes.labelsize": 12,
+    "figure.dpi": 200, "savefig.bbox": "tight", "savefig.pad_inches": 0.15,
+    "axes.spines.top": False, "axes.spines.right": False,
 })
-COLORS = ["#2980b9", "#27ae60", "#e74c3c", "#f39c12", "#8e44ad",
-          "#1abc9c", "#e67e22", "#3498db", "#c0392b", "#2c3e50"]
 
 
-def load():
-    with open(COEVO_FILE) as f:
-        coevo = json.load(f)
-    with open(CLASS_FILE) as f:
-        classif = {r["full_name"].replace("/", "__"): r["nature"] for r in json.load(f)}
-    return coevo, classif
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def fig1_pipeline(out):
-    """Fig 1: Pipeline overview (simplified box diagram)."""
-    fig, ax = plt.subplots(figsize=(10, 2.5))
-    steps = [
-        ("1. Coleta\nGitHub API", "#3498db"),
-        ("2. Filtragem\n131→124 repos", "#2980b9"),
-        ("3. Extração\nAST parsing", "#27ae60"),
-        ("4. Correlação\ngit log/diff", "#f39c12"),
-        ("5. Classificação\ncamada Django", "#8e44ad"),
-        ("6. Análise\nmétricas", "#e74c3c"),
-    ]
-    for i, (label, color) in enumerate(steps):
-        ax.add_patch(plt.Rectangle((i * 1.6, 0), 1.4, 1, facecolor=color,
-                                    edgecolor="white", linewidth=2, alpha=0.85))
-        ax.text(i * 1.6 + 0.7, 0.5, label, ha="center", va="center",
-                fontsize=9, color="white", fontweight="bold")
-        if i < len(steps) - 1:
-            ax.annotate("", xy=(i * 1.6 + 1.5, 0.5), xytext=(i * 1.6 + 1.55, 0.5),
-                        arrowprops=dict(arrowstyle="->", color="gray", lw=1.5))
-    ax.set_xlim(-0.2, len(steps) * 1.6)
-    ax.set_ylim(-0.3, 1.3)
-    ax.axis("off")
-    ax.set_title("Pipeline de análise", fontweight="bold", pad=10)
-    fig.savefig(out / "fig1_pipeline.pdf")
-    fig.savefig(out / "fig1_pipeline.png")
+def br(x, digits=1):
+    return f"{x:,.{digits}f}".replace(",", "_").replace(".", ",").replace("_", ".")
+
+
+def save(fig, name):
+    # No timestamps, so that a rerun produces the same file.
+    fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None})
+    fig.savefig(OUT / f"{name}.png")
     plt.close(fig)
-    print(f"  fig1_pipeline")
 
 
-def fig2_funnel(out):
-    """Fig 2: Selection funnel."""
-    stages = ["Matches\nGitHub", "Avaliados", "Django\nreal", "≥15 mig", "Corpus\nfinal"]
+def hbar(ax, names, values, labels, color=BLUE):
+    bars = ax.barh(names[::-1], values[::-1], color=color)
+    for bar, text in zip(bars, labels[::-1]):
+        ax.text(bar.get_width() + max(values) * 0.01, bar.get_y() + bar.get_height() / 2,
+                text, va="center", fontsize=9)
+    ax.set_xlim(0, max(values) * 1.2)
+
+
+def fig1_pipeline():
+    steps = ["1. Coleta\nGitHub API", "2. Filtragem\n131→124 repos", "3. Extração\nAST",
+             "4. Ligação\ncommit de origem", "5. Camadas\nDjango", "6. Métricas e\nrotulagem"]
+    fig, ax = plt.subplots(figsize=(10, 2.2))
+    for i, label in enumerate(steps):
+        ax.add_patch(plt.Rectangle((i * 1.7, 0), 1.45, 1, facecolor=BLUE))
+        ax.text(i * 1.7 + 0.725, 0.5, label, ha="center", va="center", fontsize=9, color="white")
+        if i:
+            ax.annotate("", xy=(i * 1.7, 0.5), xytext=(i * 1.7 - 0.25, 0.5),
+                        arrowprops={"arrowstyle": "->", "color": "gray"})
+    ax.set(xlim=(-0.1, len(steps) * 1.7), ylim=(-0.1, 1.1), title="Pipeline de análise")
+    ax.axis("off")
+    save(fig, "fig1_pipeline")
+
+
+def fig2_funnel():
+    stages = ["Resultados\nda busca", "Avaliados", "Django\nconfirmado", "≥15\nmigrations", "Corpus\nfinal"]
     values = [3850, 1000, 416, 131, 124]
     fig, ax = plt.subplots(figsize=(8, 4))
-    bars = ax.bar(stages, values, color=[COLORS[0]]*3 + [COLORS[3]] + [COLORS[1]],
-                  edgecolor="white", linewidth=1.5)
-    for bar, val in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 60,
-                f"{val:,}".replace(",", "."), ha="center", va="bottom", fontweight="bold")
-    ax.set_ylabel("Quantidade de repositórios")
-    ax.set_title("Funil de seleção do corpus", fontweight="bold")
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    fig.savefig(out / "fig2_funnel.pdf")
-    fig.savefig(out / "fig2_funnel.png")
-    plt.close(fig)
-    print(f"  fig2_funnel")
+    for bar, v in zip(ax.bar(stages, values, color=BLUE), values):
+        ax.text(bar.get_x() + bar.get_width() / 2, v + 50, br(v, 0), ha="center")
+    ax.set(ylabel="Repositórios", title="Seleção do corpus")
+    save(fig, "fig2_funnel")
 
 
-def fig3_corpus_pie(out):
-    """Fig 3: Corpus composition (apps vs libs)."""
-    fig, ax = plt.subplots(figsize=(5, 5))
-    sizes = [86, 38]
-    labels = ["Aplicações\n(86)", "Bibliotecas\n(38)"]
-    ax.pie(sizes, labels=labels, colors=[COLORS[0], COLORS[1]],
-           autopct="%1.0f%%", startangle=90, textprops={"fontsize": 12})
-    ax.set_title("Composição do corpus (124 repos)", fontweight="bold")
-    fig.savefig(out / "fig3_corpus_pie.pdf")
-    fig.savefig(out / "fig3_corpus_pie.png")
-    plt.close(fig)
-    print(f"  fig3_corpus_pie")
+def fig3_corpus_pie(nature):
+    n = Counter(nature.values())
+    fig, ax = plt.subplots(figsize=(6, 1.8))
+    ax.barh([0], [n["app"]], color=BLUE)
+    ax.barh([0], [n["lib"]], left=n["app"], color=GREEN)
+    ax.text(n["app"] / 2, 0, f"Aplicações: {n['app']}", ha="center", va="center", color="white")
+    ax.text(n["app"] + n["lib"] / 2, 0, f"Bibliotecas: {n['lib']}", ha="center", va="center", color="white")
+    ax.set(yticks=[], xlabel="Repositórios", title="Composição do corpus")
+    save(fig, "fig3_corpus_pie")
 
 
-def fig4_coevo_ratio_hist(out, coevo, classif):
-    """Fig 4: Distribution of co-evolution ratio per repo."""
-    repo_data = defaultdict(lambda: {"total": 0, "coupled": 0})
-    for r in coevo:
-        repo_data[r["repository"]]["total"] += 1
-        if r["code_files_changed"] > 0:
-            repo_data[r["repository"]]["coupled"] += 1
-    ratios = [d["coupled"] / d["total"] * 100 for d in repo_data.values() if d["total"] >= 5]
-
+def fig4_ratio_hist(m):
+    values = [100 * r["code"] for r in m["per_repository"].values()]
+    median = m["repo_code_ratio"]["median"]
     fig, ax = plt.subplots(figsize=(8, 4))
-    ax.hist(ratios, bins=20, color=COLORS[0], edgecolor="white", linewidth=0.8, alpha=0.85)
-    ax.axvline(90.3, color=COLORS[2], linestyle="--", linewidth=2, label="Mediana (90,3%)")
-    ax.axvline(86.0, color=COLORS[3], linestyle=":", linewidth=2, label="Média (86,0%)")
-    ax.set_xlabel("Co-evolution ratio (%)")
-    ax.set_ylabel("Número de repositórios")
-    ax.set_title("Distribuição do co-evolution ratio por repositório", fontweight="bold")
+    ax.hist(values, bins=range(0, 101, 5), color=BLUE, edgecolor="white")
+    ax.axvline(median, color=RED, linestyle="--", label=f"Mediana ({br(median)}%)")
+    ax.set(xlabel="Commits com migration que também alteram outros arquivos (%)",
+           ylabel="Repositórios", title="Co-evolution ratio por repositório")
     ax.legend()
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    fig.savefig(out / "fig4_coevo_ratio_hist.pdf")
-    fig.savefig(out / "fig4_coevo_ratio_hist.png")
-    plt.close(fig)
-    print(f"  fig4_coevo_ratio_hist")
+    save(fig, "fig4_coevo_ratio_hist")
 
 
-def fig5_layer_distribution(out, coevo):
-    """Fig 5: Layer distribution bar chart."""
-    cats = Counter()
-    for r in coevo:
-        for cat, count in r["file_categories"].items():
-            if cat != "migration":
-                cats[cat] += count
-
-    layers = ["other", "other_python", "test", "template", "model",
-              "view", "serializer", "admin", "form", "url"]
-    values = [cats[l] for l in layers]
-    total = sum(values)
-    pcts = [v / total * 100 for v in values]
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-    bars = ax.barh(layers[::-1], pcts[::-1], color=COLORS[0], edgecolor="white")
-    for bar, pct in zip(bars, pcts[::-1]):
-        ax.text(bar.get_width() + 0.3, bar.get_y() + bar.get_height()/2,
-                f"{pct:.1f}%", va="center", fontsize=10)
-    ax.set_xlabel("Proporção dos arquivos co-modificados (%)")
-    ax.set_title("Distribuição por camada arquitetural (excl. migration)", fontweight="bold")
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    fig.savefig(out / "fig5_layer_distribution.pdf")
-    fig.savefig(out / "fig5_layer_distribution.png")
-    plt.close(fig)
-    print(f"  fig5_layer_distribution")
+def fig5_layers(m):
+    """The advisor's question: does the ranking depend on how we count?"""
+    d = m["main"]
+    layers = sorted(d["presence_pct"], key=lambda k: -d["presence_pct"][k])
+    total = sum(d["files"].values())
+    names = [NAMES.get(k, k) for k in layers]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5), sharey=True)
+    v = [d["presence_pct"][k] for k in layers]
+    hbar(axes[0], names, v, [br(x) + "%" for x in v])
+    v = [100 * d["files"][k] / total for k in layers]
+    hbar(axes[1], names, v, [br(x) + "%" for x in v], GRAY)
+    axes[0].set(title="Commits em que a camada aparece", xlabel="% dos commits")
+    axes[1].set(title="Soma de arquivos alterados", xlabel="% dos arquivos")
+    fig.tight_layout()
+    save(fig, "fig5_layer_distribution")
 
 
-def fig6_operation_ratio(out, coevo):
-    """Fig 6: Co-evolution ratio by operation type."""
-    op_stats = defaultdict(lambda: {"total": 0, "coupled": 0})
-    for r in coevo:
-        for op in set(r["operation_types"]):
-            op_stats[op]["total"] += 1
-            if r["code_files_changed"] > 0:
-                op_stats[op]["coupled"] += 1
-
-    ops = [(op, s["coupled"] / s["total"] * 100, s["total"])
-           for op, s in op_stats.items() if s["total"] >= 50]
-    ops.sort(key=lambda x: -x[1])
-
-    names = [o[0] for o in ops]
-    ratios = [o[1] for o in ops]
-    totals = [o[2] for o in ops]
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-    bars = ax.barh(names[::-1], ratios[::-1], color=COLORS[0], edgecolor="white")
-    for bar, ratio, total in zip(bars, ratios[::-1], totals[::-1]):
-        ax.text(bar.get_width() + 0.5, bar.get_y() + bar.get_height()/2,
-                f"{ratio:.1f}% (n={total})", va="center", fontsize=9)
-    ax.set_xlabel("Co-evolution ratio (%)")
-    ax.set_xlim(0, 105)
-    ax.set_title("Co-evolution ratio por tipo de operação", fontweight="bold")
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    fig.savefig(out / "fig6_operation_ratio.pdf")
-    fig.savefig(out / "fig6_operation_ratio.png")
-    plt.close(fig)
-    print(f"  fig6_operation_ratio")
+def fig6_operations(m):
+    ops = m["operations"]["all"]
+    names = sorted(ops, key=lambda k: -ops[k]["downstream_pct"])
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    hbar(ax, names, [ops[k]["downstream_pct"] for k in names],
+         [f"{br(ops[k]['downstream_pct'])}% (n={br(ops[k]['n'], 0)})" for k in names])
+    ax.set(xlabel="Commits que alteram alguma camada dependente (%)",
+           title="Alcance além de models, por operação")
+    save(fig, "fig6_operation_ratio")
 
 
-def fig7_op_layer_heatmap(out, coevo):
-    """Fig 7: Operation x Layer heatmap."""
-    top_ops = ["CreateModel", "AddField", "AlterField", "RemoveField", "DeleteModel"]
-    layers = ["model", "view", "admin", "serializer", "form", "test", "template", "url"]
-
-    op_layer = defaultdict(lambda: Counter())
-    for r in coevo:
-        if r["code_files_changed"] > 0:
-            for op in set(r["operation_types"]):
-                if op in top_ops:
-                    for cat, count in r["file_categories"].items():
-                        if cat in layers:
-                            op_layer[op][cat] += count
-
-    matrix = []
-    for op in top_ops:
-        total_op = sum(op_layer[op].values())
-        row = [op_layer[op][l] / total_op * 100 if total_op > 0 else 0 for l in layers]
-        matrix.append(row)
-
-    fig, ax = plt.subplots(figsize=(10, 4.5))
-    im = ax.imshow(matrix, cmap="YlOrRd", aspect="auto")
-    ax.set_xticks(range(len(layers)))
-    ax.set_xticklabels(layers, rotation=45, ha="right")
-    ax.set_yticks(range(len(top_ops)))
-    ax.set_yticklabels(top_ops)
-
-    for i in range(len(top_ops)):
-        for j in range(len(layers)):
-            val = matrix[i][j]
-            color = "white" if val > 15 else "black"
-            ax.text(j, i, f"{val:.1f}%", ha="center", va="center",
-                    fontsize=9, color=color)
-
-    ax.set_title("Proporção de cada camada por tipo de operação (%)", fontweight="bold")
-    fig.colorbar(im, ax=ax, label="%", shrink=0.8)
-    fig.savefig(out / "fig7_op_layer_heatmap.pdf")
-    fig.savefig(out / "fig7_op_layer_heatmap.png")
-    plt.close(fig)
-    print(f"  fig7_op_layer_heatmap")
+def fig7_heatmap(m):
+    ops = m["operations"]["all"]
+    rows = list(ops)[:10]
+    cols = ["model", "view", "template", "test", "admin", "serializer", "form", "url"]
+    matrix = [[ops[o]["presence_pct"][c] for c in cols] for o in rows]
+    fig, ax = plt.subplots(figsize=(10, 6))
+    im = ax.imshow(matrix, cmap="Blues", vmin=0, vmax=100, aspect="auto")
+    ax.set_xticks(range(len(cols)), cols)
+    ax.set_yticks(range(len(rows)), [f"{o} (n={br(ops[o]['n'], 0)})" for o in rows])
+    for i, row in enumerate(matrix):
+        for j, v in enumerate(row):
+            ax.text(j, i, br(v), ha="center", va="center", fontsize=9,
+                    color="white" if v > 55 else "black")
+    ax.set_title("Commits em que cada camada aparece, por operação (%)")
+    fig.colorbar(im, ax=ax, shrink=0.8)
+    save(fig, "fig7_op_layer_heatmap")
 
 
-def fig8_apps_vs_libs(out, coevo, classif):
-    """Fig 8: Apps vs Libs comparison."""
-    apps = [r for r in coevo if classif.get(r["repository"]) == "app"]
-    libs = [r for r in coevo if classif.get(r["repository"]) == "lib"]
-
-    metrics = ["Co-evolution\nratio (%)", "Spread\nmediano", "Testes\n(%)"]
-
-    app_coupled = [r for r in apps if r["code_files_changed"] > 0]
-    lib_coupled = [r for r in libs if r["code_files_changed"] > 0]
-
-    # App layer %
-    app_cats = Counter()
-    for r in apps:
-        for cat, count in r["file_categories"].items():
-            if cat != "migration":
-                app_cats[cat] += count
-    app_total = sum(app_cats.values())
-    app_test_pct = app_cats["test"] / app_total * 100 if app_total else 0
-
-    lib_cats = Counter()
-    for r in libs:
-        for cat, count in r["file_categories"].items():
-            if cat != "migration":
-                lib_cats[cat] += count
-    lib_total = sum(lib_cats.values())
-    lib_test_pct = lib_cats["test"] / lib_total * 100 if lib_total else 0
-
-    app_ratio = len(app_coupled) / len(apps) * 100 if apps else 0
-    lib_ratio = len(lib_coupled) / len(libs) * 100 if libs else 0
-
-    app_spreads = sorted([r["code_files_changed"] for r in app_coupled])
-    lib_spreads = sorted([r["code_files_changed"] for r in lib_coupled])
-    app_spread_med = app_spreads[len(app_spreads)//2] if app_spreads else 0
-    lib_spread_med = lib_spreads[len(lib_spreads)//2] if lib_spreads else 0
-
-    app_vals = [app_ratio, app_spread_med, app_test_pct]
-    lib_vals = [lib_ratio, lib_spread_med, lib_test_pct]
-
-    x = range(len(metrics))
-    width = 0.35
-    fig, ax = plt.subplots(figsize=(8, 5))
-    bars1 = ax.bar([i - width/2 for i in x], app_vals, width, label=f"Apps (85)",
-                   color=COLORS[0], edgecolor="white")
-    bars2 = ax.bar([i + width/2 for i in x], lib_vals, width, label=f"Libs (37)",
-                   color=COLORS[1], edgecolor="white")
-
-    for bars in [bars1, bars2]:
-        for bar in bars:
-            ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.5,
-                    f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=10)
-
-    ax.set_xticks(x)
-    ax.set_xticklabels(metrics)
-    ax.set_title("Comparação: Aplicações vs Bibliotecas", fontweight="bold")
+def fig8_apps_libs(m):
+    a = m["apps_vs_libs"]
+    keys = ["code", "model", "test", "view", "template", "admin", "url"]
+    names = ["algum código"] + keys[1:]
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    for shift, side, color, label in ((-0.2, "app_median", BLUE, f"Aplicações ({a['apps']})"),
+                                      (0.2, "lib_median", GREEN, f"Bibliotecas ({a['libs']})")):
+        v = [a["metrics"][k][side] for k in keys]
+        for bar, x in zip(ax.bar([i + shift for i in range(len(keys))], v, 0.4, color=color, label=label), v):
+            ax.text(bar.get_x() + 0.2, x + 1, br(x), ha="center", fontsize=8)
+    ax.set_xticks(range(len(keys)), names)
+    ax.set(ylabel="Mediana por repositório (% dos commits)", title="Aplicações e bibliotecas")
     ax.legend()
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    fig.savefig(out / "fig8_apps_vs_libs.pdf")
-    fig.savefig(out / "fig8_apps_vs_libs.png")
-    plt.close(fig)
-    print(f"  fig8_apps_vs_libs")
+    save(fig, "fig8_apps_vs_libs")
 
 
-def fig9_operation_frequency(out):
-    """Fig 9: Operation type frequency from migrations.json."""
-    with open(MIG_FILE) as f:
-        mig_data = json.load(f)
-
-    op_counts = Counter()
-    for m in mig_data:
-        for op in m["operations"]:
-            op_counts[op["type"]] += 1
-
-    top = op_counts.most_common(10)
-    names = [t[0] for t in top]
-    values = [t[1] for t in top]
-    total = sum(op_counts.values())
-
+def fig9_frequency(migrations):
+    n = Counter(o["type"] for x in migrations for o in x["operations"])
+    top, total = n.most_common(10), sum(n.values())
     fig, ax = plt.subplots(figsize=(9, 5))
-    bars = ax.barh(names[::-1], values[::-1], color=COLORS[0], edgecolor="white")
-    for bar, val in zip(bars, values[::-1]):
-        pct = val / total * 100
-        ax.text(bar.get_width() + 100, bar.get_y() + bar.get_height()/2,
-                f"{val:,} ({pct:.1f}%)".replace(",", "."), va="center", fontsize=9)
-    ax.set_xlabel("Número de ocorrências")
-    ax.set_title("Top 10 tipos de operação de migration", fontweight="bold")
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    fig.savefig(out / "fig9_operation_frequency.pdf")
-    fig.savefig(out / "fig9_operation_frequency.png")
-    plt.close(fig)
-    print(f"  fig9_operation_frequency")
+    hbar(ax, [k for k, _ in top], [v for _, v in top],
+         [f"{br(v, 0)} ({br(100 * v / total)}%)" for _, v in top])
+    ax.set(xlabel="Ocorrências", title="Dez operações mais frequentes")
+    save(fig, "fig9_operation_frequency")
+
+
+def fig10_box(m, nature):
+    groups = [[100 * r["code"] for k, r in m["per_repository"].items() if nature[k] == g]
+              for g in ("app", "lib")]
+    fig, ax = plt.subplots(figsize=(6, 4.5))
+    ax.boxplot(groups, tick_labels=[f"Aplicações ({len(groups[0])})", f"Bibliotecas ({len(groups[1])})"],
+               medianprops={"color": RED})
+    ax.set(ylabel="Co-evolution ratio (%)", title="Distribuição por tipo de projeto")
+    save(fig, "fig10_boxplot_apps_libs")
+
+
+def fig11_size(m, nature):
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    for g, color, label in (("app", BLUE, "Aplicações"), ("lib", GREEN, "Bibliotecas")):
+        pts = [(r["n"], 100 * r["code"]) for k, r in m["per_repository"].items() if nature[k] == g]
+        ax.scatter(*zip(*pts), color=color, alpha=0.7, label=label)
+    s = m["apps_vs_libs"]["size_spearman"]
+    ax.set(xscale="log", xlabel="Commits com migration (escala log)", ylabel="Co-evolution ratio (%)",
+           title=f"Tamanho e co-evolution ratio (Spearman ρ = {br(s['rho'], 2)})")
+    ax.legend()
+    save(fig, "fig11_ratio_vs_size")
+
+
+def fig12_baseline(m):
+    b = m["baseline"]
+    layers = sorted(b["layers"], key=lambda k: b["layers"][k]["baseline_pct"] - b["layers"][k]["migration_pct"])
+    fig, ax = plt.subplots(figsize=(8.5, 4.5))
+    for i, k in enumerate(layers[::-1]):
+        x = b["layers"][k]
+        ax.plot([x["baseline_pct"], x["migration_pct"]], [i, i], color=GRAY, zorder=1)
+        ax.scatter(x["baseline_pct"], i, color=ORANGE, zorder=2, label="Sem migration" if not i else None)
+        ax.scatter(x["migration_pct"], i, color=BLUE, zorder=2, label="Com migration" if not i else None)
+    ax.set_yticks(range(len(layers)), layers[::-1])
+    ax.set(xlabel="Commits em que a camada aparece (%)", xlim=(0, None),
+           title=f"Commits de tamanho igual, no mesmo repositório ({br(b['pairs'], 0)} pares)")
+    ax.legend()
+    save(fig, "fig12_baseline")
+
+
+def fig13_labels(labels):
+    order = ["schema", "mista", "feature", "nao_relacionada", "incerta", "sem_consenso"]
+    colors = [BLUE, "#85c1e9", ORANGE, GRAY, "#d7dbdd", "#424949"]
+    names = ["schema", "mista", "mesma feature", "não relacionada", "incerta", "sem consenso"]
+    layers = ["view", "test", "template"]
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    for i, k in enumerate(layers[::-1]):
+        d, left = labels["by_layer"][k], 0
+        for o, c, name in zip(order, colors, names):
+            v = 100 * d["labels"].get(o, 0) / d["n"]
+            ax.barh(i, v, left=left, color=c, label=name if not i else None)
+            if v >= 6:
+                ax.text(left + v / 2, i, f"{v:.0f}%", ha="center", va="center", fontsize=9,
+                        color="white" if o in ("schema", "sem_consenso") else "black")
+            left += v
+    ax.set_yticks(range(3), [f"{k} (n={labels['by_layer'][k]['n']})" for k in layers[::-1]])
+    ax.set(xlabel="% dos arquivos rotulados",
+           title="Por que o arquivo mudou? Voto das LLMs, sem validação humana")
+    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False)
+    save(fig, "fig13_labels")
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    m = load(ROOT / "results" / "metrics.json")
+    nature = {r["full_name"].replace("/", "__"): r["nature"]
+              for r in load(PROCESSED / "corpus_classification.json") if r["nature"] != "exclude"}
+    fig1_pipeline()
+    fig2_funnel()
+    fig3_corpus_pie(nature)
+    fig4_ratio_hist(m)
+    fig5_layers(m)
+    fig6_operations(m)
+    fig7_heatmap(m)
+    fig8_apps_libs(m)
+    fig9_frequency(load(PROCESSED / "migrations.json"))
+    fig10_box(m, nature)
+    fig11_size(m, nature)
+    fig12_baseline(m)
+    labels = ROOT / "results" / "labels.json"
+    if labels.exists():
+        fig13_labels(load(labels))
+    print(f"{len(list(OUT.glob('*.pdf')))} figures in {OUT}")
 
 
 if __name__ == "__main__":
-    print("Generating figures...")
-    coevo, classif = load()
-
-    fig1_pipeline(OUT)
-    fig2_funnel(OUT)
-    fig3_corpus_pie(OUT)
-    fig4_coevo_ratio_hist(OUT, coevo, classif)
-    fig5_layer_distribution(OUT, coevo)
-    fig6_operation_ratio(OUT, coevo)
-    fig7_op_layer_heatmap(OUT, coevo)
-    fig8_apps_vs_libs(OUT, coevo, classif)
-    fig9_operation_frequency(OUT)
-
-    print(f"\nDone! {len(list(OUT.glob('*.pdf')))} PDFs + {len(list(OUT.glob('*.png')))} PNGs in {OUT}")
+    main()

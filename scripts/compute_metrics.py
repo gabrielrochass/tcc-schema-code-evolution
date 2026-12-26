@@ -24,7 +24,7 @@ OUT = ROOT / "results"
 SEED = 2026
 # A commit is left out of the main analysis if any migration it introduces is
 # flagged with one of these: the commit is probably not the original change.
-EXCLUDED = ("root_commit", "moved_edited", "merge_only", "squash")
+EXCLUDED = ("root_commit", "moved_edited", "renumbered", "merge_only", "squash")
 LAYERS = DJANGO_LAYERS + ("frontend", "locale", "other_python", "other")
 DOWNSTREAM = ("view", "template", "test", "admin", "serializer", "form", "url")
 MIN_COMMITS = 5  # repositories with fewer commits have unstable proportions
@@ -85,30 +85,57 @@ def bootstrap_by_repo(rows, test, reps=2000):
     return [round(float(x), 1) for x in np.percentile(values, [2.5, 97.5])]
 
 
-def matched_baseline(rows, baseline):
+def holm(tests):
+    """Add Holm-adjusted p-values (key p_holm) to {name: {"p": ...}}."""
+    running = 0.0
+    for i, k in enumerate(sorted(tests, key=lambda k: tests[k]["p"])):
+        running = max(running, min(1.0, tests[k]["p"] * (len(tests) - i)))
+        tests[k]["p_holm"] = running
+
+
+def matched_baseline(rows, baseline, match_model=False):
     """Pair migration commits with non-migration commits of the same repository
-    that change the same number of files other than models and migrations."""
-    def size(c):
-        return sum(v for k, v in c.items() if k not in ("migration", "model"))
+    and the same number of files other than models and migrations.
+
+    Rows are (repository, Counter, has_python); has_python means that some
+    Python file is neither model nor migration, required on both sides.
+    Commits of one repository are alike, so uncertainty is measured between
+    repositories: bootstrap interval and Wilcoxon test on repository means.
+    With match_model, pairs also agree on whether a model file changes.
+    """
+    def key(repo, c):
+        size = sum(v for k, v in c.items() if k not in ("migration", "model"))
+        return repo, size, bool(c["model"]) if match_model else None
+
     pool = defaultdict(list)
-    for repo, c in baseline:
-        if size(c):
-            pool[repo, size(c)].append(c)
+    for repo, c, has_python in baseline:
+        if has_python:
+            pool[key(repo, c)].append(c)
     rng = random.Random(SEED)
-    for key in sorted(pool):
-        rng.shuffle(pool[key])
-    order = [r for r in rows if size(r[1])]
+    for k in sorted(pool):
+        rng.shuffle(pool[k])
+    order = [r for r in rows if r[2]]
     rng.shuffle(order)
-    pairs = [(c, pool[repo, size(c)].pop()) for repo, c in order if pool.get((repo, size(c)))]
-    result = {"eligible": len(order), "pairs": len(pairs), "layers": {}}
+    pairs = defaultdict(list)
+    for repo, c, _ in order:
+        if pool.get(key(repo, c)):
+            pairs[repo].append((c, pool[key(repo, c)].pop()))
+    names = sorted(pairs)
+    sizes = np.array([len(pairs[r]) for r in names])
+    large = sizes >= MIN_COMMITS
+    idx = np.random.default_rng(SEED).integers(0, len(names), (2000, len(names)))
+    result = {"eligible": len(order), "pairs": int(sizes.sum()), "repositories": len(names),
+              "repositories_tested": int(large.sum()), "layers": {}}
     for k in DOWNSTREAM:
-        only_mig = sum(a[k] > 0 and not b[k] for a, b in pairs)
-        only_base = sum(b[k] > 0 and not a[k] for a, b in pairs)
+        mig = np.array([sum(a[k] > 0 for a, _ in pairs[r]) for r in names])
+        base = np.array([sum(b[k] > 0 for _, b in pairs[r]) for r in names])
+        diffs = 100 * (mig - base)[idx].sum(1) / sizes[idx].sum(1)
         result["layers"][k] = {
-            "migration_pct": pct(sum(a[k] > 0 for a, _ in pairs), len(pairs)),
-            "baseline_pct": pct(sum(b[k] > 0 for _, b in pairs), len(pairs)),
-            "mcnemar_p": float(stats.binomtest(only_mig, only_mig + only_base).pvalue)
-            if only_mig + only_base else 1.0}
+            "migration_pct": pct(mig.sum(), sizes.sum()), "baseline_pct": pct(base.sum(), sizes.sum()),
+            "diff": round(100 * float((mig - base).sum() / sizes.sum()), 1),
+            "ci95": [round(float(x), 1) for x in np.percentile(diffs, [2.5, 97.5])],
+            "p": float(stats.wilcoxon(((mig - base) / sizes)[large]).pvalue)}
+    holm(result["layers"])
     return result
 
 
@@ -155,10 +182,7 @@ def apps_vs_libs(repos, nature):
                   "U": float(u), "p": float(p),
                   "rank_biserial": round(float(2 * u / (len(lib) * len(app)) - 1), 3),
                   "partial_r": round(r, 3), "partial_p": float(pp)}
-    running = 0.0
-    for i, m in enumerate(sorted(out, key=lambda k: out[k]["p"])):
-        running = max(running, min(1.0, out[m]["p"] * (len(out) - i)))
-        out[m]["p_holm"] = running
+    holm(out)
     rho, p = stats.spearmanr(sizes, [repos[r]["code"] for r in names])
     return {"apps": int((group == 0).sum()), "libs": int(group.sum()), "metrics": out,
             "size_spearman": {"rho": round(float(rho), 3), "p": float(p)}}
@@ -181,24 +205,30 @@ def markdown(m):
     for k in sorted(LAYERS, key=lambda k: -d["presence_pct"][k]):
         lines.append(f"| {k} | {d['presence_pct'][k]}% | {m['ci95'][k][0]}–{m['ci95'][k][1]} | "
                      f"{m['repo_mean_pct'][k]}% | {m['up_to_50_files']['presence_pct'][k]}% | {d['files'][k]} |")
-    b = m["baseline"]
-    lines += ["", f"## Comparação com commits sem migration ({b['pairs']} pares de {b['eligible']})", "",
-              "| Camada | com migration | sem migration | p (McNemar exato) |", "|---|---|---|---|"]
-    for k, x in b["layers"].items():
-        lines.append(f"| {k} | {x['migration_pct']}% | {x['baseline_pct']}% | {x['mcnemar_p']:.2g} |")
+    for name, b in (("mesmo tamanho", m["baseline"]),
+                    ("mesmo tamanho e mesma presença de models", m["baseline_model_matched"])):
+        lines += ["", f"## Comparação com commits sem migration: {name}", "",
+                  f"{b['pairs']} pares de {b['eligible']} commits elegíveis, {b['repositories']} repositórios "
+                  f"({b['repositories_tested']} no teste).", "",
+                  "| Camada | com migration | sem migration | diferença (p.p.) | IC 95% | p | p Holm |",
+                  "|---|---|---|---|---|---|---|"]
+        for k, x in b["layers"].items():
+            lines.append(f"| {k} | {x['migration_pct']}% | {x['baseline_pct']}% | {x['diff']:+} | "
+                         f"{x['ci95'][0]} a {x['ci95'][1]} | {x['p']:.2g} | {x['p_holm']:.2g} |")
     lines += ["", "## Operações (commits com a operação)", "",
               "| Operação | n | com código | dependentes | model | view | test | template |", "|---|---|---|---|---|---|---|---|"]
     for op, x in m["operations"]["all"].items():
         q = x["presence_pct"]
         lines.append(f"| {op} | {x['n']} | {x['with_code_pct']}% | {x['downstream_pct']}% | {q['model']}% | "
                      f"{q['view']}% | {q['test']}% | {q['template']}% |")
-    a = m["apps_vs_libs"]
-    lines += ["", f"## Apps ({a['apps']}) e libs ({a['libs']}): medianas por repositório", "",
-              "| Métrica | apps | libs | p bilateral | p Holm | r | r parcial (tamanho) | p parcial |",
-              "|---|---|---|---|---|---|---|---|"]
-    for k, x in a["metrics"].items():
-        lines.append(f"| {k} | {x['app_median']}% | {x['lib_median']}% | {x['p']:.3g} | {x['p_holm']:.3g} | "
-                     f"{x['rank_biserial']} | {x['partial_r']} | {x['partial_p']:.3g} |")
+    for name, a in (("todas as migrations", m["apps_vs_libs"]),
+                    ("sem projetos de teste ou exemplo", m["apps_vs_libs_without_test_projects"])):
+        lines += ["", f"## Apps ({a['apps']}) e libs ({a['libs']}), medianas por repositório: {name}", "",
+                  "| Métrica | apps | libs | p bilateral | p Holm | r | r parcial (tamanho) | p parcial |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for k, x in a["metrics"].items():
+            lines.append(f"| {k} | {x['app_median']}% | {x['lib_median']}% | {x['p']:.3g} | {x['p_holm']:.3g} | "
+                         f"{x['rank_biserial']} | {x['partial_r']} | {x['partial_p']:.3g} |")
     return "\n".join(lines) + "\n"
 
 
@@ -219,6 +249,15 @@ def main():
     kept = [k for k in order if not flags[k].intersection(EXCLUDED)]
     main_rows = [(k[0], v2[k]) for k in kept]
     repos = per_repo(main_rows)
+
+    def has_python(paths):
+        return any(f.endswith(".py") and classify_file(f) not in ("model", "migration") for f in paths)
+
+    base_rows = [(b["repository"], Counter(map(classify_file, b["files"])), has_python(b["files"]))
+                 for b in load("baseline_commits.json")]
+    match_rows = [(k[0], v2[k], has_python(files[k])) for k in kept]
+    product = {(m["repository"], m["commit_sha"]) for m in data["migrations"]
+               if "test_project" not in m["flags"]}
 
     old = {(r["repository"], r["app"], r["migration"]): r["commit_sha"] for r in legacy}
     new = Counter((m["repository"], m["app"], m["migration"]) for m in data["migrations"])
@@ -259,10 +298,12 @@ def main():
         "repo_mean_pct": {k: round(100 * st.mean(r[k] for r in repos.values()), 1) for k in LAYERS},
         "repo_code_ratio": {q: round(100 * float(np.percentile([r["code"] for r in repos.values()], v)), 1)
                             for q, v in (("min", 0), ("q1", 25), ("median", 50), ("q3", 75), ("max", 100))},
-        "baseline": matched_baseline(main_rows, [(b["repository"], Counter(map(classify_file, b["files"])))
-                                                 for b in load("baseline_commits.json")]),
+        "baseline": matched_baseline(match_rows, base_rows),
+        "baseline_model_matched": matched_baseline(match_rows, base_rows, match_model=True),
         "operations": operations([(k[0], v2[k], ops[k]) for k in kept]),
         "apps_vs_libs": apps_vs_libs(repos, nature),
+        "apps_vs_libs_without_test_projects": apps_vs_libs(
+            per_repo([(k[0], v2[k]) for k in kept if k in product]), nature),
         "per_repository": {r: {k: round(v, 4) for k, v in x.items()} for r, x in sorted(repos.items())},
     }
     OUT.mkdir(exist_ok=True)

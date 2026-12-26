@@ -1,0 +1,4370 @@
+[
+ {
+  "id": "C001",
+  "repository": "OSMCha__osmcha-django",
+  "sha": "ac886a3a4b05d877cb2b8a2de6c337da347ea0e6",
+  "url": "https://github.com/OSMCha/osmcha-django/commit/ac886a3a4b05d877cb2b8a2de6c337da347ea0e6",
+  "drawn_for": "view",
+  "message": "[WIP] model and api views to create MapRoulette Challenges integration (#329)",
+  "migrations": [
+   "osmchadjango/roulette_integration/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "ChallengeIntegration"
+  ],
+  "model_files": [
+   "osmchadjango/roulette_integration/models.py"
+  ],
+  "all_files": [
+   "config/settings/common.py",
+   "config/urls.py",
+   "osmchadjango/changeset/tests/test_add_feature_views.py",
+   "osmchadjango/changeset/views.py",
+   "osmchadjango/roulette_integration/__init__.py",
+   "osmchadjango/roulette_integration/admin.py",
+   "osmchadjango/roulette_integration/apps.py",
+   "osmchadjango/roulette_integration/migrations/0001_initial.py",
+   "osmchadjango/roulette_integration/migrations/__init__.py",
+   "osmchadjango/roulette_integration/models.py",
+   "osmchadjango/roulette_integration/serializers.py",
+   "osmchadjango/roulette_integration/tests/__init__.py",
+   "osmchadjango/roulette_integration/tests/test_models.py",
+   "osmchadjango/roulette_integration/tests/test_utils.py",
+   "osmchadjango/roulette_integration/tests/test_views.py",
+   "osmchadjango/roulette_integration/urls.py",
+   "osmchadjango/roulette_integration/utils.py",
+   "osmchadjango/roulette_integration/views.py",
+   "setup.cfg"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "osmchadjango/changeset/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "osmchadjango/roulette_integration/tests/test_models.py"
+   }
+  ]
+ },
+ {
+  "id": "C002",
+  "repository": "mozilla__kitsune",
+  "sha": "76f5eb7c3a7aa5d3572989d057c70ea7d72ca818",
+  "url": "https://github.com/mozilla/kitsune/commit/76f5eb7c3a7aa5d3572989d057c70ea7d72ca818",
+  "drawn_for": "test",
+  "message": "Add ESR version to Firefox",
+  "migrations": [
+   "kitsune/products/migrations/0036_move_esr_versions_to_firefox.py"
+  ],
+  "targets_schema": [],
+  "model_files": [],
+  "all_files": [
+   "kitsune/products/management/commands/sync_product_versions.py",
+   "kitsune/products/migrations/0036_move_esr_versions_to_firefox.py",
+   "kitsune/products/tests/test_sync_product_versions.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "kitsune/products/tests/test_sync_product_versions.py"
+   }
+  ]
+ },
+ {
+  "id": "C003",
+  "repository": "palewire__django-calaccess-raw-data",
+  "sha": "07380ca65c60a20cb549df4ed49cf3ed99875bb8",
+  "url": "https://github.com/palewire/django-calaccess-raw-data/commit/07380ca65c60a20cb549df4ed49cf3ed99875bb8",
+  "drawn_for": "template",
+  "message": "RawDataVersion.size -> RawDataVersion.expected_size, as RawDataVersion.pretty_expected_size()",
+  "migrations": [
+   "calaccess_raw/migrations/0003_auto_20160804_1443.py"
+  ],
+  "targets_schema": [],
+  "model_files": [
+   "calaccess_raw/models/tracking.py"
+  ],
+  "all_files": [
+   "calaccess_raw/management/commands/downloadcalaccessrawdata.py",
+   "calaccess_raw/management/commands/extractcalaccessrawfiles.py",
+   "calaccess_raw/management/commands/updatecalaccessrawdata.py",
+   "calaccess_raw/migrations/0003_auto_20160804_1443.py",
+   "calaccess_raw/models/tracking.py",
+   "calaccess_raw/templates/calaccess_raw/downloadcalaccessrawdata.txt",
+   "calaccess_raw/templates/calaccess_raw/updatecalaccessrawdata.txt"
+  ],
+  "label_files": [
+   {
+    "layer": "template",
+    "path": "calaccess_raw/templates/calaccess_raw/updatecalaccessrawdata.txt"
+   }
+  ]
+ },
+ {
+  "id": "C004",
+  "repository": "bustimes__bustimes.org",
+  "sha": "4c2a7847bd7de92eee5a5ab6c5c642ac565fe932",
+  "url": "https://github.com/bustimes/bustimes.org/commit/4c2a7847bd7de92eee5a5ab6c5c642ac565fe932",
+  "drawn_for": "view",
+  "message": "add new siri post endpoint",
+  "migrations": [
+   "vehicles/migrations/0003_sirisubscription.py"
+  ],
+  "targets_schema": [
+   "SiriSubscription"
+  ],
+  "model_files": [
+   "vehicles/models.py"
+  ],
+  "all_files": [
+   "vehicles/migrations/0003_sirisubscription.py",
+   "vehicles/models.py",
+   "vehicles/urls.py",
+   "vehicles/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "vehicles/views.py"
+   }
+  ]
+ },
+ {
+  "id": "C005",
+  "repository": "MozillaFoundation__foundation.mozilla.org",
+  "sha": "7bb2791cb06628bf842a734daf389e70c1274026",
+  "url": "https://github.com/MozillaFoundation/foundation.mozilla.org/commit/7bb2791cb06628bf842a734daf389e70c1274026",
+  "drawn_for": "test",
+  "message": "[Blog] Blog page CTA block component (#11127)",
+  "migrations": [
+   "network-api/networkapi/wagtailpages/migrations/0113_alter_blogpage_body.py"
+  ],
+  "targets_schema": [
+   "blogpage",
+   "body"
+  ],
+  "model_files": [],
+  "all_files": [
+   "network-api/networkapi/wagtailpages/factory/customblocks/__init__.py",
+   "network-api/networkapi/wagtailpages/factory/customblocks/blog_cta_card_block.py",
+   "network-api/networkapi/wagtailpages/factory/customblocks/blog_cta_card_with_text_block.py",
+   "network-api/networkapi/wagtailpages/factory/customblocks/image_block.py",
+   "network-api/networkapi/wagtailpages/factory/customblocks/link_button_block.py",
+   "network-api/networkapi/wagtailpages/migrations/0113_alter_blogpage_body.py",
+   "network-api/networkapi/wagtailpages/pagemodels/blog/blog.py",
+   "network-api/networkapi/wagtailpages/pagemodels/customblocks/__init__.py",
+   "network-api/networkapi/wagtailpages/pagemodels/customblocks/blog_cta_card_block.py",
+   "network-api/networkapi/wagtailpages/pagemodels/customblocks/blog_cta_card_with_text_block.py",
+   "network-api/networkapi/wagtailpages/templates/wagtailpages/blocks/blog_cta_card_block.html",
+   "network-api/networkapi/wagtailpages/templates/wagtailpages/blocks/blog_cta_card_block_regular.html",
+   "network-api/networkapi/wagtailpages/templates/wagtailpages/blocks/blog_cta_card_block_short_image.html",
+   "network-api/networkapi/wagtailpages/templates/wagtailpages/blocks/blog_cta_card_with_text_block.html",
+   "network-api/networkapi/wagtailpages/tests/customblocks/__init__.py",
+   "network-api/networkapi/wagtailpages/tests/customblocks/test_blog_cta_card_block.py",
+   "network-api/networkapi/wagtailpages/tests/customblocks/test_blog_cta_card_with_text_block.py",
+   "tailwind.config.js"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "network-api/networkapi/wagtailpages/tests/customblocks/test_blog_cta_card_block.py"
+   },
+   {
+    "layer": "template",
+    "path": "network-api/networkapi/wagtailpages/templates/wagtailpages/blocks/blog_cta_card_with_text_block.html"
+   }
+  ]
+ },
+ {
+  "id": "C006",
+  "repository": "AndyGrant__OpenBench",
+  "sha": "c0fcd6ea5e3d4838ab7948202ba25097a8ef032c",
+  "url": "https://github.com/AndyGrant/OpenBench/commit/c0fcd6ea5e3d4838ab7948202ba25097a8ef032c",
+  "drawn_for": "template",
+  "message": "SPSA structural rewrite (#315)",
+  "migrations": [
+   "OpenBench/migrations/0002_spsarun_spsaparameter.py",
+   "OpenBench/migrations/0003_alter_spsaparameter_spsa_run.py",
+   "OpenBench/migrations/0004_spsaparameter_index.py",
+   "OpenBench/migrations/0005_remove_spsaparameter_a_end_remove_spsarun_a_value.py",
+   "OpenBench/migrations/0006_auto_20260126_0648.py",
+   "OpenBench/migrations/0007_remove_test_spsa.py"
+  ],
+  "targets_schema": [
+   "SPSAParameter",
+   "SPSARun",
+   "a_end",
+   "a_value",
+   "index",
+   "spsa",
+   "spsa_run",
+   "spsaparameter",
+   "spsarun",
+   "test"
+  ],
+  "model_files": [
+   "OpenBench/models.py"
+  ],
+  "all_files": [
+   "Client/worker.py",
+   "Config/config.json",
+   "OpenBench/migrations/0002_spsarun_spsaparameter.py",
+   "OpenBench/migrations/0003_alter_spsaparameter_spsa_run.py",
+   "OpenBench/migrations/0004_spsaparameter_index.py",
+   "OpenBench/migrations/0005_remove_spsaparameter_a_end_remove_spsarun_a_value.py",
+   "OpenBench/migrations/0006_auto_20260126_0648.py",
+   "OpenBench/migrations/0007_remove_test_spsa.py",
+   "OpenBench/models.py",
+   "OpenBench/spsa_utils.py",
+   "OpenBench/templatetags/mytags.py",
+   "OpenBench/urls.py",
+   "OpenBench/utils.py",
+   "OpenBench/views.py",
+   "OpenBench/workloads/create_workload.py",
+   "OpenBench/workloads/get_workload.py",
+   "Templates/OpenBench/workload.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "OpenBench/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "Templates/OpenBench/workload.html"
+   }
+  ]
+ },
+ {
+  "id": "C007",
+  "repository": "horilla__horilla-crm",
+  "sha": "60c4e2fe991bd336a7c7f0299f39ac7b60df5195",
+  "url": "https://github.com/horilla/horilla-crm/commit/60c4e2fe991bd336a7c7f0299f39ac7b60df5195",
+  "drawn_for": "view",
+  "message": "[UPDT] CRM: Rename phone fields to contact_number and share email pills widget",
+  "migrations": [
+   "horilla_crm/accounts/migrations/0004_remove_account_phone_account_contact_number.py",
+   "horilla_crm/contacts/migrations/0004_remove_contact_assistant_phone_remove_contact_phone_and_more.py"
+  ],
+  "targets_schema": [
+   "account",
+   "assistant_contact_number",
+   "assistant_phone",
+   "contact",
+   "contact_number",
+   "phone",
+   "secondary_contact_number",
+   "secondary_phone"
+  ],
+  "model_files": [
+   "horilla_crm/accounts/models.py",
+   "horilla_crm/contacts/models.py"
+  ],
+  "all_files": [
+   "horilla/contrib/generics/forms/form_class_mixin.py",
+   "horilla/contrib/mail/templates/email_pills_field.html",
+   "horilla/contrib/mail/templates/email_suggestions.html",
+   "horilla/contrib/meeting/oauth/teams.py",
+   "horilla/contrib/meeting/oauth/zoom.py",
+   "horilla/contrib/meeting/views.py",
+   "horilla/settings/base.py",
+   "horilla_crm/accounts/api/views.py",
+   "horilla_crm/accounts/forms.py",
+   "horilla_crm/accounts/load_data/account.json",
+   "horilla_crm/accounts/migrations/0004_remove_account_phone_account_contact_number.py",
+   "horilla_crm/accounts/models.py",
+   "horilla_crm/contacts/api/views.py",
+   "horilla_crm/contacts/forms.py",
+   "horilla_crm/contacts/load_data/contact.json",
+   "horilla_crm/contacts/migrations/0004_remove_contact_assistant_phone_remove_contact_phone_and_more.py",
+   "horilla_crm/contacts/models.py",
+   "horilla_crm/contacts/registration.py",
+   "horilla_crm/contacts/views/core.py",
+   "horilla_crm/leads/methods.py",
+   "horilla_crm/leads/templates/lead_convert_success_modal.html",
+   "horilla_crm/leads/views/lead_conversion.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "horilla_crm/contacts/api/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "horilla/contrib/mail/templates/email_suggestions.html"
+   }
+  ]
+ },
+ {
+  "id": "C008",
+  "repository": "yunojuno__elasticsearch-django",
+  "sha": "5abbf3223f9331dafa30e763f0c298b2700648b0",
+  "url": "https://github.com/yunojuno/elasticsearch-django/commit/5abbf3223f9331dafa30e763f0c298b2700648b0",
+  "drawn_for": "test",
+  "message": "Fix failing tests",
+  "migrations": [
+   "tests/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "ExampleModel"
+  ],
+  "model_files": [
+   "elasticsearch_django/models.py"
+  ],
+  "all_files": [
+   "elasticsearch_django/models.py",
+   "tests/__init__.py",
+   "tests/apps.py",
+   "tests/migrations/0001_initial.py",
+   "tests/migrations/__init__.py",
+   "tests/models.py",
+   "tests/settings.py",
+   "tests/test_apps.py",
+   "tests/test_decorators.py",
+   "tests/test_index_functions.py",
+   "tests/test_migrations.py",
+   "tests/test_models.py",
+   "tests/test_settings.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "tests/test_settings.py"
+   }
+  ]
+ },
+ {
+  "id": "C009",
+  "repository": "visionsss__recommend_system_version2",
+  "sha": "1fac29684991b22d2d8cbe7ec1d2d68dd3e0958b",
+  "url": "https://github.com/visionsss/recommend_system_version2/commit/1fac29684991b22d2d8cbe7ec1d2d68dd3e0958b",
+  "drawn_for": "template",
+  "message": "更新md文件以及部分系统功能",
+  "migrations": [
+   "recommend_profession/migrations/0001_initial.py",
+   "recommend_profession/migrations/0002_profession_hot.py",
+   "recommend_school/migrations/0001_initial.py",
+   "school_info/migrations/0002_profession_hot.py",
+   "school_info/migrations/0003_delete_profession_hot.py",
+   "user/migrations/0002_auto_20191118_2017.py"
+  ],
+  "targets_schema": [
+   "Profession",
+   "Profession_Hot",
+   "personality_type",
+   "re_school",
+   "user"
+  ],
+  "model_files": [],
+  "all_files": [
+   "db.sqlite3",
+   "recommend_profession/Insert_profession_data.py",
+   "recommend_profession/insert_profession_hot.py",
+   "recommend_profession/migrations/0001_initial.py",
+   "recommend_profession/migrations/0002_profession_hot.py",
+   "recommend_profession/profession.csv",
+   "recommend_profession/profession_hot.csv",
+   "recommend_school/Insert_school_data.py",
+   "recommend_school/migrations/0001_initial.py",
+   "recommend_school/views.py",
+   "recommend_school/广东.csv",
+   "school_info/migrations/0002_profession_hot.py",
+   "school_info/migrations/0003_delete_profession_hot.py",
+   "static/bootstrap-3.3.7-dist/js/bootstrap.js",
+   "static/bootstrap-3.3.7-dist/js/npm.js",
+   "static/image/1.jpg",
+   "static/image/2.jpg",
+   "static/image/3.jpg",
+   "static/js/jquery-3.3.1.js",
+   "templates/index.html",
+   "user/migrations/0002_auto_20191118_2017.py",
+   "user/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "user/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "templates/index.html"
+   }
+  ]
+ },
+ {
+  "id": "C010",
+  "repository": "okfde__froide",
+  "sha": "fda3530fe20066f7d1028203c3cd9c5dd51e33b1",
+  "url": "https://github.com/okfde/froide/commit/fda3530fe20066f7d1028203c3cd9c5dd51e33b1",
+  "drawn_for": "view",
+  "message": "Migrate FoiLaw fields to be translatable",
+  "migrations": [
+   "froide/publicbody/migrations/0033_auto_20210203_1554.py",
+   "froide/publicbody/migrations/0034_add_translation_laws.py",
+   "froide/publicbody/migrations/0035_migrate_translatable_fields_foilaw.py",
+   "froide/publicbody/migrations/0036_auto_20210203_1557.py"
+  ],
+  "targets_schema": [
+   "FoiLawTranslation",
+   "_description",
+   "_letter_end",
+   "_letter_start",
+   "_long_description",
+   "_name",
+   "_refusal_reasons",
+   "_request_note",
+   "_slug",
+   "foilaw"
+  ],
+  "model_files": [
+   "froide/publicbody/models.py"
+  ],
+  "all_files": [
+   "froide/publicbody/admin.py",
+   "froide/publicbody/migrations/0001_initial.py",
+   "froide/publicbody/migrations/0033_auto_20210203_1554.py",
+   "froide/publicbody/migrations/0034_add_translation_laws.py",
+   "froide/publicbody/migrations/0035_migrate_translatable_fields_foilaw.py",
+   "froide/publicbody/migrations/0036_auto_20210203_1557.py",
+   "froide/publicbody/models.py",
+   "froide/publicbody/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "froide/publicbody/views.py"
+   }
+  ]
+ },
+ {
+  "id": "C011",
+  "repository": "codalab__codabench",
+  "sha": "5f167a747a3bcff3712328dd106749b4e856e498",
+  "url": "https://github.com/codalab/codabench/commit/5f167a747a3bcff3712328dd106749b4e856e498",
+  "drawn_for": "test",
+  "message": "Add hide_score_output option (#1838)",
+  "migrations": [
+   "src/apps/competitions/migrations/0054_auto_20250321_1341.py",
+   "src/apps/competitions/migrations/0057_phase_hide_score_output.py"
+  ],
+  "targets_schema": [
+   "file_size",
+   "hide_score_output",
+   "phase",
+   "submissiondetails"
+  ],
+  "model_files": [
+   "src/apps/competitions/models.py"
+  ],
+  "all_files": [
+   "src/apps/api/serializers/competitions.py",
+   "src/apps/api/serializers/submissions.py",
+   "src/apps/api/views/competitions.py",
+   "src/apps/competitions/migrations/0054_auto_20250321_1341.py",
+   "src/apps/competitions/migrations/0056_merge_20250324_2128.py",
+   "src/apps/competitions/migrations/0057_phase_hide_score_output.py",
+   "src/apps/competitions/models.py",
+   "src/apps/competitions/tasks.py",
+   "src/apps/competitions/tests/unpacker_test_data.py",
+   "src/apps/competitions/unpackers/v1.py",
+   "src/apps/competitions/unpackers/v2.py",
+   "src/static/riot/competitions/detail/submission_modal.tag",
+   "src/static/riot/competitions/editor/_phases.tag"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "src/apps/api/views/competitions.py"
+   },
+   {
+    "layer": "test",
+    "path": "src/apps/competitions/tests/unpacker_test_data.py"
+   }
+  ]
+ },
+ {
+  "id": "C012",
+  "repository": "Cloud-CV__EvalAI",
+  "sha": "da951e08eb97cf7bc213cfd353a977f883514ba6",
+  "url": "https://github.com/Cloud-CV/EvalAI/commit/da951e08eb97cf7bc213cfd353a977f883514ba6",
+  "drawn_for": "template",
+  "message": "Backend: Display leaderboard accuracy using variable decimal fields(#2398)",
+  "migrations": [
+   "apps/challenges/migrations/0056_add_leaderboard_decimal_precision_field_in_phase_split_model.py"
+  ],
+  "targets_schema": [
+   "challengephasesplit",
+   "leaderboard_decimal_precision"
+  ],
+  "model_files": [
+   "apps/challenges/models.py"
+  ],
+  "all_files": [
+   "apps/challenges/admin.py",
+   "apps/challenges/migrations/0056_add_leaderboard_decimal_precision_field_in_phase_split_model.py",
+   "apps/challenges/models.py",
+   "apps/challenges/serializers.py",
+   "docs/source/configuration.md",
+   "frontend/src/js/controllers/challengeCtrl.js",
+   "frontend/src/views/web/challenge/leaderboard.html",
+   "tests/unit/challenges/test_views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "tests/unit/challenges/test_views.py"
+   },
+   {
+    "layer": "template",
+    "path": "frontend/src/views/web/challenge/leaderboard.html"
+   }
+  ]
+ },
+ {
+  "id": "C013",
+  "repository": "manjurulhoque__django-social-network",
+  "sha": "a3af82d9c17554f794d0e360d03b77bbfb9201c3",
+  "url": "https://github.com/manjurulhoque/django-social-network/commit/a3af82d9c17554f794d0e360d03b77bbfb9201c3",
+  "drawn_for": "view",
+  "message": "Chat added",
+  "migrations": [
+   "communications/migrations/0001_initial.py",
+   "communications/migrations/0002_auto_20190902_1759.py"
+  ],
+  "targets_schema": [
+   "Message",
+   "Room",
+   "author",
+   "friend",
+   "message"
+  ],
+  "model_files": [
+   "communications/models.py",
+   "friends/models.py"
+  ],
+  "all_files": [
+   "communications/__init__.py",
+   "communications/admin.py",
+   "communications/apps.py",
+   "communications/consumers.py",
+   "communications/migrations/0001_initial.py",
+   "communications/migrations/0002_auto_20190902_1759.py",
+   "communications/migrations/__init__.py",
+   "communications/models.py",
+   "communications/routing.py",
+   "communications/tests.py",
+   "communications/urls.py",
+   "communications/views.py",
+   "friends/models.py",
+   "social.sqlite3",
+   "socialnetwork/routing.py",
+   "socialnetwork/settings.py",
+   "socialnetwork/urls.py",
+   "static/images/logo.png",
+   "static/js/notifications.js",
+   "static/js/script.js",
+   "templates/base.html",
+   "templates/communications/all-messages.html",
+   "templates/communications/friend-messages.html",
+   "templates/profile/user-profile.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "communications/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "communications/tests.py"
+   },
+   {
+    "layer": "template",
+    "path": "templates/profile/user-profile.html"
+   }
+  ]
+ },
+ {
+  "id": "C014",
+  "repository": "Nitrate__Nitrate",
+  "sha": "80adeb79df29da660cc1b190b71e4ae00c300c1d",
+  "url": "https://github.com/Nitrate/Nitrate/commit/80adeb79df29da660cc1b190b71e4ae00c300c1d",
+  "drawn_for": "test",
+  "message": "bandit: fix set_random_key_for_user (#1061)",
+  "migrations": [
+   "src/tcms/auth/migrations/0003_enlarge_activation_key_length.py"
+  ],
+  "targets_schema": [
+   "activation_key",
+   "useractivatekey"
+  ],
+  "model_files": [
+   "src/tcms/auth/models.py"
+  ],
+  "all_files": [
+   "src/tcms/auth/migrations/0003_enlarge_activation_key_length.py",
+   "src/tcms/auth/models.py",
+   "src/tests/test_auth.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "src/tests/test_auth.py"
+   }
+  ]
+ },
+ {
+  "id": "C015",
+  "repository": "line__promgen",
+  "sha": "f1eaf7cc4815ad194f617ca1fa355cce0003da6f",
+  "url": "https://github.com/line/promgen/commit/f1eaf7cc4815ad194f617ca1fa355cce0003da6f",
+  "drawn_for": "template",
+  "message": "Fix bug that notifier stops working after changing username",
+  "migrations": [
+   "promgen/migrations/0039_migrate_user_type_sender_to_pk.py"
+  ],
+  "targets_schema": [],
+  "model_files": [
+   "promgen/models.py"
+  ],
+  "all_files": [
+   "promgen/migrations/0039_migrate_user_type_sender_to_pk.py",
+   "promgen/models.py",
+   "promgen/notification/user.py",
+   "promgen/signals.py",
+   "promgen/templates/promgen/project_action_button_group.html",
+   "promgen/templates/promgen/service_action_button_group.html",
+   "promgen/tests/notification/test_user_email.py",
+   "promgen/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "promgen/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "promgen/tests/notification/test_user_email.py"
+   },
+   {
+    "layer": "template",
+    "path": "promgen/templates/promgen/service_action_button_group.html"
+   }
+  ]
+ },
+ {
+  "id": "C016",
+  "repository": "okfde__fragdenstaat_de",
+  "sha": "6f785c39f666e1c8c5c9bc2cadb44b8b92061b52",
+  "url": "https://github.com/okfde/fragdenstaat_de/commit/6f785c39f666e1c8c5c9bc2cadb44b8b92061b52",
+  "drawn_for": "view",
+  "message": "✨ add event calendar app",
+  "migrations": [
+   "fragdenstaat_de/fds_events/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "Event"
+  ],
+  "model_files": [
+   "fragdenstaat_de/fds_events/models.py"
+  ],
+  "all_files": [
+   "fragdenstaat_de/fds_events/__init__.py",
+   "fragdenstaat_de/fds_events/admin.py",
+   "fragdenstaat_de/fds_events/apps.py",
+   "fragdenstaat_de/fds_events/cms_apps.py",
+   "fragdenstaat_de/fds_events/cms_config.py",
+   "fragdenstaat_de/fds_events/cms_plugins.py",
+   "fragdenstaat_de/fds_events/cms_toolbars.py",
+   "fragdenstaat_de/fds_events/migrations/0001_initial.py",
+   "fragdenstaat_de/fds_events/migrations/__init__.py",
+   "fragdenstaat_de/fds_events/models.py",
+   "fragdenstaat_de/fds_events/templates/fds_events/event_detail.html",
+   "fragdenstaat_de/fds_events/templates/fds_events/event_item.html",
+   "fragdenstaat_de/fds_events/templates/fds_events/event_list.html",
+   "fragdenstaat_de/fds_events/templates/fds_events/placeholder.html",
+   "fragdenstaat_de/fds_events/urls.py",
+   "fragdenstaat_de/fds_events/utils.py",
+   "fragdenstaat_de/fds_events/views.py",
+   "fragdenstaat_de/settings/base.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "fragdenstaat_de/fds_events/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "fragdenstaat_de/fds_events/templates/fds_events/event_item.html"
+   }
+  ]
+ },
+ {
+  "id": "C017",
+  "repository": "RealOrangeOne__django-tasks-db",
+  "sha": "0570c244921ed8750b401f9728b021c367e226f7",
+  "url": "https://github.com/RealOrangeOne/django-tasks-db/commit/0570c244921ed8750b401f9728b021c367e226f7",
+  "drawn_for": "test",
+  "message": "Add task metadata (#212)",
+  "migrations": [
+   "django_tasks_db/migrations/0017_dbtaskresult_metadata.py"
+  ],
+  "targets_schema": [
+   "dbtaskresult",
+   "metadata"
+  ],
+  "model_files": [
+   "django_tasks_db/models.py"
+  ],
+  "all_files": [
+   "django_tasks_db/backend.py",
+   "django_tasks_db/management/commands/db_worker.py",
+   "django_tasks_db/migrations/0017_dbtaskresult_metadata.py",
+   "django_tasks_db/models.py",
+   "tests/tasks.py",
+   "tests/tests.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "tests/tasks.py"
+   }
+  ]
+ },
+ {
+  "id": "C018",
+  "repository": "modoboa__modoboa",
+  "sha": "a41c5b658ee02fa3dea45556950bdcc4c2eeacf8",
+  "url": "https://github.com/modoboa/modoboa/commit/a41c5b658ee02fa3dea45556950bdcc4c2eeacf8",
+  "drawn_for": "template",
+  "message": "Updated doc, rename_app, added throttles",
+  "migrations": [
+   "modoboa/dmarc/migrations/0005_auto_20230418_1201.py"
+  ],
+  "targets_schema": [
+   "id",
+   "record",
+   "report",
+   "reporter",
+   "result"
+  ],
+  "model_files": [],
+  "all_files": [
+   "doc/upgrade.rst",
+   "modoboa/core/commands/templates/settings.py.tpl",
+   "modoboa/dmarc/migrations/0005_auto_20230418_1201.py",
+   "modoboa/imap_migration/api/v1/viewsets.py",
+   "requirements.txt",
+   "test_project/test_project/settings.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "modoboa/imap_migration/api/v1/viewsets.py"
+   },
+   {
+    "layer": "test",
+    "path": "test_project/test_project/settings.py"
+   },
+   {
+    "layer": "template",
+    "path": "modoboa/core/commands/templates/settings.py.tpl"
+   }
+  ]
+ },
+ {
+  "id": "C019",
+  "repository": "Yuego__django-fias",
+  "sha": "d924d825e430cb5e9e897a12c31f768eb8914dc0",
+  "url": "https://github.com/Yuego/django-fias/commit/d924d825e430cb5e9e897a12c31f768eb8914dc0",
+  "drawn_for": "view",
+  "message": "Фиксы",
+  "migrations": [
+   "fias/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "AddrObj",
+   "AddrObjIndex",
+   "House",
+   "HouseInt",
+   "LandMark",
+   "NormDoc",
+   "SocrBase",
+   "Status",
+   "Version",
+   "addrobj",
+   "socrbase",
+   "status",
+   "ver"
+  ],
+  "model_files": [],
+  "all_files": [
+   "fias/config.py",
+   "fias/migrations/0001_initial.py",
+   "fias/migrations/0002_alter_eststatus.py",
+   "fias/migrations/__init__.py",
+   "fias/sphinxit.py",
+   "fias/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "fias/views.py"
+   }
+  ]
+ },
+ {
+  "id": "C020",
+  "repository": "viewflow__viewflow",
+  "sha": "d00feaa7eb752b3284d3e9efe14d4b2ea1f95b77",
+  "url": "https://github.com/viewflow/viewflow/commit/d00feaa7eb752b3284d3e9efe14d4b2ea1f95b77",
+  "drawn_for": "test",
+  "message": "Changes sync",
+  "migrations": [
+   "viewflow/workflow/migrations/0014_alter_process_parent_task.py"
+  ],
+  "targets_schema": [
+   "parent_task",
+   "process"
+  ],
+  "model_files": [
+   "viewflow/workflow/models.py"
+  ],
+  "all_files": [
+   "CHANGELOG.rst",
+   "README.md",
+   "package-lock.json",
+   "package.json",
+   "setup.py",
+   "tests/forms/test_forms_renderers.py",
+   "viewflow/forms/renderers.py",
+   "viewflow/templates/viewflow/workflow/graph.svg",
+   "viewflow/templates/viewflow/workflow/process_cancel.html",
+   "viewflow/templates/viewflow/workflow/process_data.html",
+   "viewflow/templates/viewflow/workflow/task_data.html",
+   "viewflow/templates/viewflow/workflow/task_detail.html",
+   "viewflow/templatetags/workflow.py",
+   "viewflow/workflow/chart.py",
+   "viewflow/workflow/flow/views/actions.py",
+   "viewflow/workflow/flow/views/create.py",
+   "viewflow/workflow/flow/views/dashboard.py",
+   "viewflow/workflow/flow/views/update.py",
+   "viewflow/workflow/migrations/0014_alter_process_parent_task.py",
+   "viewflow/workflow/models.py",
+   "viewflow/workflow/nodes/job.py",
+   "viewflow/workflow/nodes/start.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "viewflow/workflow/flow/views/update.py"
+   },
+   {
+    "layer": "test",
+    "path": "tests/forms/test_forms_renderers.py"
+   },
+   {
+    "layer": "template",
+    "path": "viewflow/templates/viewflow/workflow/task_detail.html"
+   }
+  ]
+ },
+ {
+  "id": "C021",
+  "repository": "samuelclay__NewsBlur",
+  "sha": "95a0acbc30d2121f0446e0a8f5e247ed16b4d7aa",
+  "url": "https://github.com/samuelclay/NewsBlur/commit/95a0acbc30d2121f0446e0a8f5e247ed16b4d7aa",
+  "drawn_for": "template",
+  "message": "Adding similiar feeds many-to-many field. Using KNN classifier for similar feeds using user-feed-rating csv. Now to productionalize.",
+  "migrations": [
+   "apps/profile/migrations/0013_auto_20231226_2243.py",
+   "apps/rss_feeds/migrations/0009_feed_similar_feeds.py"
+  ],
+  "targets_schema": [
+   "feed",
+   "profile",
+   "similar_feeds",
+   "timezone"
+  ],
+  "model_files": [
+   "apps/discover/models.py",
+   "apps/rss_feeds/models.py"
+  ],
+  "all_files": [
+   "Makefile",
+   "apps/discover/__init__.py",
+   "apps/discover/admin.py",
+   "apps/discover/apps.py",
+   "apps/discover/migrations/__init__.py",
+   "apps/discover/models.py",
+   "apps/discover/tests.py",
+   "apps/discover/urls.py",
+   "apps/discover/views.py",
+   "apps/profile/migrations/0013_auto_20231226_2243.py",
+   "apps/recommendations/management/commands/collab_filter.py",
+   "apps/recommendations/management/commands/lightfm.py",
+   "apps/recommendations/management/commands/train_collab.py",
+   "apps/recommendations/migrations/0002_collaborativelyfilteredrecommendation.py",
+   "apps/rss_feeds/migrations/0009_feed_similar_feeds.py",
+   "apps/rss_feeds/models.py",
+   "apps/rss_feeds/urls.py",
+   "apps/rss_feeds/views.py",
+   "config/debug_haproxy.conf",
+   "config/requirements.txt",
+   "docker-compose.yml",
+   "docker/haproxy/haproxy.consul.cfg.j2",
+   "docker/haproxy/haproxy.docker-compose.cfg",
+   "newsblur_web/settings.py",
+   "newsblur_web/urls.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "apps/rss_feeds/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "apps/discover/tests.py"
+   },
+   {
+    "layer": "template",
+    "path": "docker/haproxy/haproxy.consul.cfg.j2"
+   }
+  ]
+ },
+ {
+  "id": "C022",
+  "repository": "djaodjin__djaodjin-saas",
+  "sha": "b1b1af59502b223b4863808cef4e3c18095f817f",
+  "url": "https://github.com/djaodjin/djaodjin-saas/commit/b1b1af59502b223b4863808cef4e3c18095f817f",
+  "drawn_for": "view",
+  "message": "reworks discount with an AdvanceDiscount model",
+  "migrations": [],
+  "targets_schema": [
+   "AdvanceDiscount",
+   "advance_discount",
+   "coupon",
+   "discount_type",
+   "discount_value",
+   "plan"
+  ],
+  "model_files": [
+   "saas/models.py"
+  ],
+  "all_files": [
+   "docs/conf.py",
+   "docs/pricing.rst",
+   "saas/__init__.py",
+   "saas/admin.py",
+   "saas/api/coupons.py",
+   "saas/api/plans.py",
+   "saas/api/serializers.py",
+   "saas/api/subscriptions.py",
+   "saas/filters.py",
+   "saas/forms.py",
+   "saas/humanize.py",
+   "saas/migrations/0013_0_9_0_dev.py",
+   "saas/mixins.py",
+   "saas/models.py",
+   "saas/renewals.py",
+   "saas/static/js/djaodjin-saas-vue.js",
+   "saas/templates/saas/billing/coupons.html",
+   "saas/templates/saas/profile/plans/plan.html",
+   "saas/templatetags/saas_tags.py",
+   "saas/views/billing.py",
+   "saas/views/download.py",
+   "saas/views/plans.py",
+   "testsite/fixtures/test_data.json",
+   "testsite/management/commands/load_test_transactions.py",
+   "testsite/settings.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "saas/views/billing.py"
+   },
+   {
+    "layer": "template",
+    "path": "saas/templates/saas/billing/coupons.html"
+   }
+  ]
+ },
+ {
+  "id": "C023",
+  "repository": "ansible__django-ansible-base",
+  "sha": "bd7a53d148f2ff9670abf4b39fd64657a6ec6afd",
+  "url": "https://github.com/ansible/django-ansible-base/commit/bd7a53d148f2ff9670abf4b39fd64657a6ec6afd",
+  "drawn_for": "test",
+  "message": "AAP-40103 Adding app_url to OAuth Application API (#699)",
+  "migrations": [
+   "ansible_base/oauth2_provider/migrations/0008_oauth2application_app_url.py"
+  ],
+  "targets_schema": [
+   "app_url",
+   "oauth2application"
+  ],
+  "model_files": [
+   "ansible_base/oauth2_provider/models/application.py"
+  ],
+  "all_files": [
+   "ansible_base/oauth2_provider/migrations/0008_oauth2application_app_url.py",
+   "ansible_base/oauth2_provider/models/application.py",
+   "ansible_base/oauth2_provider/serializers/application.py",
+   "test_app/tests/oauth2_provider/views/test_application.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "test_app/tests/oauth2_provider/views/test_application.py"
+   }
+  ]
+ },
+ {
+  "id": "C024",
+  "repository": "kobotoolbox__kpi",
+  "sha": "655b53680fc84d2539cd4022c766bc0124e69128",
+  "url": "https://github.com/kobotoolbox/kpi/commit/655b53680fc84d2539cd4022c766bc0124e69128",
+  "drawn_for": "template",
+  "message": "feat(languages): extend `languages` to support region, model and location configuration for ASR/MT services DEV-1999 (#6953)",
+  "migrations": [
+   "kobo/apps/languages/migrations/0002_transcriptionservicelanguagem2m_location_code_and_more.py"
+  ],
+  "targets_schema": [
+   "location_code",
+   "model_code",
+   "transcriptionservicelanguagem2m"
+  ],
+  "model_files": [
+   "kobo/apps/languages/models/language.py",
+   "kobo/apps/languages/models/transcription.py"
+  ],
+  "all_files": [
+   "kobo/apps/languages/admin.py",
+   "kobo/apps/languages/fixtures/test_data.json",
+   "kobo/apps/languages/migrations/0002_transcriptionservicelanguagem2m_location_code_and_more.py",
+   "kobo/apps/languages/models/language.py",
+   "kobo/apps/languages/models/transcription.py",
+   "kobo/apps/languages/templates/admin/languages_import.html",
+   "kobo/apps/languages/tests/test_services.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "kobo/apps/languages/tests/test_services.py"
+   },
+   {
+    "layer": "template",
+    "path": "kobo/apps/languages/templates/admin/languages_import.html"
+   }
+  ]
+ },
+ {
+  "id": "C025",
+  "repository": "numerique-gouv__sites-conformes",
+  "sha": "b816fe4180c515da3841a1ac7886ab5813d69fbe",
+  "url": "https://github.com/numerique-gouv/sites-conformes/commit/b816fe4180c515da3841a1ac7886ab5813d69fbe",
+  "drawn_for": "view",
+  "message": " Ajout d'un générateur de formulaire (#169)",
+  "migrations": [
+   "forms/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "FormField",
+   "FormPage"
+  ],
+  "model_files": [
+   "forms/models.py"
+  ],
+  "all_files": [
+   "Makefile",
+   "config/settings.py",
+   "content_manager/locale/fr/LC_MESSAGES/django.mo",
+   "content_manager/locale/fr/LC_MESSAGES/django.po",
+   "content_manager/management/commands/create_demo_pages.py",
+   "content_manager/management/commands/create_starter_pages.py",
+   "content_manager/tests/test_views.py",
+   "content_manager/utils.py",
+   "forms/__init__.py",
+   "forms/admin.py",
+   "forms/apps.py",
+   "forms/locale/fr/LC_MESSAGES/django.mo",
+   "forms/locale/fr/LC_MESSAGES/django.po",
+   "forms/migrations/0001_initial.py",
+   "forms/migrations/__init__.py",
+   "forms/models.py",
+   "forms/templates/forms/form_page.html",
+   "forms/templates/forms/form_page_landing.html",
+   "forms/tests/__init__.py",
+   "forms/tests/test_forms.py",
+   "forms/views.py",
+   "locale/fr/LC_MESSAGES/django.mo",
+   "locale/fr/LC_MESSAGES/django.po"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "forms/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "content_manager/tests/test_views.py"
+   },
+   {
+    "layer": "template",
+    "path": "forms/templates/forms/form_page_landing.html"
+   }
+  ]
+ },
+ {
+  "id": "C026",
+  "repository": "djangopackages__djangopackages",
+  "sha": "8e0fa5848a4bbe075868dcb9e9586282f31fc18a",
+  "url": "https://github.com/djangopackages/djangopackages/commit/8e0fa5848a4bbe075868dcb9e9586282f31fc18a",
+  "drawn_for": "test",
+  "message": "Add a Deployment category and move 34 packages into it (#1701)",
+  "migrations": [
+   "package/migrations/0030_deployment_category.py",
+   "package/migrations/0031_category_slug_unique.py"
+  ],
+  "targets_schema": [
+   "category",
+   "slug"
+  ],
+  "model_files": [
+   "package/models.py"
+  ],
+  "all_files": [
+   "docs/docs/management_commands.md",
+   "grid/ai.py",
+   "grid/management/commands/recategorize_from_grids.py",
+   "grid/tests/test_recategorize_from_grids.py",
+   "homepage/tests/test_category_order.py",
+   "homepage/views.py",
+   "package/migrations/0030_deployment_category.py",
+   "package/migrations/0031_category_slug_unique.py",
+   "package/models.py",
+   "templates/homepage/index.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "homepage/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "homepage/tests/test_category_order.py"
+   },
+   {
+    "layer": "template",
+    "path": "templates/homepage/index.html"
+   }
+  ]
+ },
+ {
+  "id": "C027",
+  "repository": "phpmyadmin__website",
+  "sha": "263a3a6d7c007041519a6ce34ce042c670b1fcb4",
+  "url": "https://github.com/phpmyadmin/website/commit/263a3a6d7c007041519a6ce34ce042c670b1fcb4",
+  "drawn_for": "template",
+  "message": "Include theme URL in theme data and use it on website",
+  "migrations": [
+   "files/migrations/0006_theme_url.py"
+  ],
+  "targets_schema": [
+   "theme",
+   "url"
+  ],
+  "model_files": [
+   "files/models.py"
+  ],
+  "all_files": [
+   "files/management/commands/import_themes.py",
+   "files/migrations/0006_theme_url.py",
+   "files/models.py",
+   "pmaweb/templates/themes.html"
+  ],
+  "label_files": [
+   {
+    "layer": "template",
+    "path": "pmaweb/templates/themes.html"
+   }
+  ]
+ },
+ {
+  "id": "C028",
+  "repository": "openedx__openedx-platform",
+  "sha": "1e16e873a4440b1d25e42c6617b981b05a7b03c4",
+  "url": "https://github.com/openedx/openedx-platform/commit/1e16e873a4440b1d25e42c6617b981b05a7b03c4",
+  "drawn_for": "view",
+  "message": "Add Certificate Regeneration history table.",
+  "migrations": [
+   "lms/djangoapps/certificates/migrations/0004_certificategenerationhistory.py"
+  ],
+  "targets_schema": [
+   "CertificateGenerationHistory"
+  ],
+  "model_files": [
+   "lms/djangoapps/certificates/models.py"
+  ],
+  "all_files": [
+   "lms/djangoapps/certificates/migrations/0004_certificategenerationhistory.py",
+   "lms/djangoapps/certificates/models.py",
+   "lms/djangoapps/instructor/views/api.py",
+   "lms/djangoapps/instructor_task/api.py",
+   "lms/djangoapps/instructor_task/tests/test_api.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "lms/djangoapps/instructor/views/api.py"
+   },
+   {
+    "layer": "test",
+    "path": "lms/djangoapps/instructor_task/tests/test_api.py"
+   }
+  ]
+ },
+ {
+  "id": "C029",
+  "repository": "ialbert__biostar-central",
+  "sha": "3dd9ad5d44c6f92e56cd564bd54d8a83ad03efd6",
+  "url": "https://github.com/ialbert/biostar-central/commit/3dd9ad5d44c6f92e56cd564bd54d8a83ad03efd6",
+  "drawn_for": "test",
+  "message": "reworked the db logger",
+  "migrations": [
+   "biostar/accounts/migrations/0023_delete_log.py",
+   "biostar/forum/migrations/0014_log.py"
+  ],
+  "targets_schema": [
+   "Log"
+  ],
+  "model_files": [
+   "biostar/accounts/models.py",
+   "biostar/forum/models.py"
+  ],
+  "all_files": [
+   "biostar/accounts/admin.py",
+   "biostar/accounts/auth.py",
+   "biostar/accounts/migrations/0023_delete_log.py",
+   "biostar/accounts/models.py",
+   "biostar/accounts/templates/accounts/view_logs.html",
+   "biostar/accounts/urls.py",
+   "biostar/accounts/views.py",
+   "biostar/forum/admin.py",
+   "biostar/forum/auth.py",
+   "biostar/forum/migrations/0014_log.py",
+   "biostar/forum/models.py",
+   "biostar/forum/settings.py",
+   "biostar/forum/signals.py",
+   "biostar/forum/spam.py",
+   "biostar/forum/tasks.py",
+   "biostar/forum/templates/accounts/view_logs.html",
+   "biostar/forum/templates/view_logs.html",
+   "biostar/forum/tests/test_moderate.py",
+   "biostar/forum/tests/test_spam.py",
+   "biostar/forum/urls.py",
+   "biostar/forum/views.py",
+   "biostar/utils/spamlib.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "biostar/accounts/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "biostar/forum/tests/test_spam.py"
+   },
+   {
+    "layer": "template",
+    "path": "biostar/accounts/templates/accounts/view_logs.html"
+   }
+  ]
+ },
+ {
+  "id": "C030",
+  "repository": "django-guardian__django-guardian",
+  "sha": "9c00a6e3146ce4c67ca630c18a8c5894c1ba2940",
+  "url": "https://github.com/django-guardian/django-guardian/commit/9c00a6e3146ce4c67ca630c18a8c5894c1ba2940",
+  "drawn_for": "template",
+  "message": "Add example CRUD CBV project",
+  "migrations": [
+   "example_project/articles/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "Article",
+   "ArticleGroupObjectPermission",
+   "ArticleUserObjectPermission",
+   "articlegroupobjectpermission",
+   "articleuserobjectpermission"
+  ],
+  "model_files": [
+   "example_project/articles/models.py"
+  ],
+  "all_files": [
+   "example_project/articles/__init__.py",
+   "example_project/articles/admin.py",
+   "example_project/articles/apps.py",
+   "example_project/articles/migrations/0001_initial.py",
+   "example_project/articles/migrations/0002_auto_20160622_1050.py",
+   "example_project/articles/migrations/__init__.py",
+   "example_project/articles/models.py",
+   "example_project/articles/templates/articles/article_confirm_delete.html",
+   "example_project/articles/templates/articles/article_detail.html",
+   "example_project/articles/templates/articles/article_form.html",
+   "example_project/articles/templates/articles/article_list.html",
+   "example_project/articles/tests.py",
+   "example_project/articles/urls.py",
+   "example_project/articles/views.py",
+   "example_project/settings.py",
+   "example_project/templates/base.html",
+   "example_project/urls.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "example_project/articles/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "example_project/articles/tests.py"
+   },
+   {
+    "layer": "template",
+    "path": "example_project/articles/templates/articles/article_list.html"
+   }
+  ]
+ },
+ {
+  "id": "C031",
+  "repository": "thomas545__ecommerce_api",
+  "sha": "16be1d983c04d2ceb71c468d7b025218ba88a83c",
+  "url": "https://github.com/thomas545/ecommerce_api/commit/16be1d983c04d2ceb71c468d7b025218ba88a83c",
+  "drawn_for": "view",
+  "message": "fixes and add marked as read all",
+  "migrations": [
+   "notifications/migrations/0002_notification_status.py"
+  ],
+  "targets_schema": [
+   "notification",
+   "status"
+  ],
+  "model_files": [
+   "notifications/models.py"
+  ],
+  "all_files": [
+   "notifications/consumers.py",
+   "notifications/migrations/0002_notification_status.py",
+   "notifications/models.py",
+   "notifications/serializers.py",
+   "notifications/urls.py",
+   "notifications/utils.py",
+   "notifications/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "notifications/views.py"
+   }
+  ]
+ },
+ {
+  "id": "C032",
+  "repository": "dfirtrack__dfirtrack",
+  "sha": "44c76aeec9a68d5418a12698085a325b85a581e2",
+  "url": "https://github.com/dfirtrack/dfirtrack/commit/44c76aeec9a68d5418a12698085a325b85a581e2",
+  "drawn_for": "test",
+  "message": "added user assignments to models",
+  "migrations": [
+   "dfirtrack_artifacts/migrations/0008_user_assignment.py",
+   "dfirtrack_main/migrations/0024_user_assignment.py"
+  ],
+  "targets_schema": [
+   "artifact",
+   "artifact_assigned_to_user_id",
+   "case",
+   "case_assigned_to_user_id",
+   "note",
+   "note_assigned_to_user_id",
+   "reportitem",
+   "reportitem_assigned_to_user_id",
+   "system",
+   "system_assigned_to_user_id",
+   "tag",
+   "tag_assigned_to_user_id"
+  ],
+  "model_files": [
+   "dfirtrack_artifacts/models.py",
+   "dfirtrack_main/models.py"
+  ],
+  "all_files": [
+   "dfirtrack_artifacts/migrations/0008_user_assignment.py",
+   "dfirtrack_artifacts/models.py",
+   "dfirtrack_artifacts/tests/artifact/test_artifact_models.py",
+   "dfirtrack_main/migrations/0024_user_assignment.py",
+   "dfirtrack_main/models.py",
+   "dfirtrack_main/tests/case/test_case_models.py",
+   "dfirtrack_main/tests/system/test_system_models.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "dfirtrack_main/tests/system/test_system_models.py"
+   }
+  ]
+ },
+ {
+  "id": "C033",
+  "repository": "Checkora__Checkora",
+  "sha": "d1f6dd060355f1e7cd6f7662c079dcedf0ee07d6",
+  "url": "https://github.com/Checkora/Checkora/commit/d1f6dd060355f1e7cd6f7662c079dcedf0ee07d6",
+  "drawn_for": "template",
+  "message": "feat: implement puzzles search, tag filtering, and dynamic pagination #2418",
+  "migrations": [
+   "game/migrations/0039_chesspuzzle_rating_chesspuzzle_tags.py"
+  ],
+  "targets_schema": [
+   "chesspuzzle",
+   "rating",
+   "tags"
+  ],
+  "model_files": [
+   "game/models.py"
+  ],
+  "all_files": [
+   "game/migrations/0039_chesspuzzle_rating_chesspuzzle_tags.py",
+   "game/models.py",
+   "game/templates/game/puzzle_list.html",
+   "game/tests.py",
+   "game/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "game/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "game/tests.py"
+   },
+   {
+    "layer": "template",
+    "path": "game/templates/game/puzzle_list.html"
+   }
+  ]
+ },
+ {
+  "id": "C034",
+  "repository": "1Panel-dev__MaxKB",
+  "sha": "afdfe548de3a202e4633465512db8b7ebf8c3602",
+  "url": "https://github.com/1Panel-dev/MaxKB/commit/afdfe548de3a202e4633465512db8b7ebf8c3602",
+  "drawn_for": "view",
+  "message": "feat: add termbase management functionality with CRUD operations",
+  "migrations": [
+   "apps/knowledge/migrations/0008_termbase.py"
+  ],
+  "targets_schema": [
+   "Termbase"
+  ],
+  "model_files": [
+   "apps/knowledge/models/knowledge.py"
+  ],
+  "all_files": [
+   "apps/common/constants/permission_constants.py",
+   "apps/common/event/listener_manage.py",
+   "apps/common/utils/ts_vecto_util.py",
+   "apps/knowledge/api/termbase.py",
+   "apps/knowledge/migrations/0008_termbase.py",
+   "apps/knowledge/models/knowledge.py",
+   "apps/knowledge/serializers/document.py",
+   "apps/knowledge/serializers/knowledge.py",
+   "apps/knowledge/serializers/termbase.py",
+   "apps/knowledge/urls.py",
+   "apps/knowledge/vector/pg_vector.py",
+   "apps/knowledge/views/__init__.py",
+   "apps/knowledge/views/termbase.py",
+   "ui/src/api/knowledge/document.ts",
+   "ui/src/api/knowledge/termbase.ts",
+   "ui/src/api/system-resource-management/termbase.ts",
+   "ui/src/api/system-shared/termbase.ts",
+   "ui/src/permission/knowledge/system-manage.ts",
+   "ui/src/permission/knowledge/system-share.ts",
+   "ui/src/permission/knowledge/workspace-share.ts",
+   "ui/src/permission/knowledge/workspace.ts",
+   "ui/src/router/modules/document.ts",
+   "ui/src/utils/dynamics-api/shared-api.ts",
+   "ui/src/utils/permission/data.ts",
+   "ui/src/views/document/index.vue",
+   "ui/src/views/termbase/component/CreateTermbaseDialog.vue",
+   "ui/src/views/termbase/index.vue"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "apps/knowledge/views/termbase.py"
+   }
+  ]
+ },
+ {
+  "id": "C035",
+  "repository": "anyant__rssant",
+  "sha": "b4461dec45bdfa6c3ba27b66b59989e14c55d672",
+  "url": "https://github.com/anyant/rssant/commit/b4461dec45bdfa6c3ba27b66b59989e14c55d672",
+  "drawn_for": "test",
+  "message": "support story sentence_count and image_url",
+  "migrations": [
+   "rssant_api/migrations/0030_storyinfo_sentence_count.py"
+  ],
+  "targets_schema": [
+   "sentence_count",
+   "storyinfo"
+  ],
+  "model_files": [
+   "rssant_api/models/story.py",
+   "rssant_api/models/story_info.py",
+   "rssant_api/models/story_service.py",
+   "rssant_api/models/union_story.py"
+  ],
+  "all_files": [
+   "requirements.in",
+   "requirements.txt",
+   "rssant_api/migrations/0030_storyinfo_sentence_count.py",
+   "rssant_api/models/story.py",
+   "rssant_api/models/story_info.py",
+   "rssant_api/models/story_service.py",
+   "rssant_api/models/union_story.py",
+   "rssant_api/views/story.py",
+   "rssant_feedlib/fulltext.py",
+   "rssant_feedlib/parser.py",
+   "rssant_feedlib/processor.py",
+   "rssant_harbor/actors/rss.py",
+   "rssant_worker/actors/rss.py",
+   "tests/feedlib/test_fulltext.py",
+   "tests/feedlib/test_parser.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "rssant_api/views/story.py"
+   },
+   {
+    "layer": "test",
+    "path": "tests/feedlib/test_parser.py"
+   }
+  ]
+ },
+ {
+  "id": "C036",
+  "repository": "ietf-tools__datatracker",
+  "sha": "2974e81624e17f6960cff9328c2e4c5f5bbf7671",
+  "url": "https://github.com/ietf-tools/datatracker/commit/2974e81624e17f6960cff9328c2e4c5f5bbf7671",
+  "drawn_for": "template",
+  "message": "fix: build proceedings attendee list from MeetingRegistration table. … (#6567)",
+  "migrations": [
+   "ietf/stats/migrations/0002_fix_meeting_registration_reg_type.py"
+  ],
+  "targets_schema": [],
+  "model_files": [],
+  "all_files": [
+   "ietf/meeting/tests_views.py",
+   "ietf/meeting/utils.py",
+   "ietf/meeting/views.py",
+   "ietf/nomcom/tests.py",
+   "ietf/nomcom/utils.py",
+   "ietf/stats/migrations/0002_fix_meeting_registration_reg_type.py",
+   "ietf/templates/meeting/proceedings_attendees.html",
+   "ietf/templates/meeting/proceedings_attendees_table.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "ietf/meeting/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "ietf/meeting/tests_views.py"
+   },
+   {
+    "layer": "template",
+    "path": "ietf/templates/meeting/proceedings_attendees_table.html"
+   }
+  ]
+ },
+ {
+  "id": "C037",
+  "repository": "brightbeanxyz__brightbean-studio",
+  "sha": "ff781917ad2034d57e1dc521d01074a098714891",
+  "url": "https://github.com/brightbeanxyz/brightbean-studio/commit/ff781917ad2034d57e1dc521d01074a098714891",
+  "drawn_for": "view",
+  "message": "settings update",
+  "migrations": [
+   "apps/accounts/migrations/0002_replace_avatar_url_with_avatar.py"
+  ],
+  "targets_schema": [
+   "avatar",
+   "avatar_url",
+   "user"
+  ],
+  "model_files": [
+   "apps/accounts/models.py"
+  ],
+  "all_files": [
+   "apps/accounts/admin.py",
+   "apps/accounts/migrations/0002_replace_avatar_url_with_avatar.py",
+   "apps/accounts/models.py",
+   "apps/accounts/views.py",
+   "apps/composer/views.py",
+   "templates/accounts/settings.html",
+   "templates/composer/partials/kanban_board.html",
+   "templates/workspaces/detail.html",
+   "templates/workspaces/settings.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "apps/accounts/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "templates/workspaces/detail.html"
+   }
+  ]
+ },
+ {
+  "id": "C038",
+  "repository": "reactive-python__reactpy-django",
+  "sha": "4a973b68c16afbcff289f9af56a11e38c922336c",
+  "url": "https://github.com/reactive-python/reactpy-django/commit/4a973b68c16afbcff289f9af56a11e38c922336c",
+  "drawn_for": "test",
+  "message": "Create new `ReactPyDjangoClient` (#175)",
+  "migrations": [
+   "src/reactpy_django/migrations/0005_alter_componentsession_last_accessed.py"
+  ],
+  "targets_schema": [
+   "componentsession",
+   "last_accessed"
+  ],
+  "model_files": [
+   "src/reactpy_django/models.py"
+  ],
+  "all_files": [
+   ".github/workflows/publish-py.yml",
+   ".github/workflows/publish-release-docs.yml",
+   ".github/workflows/test-src.yml",
+   "CHANGELOG.md",
+   "docs/src/contribute/code.md",
+   "docs/src/contribute/docs.md",
+   "docs/src/features/settings.md",
+   "docs/src/get-started/run-webserver.md",
+   "pyproject.toml",
+   "requirements/pkg-deps.txt",
+   "src/js/package-lock.json",
+   "src/js/package.json",
+   "src/js/rollup.config.mjs",
+   "src/js/src/client.ts",
+   "src/js/src/index.js",
+   "src/js/src/index.ts",
+   "src/js/src/types.ts",
+   "src/js/src/utils.ts",
+   "src/js/tsconfig.json",
+   "src/reactpy_django/checks.py",
+   "src/reactpy_django/config.py",
+   "src/reactpy_django/migrations/0005_alter_componentsession_last_accessed.py",
+   "src/reactpy_django/models.py",
+   "src/reactpy_django/templates/reactpy/component.html",
+   "src/reactpy_django/templatetags/reactpy.py",
+   "src/reactpy_django/types.py",
+   "src/reactpy_django/utils.py",
+   "src/reactpy_django/websocket/consumer.py",
+   "tests/test_app/tests/test_database.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "tests/test_app/tests/test_database.py"
+   },
+   {
+    "layer": "template",
+    "path": "src/reactpy_django/templates/reactpy/component.html"
+   }
+  ]
+ },
+ {
+  "id": "C039",
+  "repository": "grahamgilbert__Crypt-Server",
+  "sha": "4f40c6397b9012a54bb94c5cb864ede2e2a0c846",
+  "url": "https://github.com/grahamgilbert/Crypt-Server/commit/4f40c6397b9012a54bb94c5cb864ede2e2a0c846",
+  "drawn_for": "template",
+  "message": "Update to django 2",
+  "migrations": [
+   "server/migrations/0009_auto_20180430_2024.py"
+  ],
+  "targets_schema": [
+   "approved",
+   "computer",
+   "computername",
+   "reason_for_approval",
+   "request",
+   "secret",
+   "secret_type",
+   "serial",
+   "username"
+  ],
+  "model_files": [
+   "server/models.py"
+  ],
+  "all_files": [
+   "fvserver/urls.py",
+   "server/forms.py",
+   "server/migrations/0001_initial.py",
+   "server/migrations/0002_auto_20150713_1214.py",
+   "server/migrations/0005_auto_20150713_1754.py",
+   "server/migrations/0009_auto_20180430_2024.py",
+   "server/models.py",
+   "server/templates/server/approve.html",
+   "server/templates/server/computer_info.html",
+   "server/templates/server/index.html",
+   "server/templates/server/manage_requests.html",
+   "server/templates/server/new_computer_form.html",
+   "server/templates/server/new_secret_form.html",
+   "server/templates/server/request.html",
+   "server/templates/server/retrieve.html",
+   "server/templates/server/secret_approved_button.html",
+   "server/templates/server/secret_info.html",
+   "server/templates/server/secret_request_button.html",
+   "server/urls.py",
+   "server/views.py",
+   "setup/requirements.txt",
+   "templates/base.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "server/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "server/templates/server/approve.html"
+   }
+  ]
+ },
+ {
+  "id": "C040",
+  "repository": "adamcharnock__django-hordak",
+  "sha": "70c0bf5a7e54ae44cf74f128d302dc3f98c8f755",
+  "url": "https://github.com/adamcharnock/django-hordak/commit/70c0bf5a7e54ae44cf74f128d302dc3f98c8f755",
+  "drawn_for": "view",
+  "message": "Pulling statement import code into Hordak from Swiftwind",
+  "migrations": [
+   "hordak/migrations/0011_auto_20170225_2222.py"
+  ],
+  "targets_schema": [
+   "TransactionImport",
+   "TransactionImportColumn",
+   "transactionimportcolumn"
+  ],
+  "model_files": [
+   "hordak/models/statement_import.py"
+  ],
+  "all_files": [
+   ".gitignore",
+   "hordak/admin.py",
+   "hordak/forms/statement_import.py",
+   "hordak/migrations/0011_auto_20170225_2222.py",
+   "hordak/models/statement_import.py",
+   "hordak/resources.py",
+   "hordak/templates/hordak/statement_import/_import_errors.html",
+   "hordak/templates/hordak/statement_import/_import_info_boxes.html",
+   "hordak/templates/hordak/statement_import/import_create.html",
+   "hordak/templates/hordak/statement_import/import_dry_run.html",
+   "hordak/templates/hordak/statement_import/import_execute.html",
+   "hordak/templates/hordak/statement_import/import_setup.html",
+   "hordak/tests/forms/test_statement_import.py",
+   "hordak/tests/models/test_statement_import.py",
+   "hordak/tests/resources.py",
+   "hordak/tests/views/test_statement_import.py",
+   "hordak/urls.py",
+   "hordak/utilities/statement_import.py",
+   "hordak/views/__init__.py",
+   "hordak/views/statement_import.py",
+   "setup.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "hordak/views/statement_import.py"
+   },
+   {
+    "layer": "test",
+    "path": "hordak/tests/forms/test_statement_import.py"
+   },
+   {
+    "layer": "template",
+    "path": "hordak/templates/hordak/statement_import/import_create.html"
+   }
+  ]
+ },
+ {
+  "id": "C041",
+  "repository": "liangliangyy__DjangoBlog",
+  "sha": "302fb8ef2068cb91b812c2ce9026ce501ab5ddb1",
+  "url": "https://github.com/liangliangyy/DjangoBlog/commit/302fb8ef2068cb91b812c2ce9026ce501ab5ddb1",
+  "drawn_for": "test",
+  "message": "支持搜索高亮功能，优化搜索引擎配置，更新文档",
+  "migrations": [
+   "blog/migrations/0007_article_idx_type_status_pub_article_idx_status_views_and_more.py",
+   "comments/migrations/0004_comment_idx_art_parent_enable_comment_idx_enable_id.py"
+  ],
+  "targets_schema": [
+   "article",
+   "comment"
+  ],
+  "model_files": [
+   "blog/models.py",
+   "comments/models.py"
+  ],
+  "all_files": [
+   ".gitignore",
+   "README.md",
+   "blog/apps.py",
+   "blog/context_processors.py",
+   "blog/documents.py",
+   "blog/migrations/0007_article_idx_type_status_pub_article_idx_status_views_and_more.py",
+   "blog/models.py",
+   "blog/search_indexes.py",
+   "blog/static/blog/css/style.css",
+   "blog/templatetags/blog_tags.py",
+   "blog/tests.py",
+   "blog/views.py",
+   "comments/migrations/0004_comment_idx_art_parent_enable_comment_idx_enable_id.py",
+   "comments/models.py",
+   "djangoblog/blog_signals.py",
+   "djangoblog/elasticsearch_backend.py",
+   "djangoblog/settings.py",
+   "djangoblog/whoosh_cn_backend.py",
+   "docs/README-en.md",
+   "docs/search-engine-config.md",
+   "plugins/dark_mode/static/dark_mode/css/dark-mode.css",
+   "requirements.txt",
+   "templates/blog/tags/article_info.html",
+   "templates/blog/tags/article_info_highlight.html",
+   "templates/search/search.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "blog/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "blog/tests.py"
+   },
+   {
+    "layer": "template",
+    "path": "templates/blog/tags/article_info_highlight.html"
+   }
+  ]
+ },
+ {
+  "id": "C042",
+  "repository": "nextcloud__appstore",
+  "sha": "86336314751de7a9068ca8d618aec04cfb336881",
+  "url": "https://github.com/nextcloud/appstore/commit/86336314751de7a9068ca8d618aec04cfb336881",
+  "drawn_for": "template",
+  "message": "Make sha512 entirely configured by settings parameter (#512)",
+  "migrations": [
+   "nextcloudappstore/core/migrations/0018_apprelease_signature_digest.py"
+  ],
+  "targets_schema": [
+   "apprelease",
+   "signature_digest"
+  ],
+  "model_files": [
+   "nextcloudappstore/core/models.py"
+  ],
+  "all_files": [
+   "CHANGELOG.md",
+   "docs/prodinstall.rst",
+   "docs/restapi.rst",
+   "nextcloudappstore/api/v1/release/importer.py",
+   "nextcloudappstore/api/v1/serializers.py",
+   "nextcloudappstore/api/v1/tests/test_release_importer.py",
+   "nextcloudappstore/certificate/validator.py",
+   "nextcloudappstore/core/admin.py",
+   "nextcloudappstore/core/forms.py",
+   "nextcloudappstore/core/migrations/0018_apprelease_signature_digest.py",
+   "nextcloudappstore/core/models.py",
+   "nextcloudappstore/core/templates/app/releases.html",
+   "nextcloudappstore/core/templates/app/upload.html",
+   "nextcloudappstore/settings/base.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "nextcloudappstore/api/v1/tests/test_release_importer.py"
+   },
+   {
+    "layer": "template",
+    "path": "nextcloudappstore/core/templates/app/upload.html"
+   }
+  ]
+ },
+ {
+  "id": "C043",
+  "repository": "tj-django__django-clone",
+  "sha": "164bc356c696d836ee2b0a14654da8e882692dea",
+  "url": "https://github.com/tj-django/django-clone/commit/164bc356c696d836ee2b0a14654da8e882692dea",
+  "drawn_for": "view",
+  "message": "Updated the ClonableModelAdmin to support duplicate actions and moved the submit row to using an object tool link.",
+  "migrations": [
+   "sample/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "Author",
+   "Book"
+  ],
+  "model_files": [
+   "sample/models.py"
+  ],
+  "all_files": [
+   ".gitignore",
+   "Duplicate Action.png",
+   "Duplicate button.png",
+   "README.md",
+   "django_clone/settings.py",
+   "django_clone/wsgi.py",
+   "model_clone/__init__.py",
+   "model_clone/admin.py",
+   "model_clone/apps.py",
+   "model_clone/templates/admin/change_form_object_tools.html",
+   "model_clone/templates/clone/change_form.html",
+   "sample/__init__.py",
+   "sample/admin.py",
+   "sample/apps.py",
+   "sample/management/__init__.py",
+   "sample/management/commands/__init__.py",
+   "sample/management/commands/create_default_user.py",
+   "sample/migrations/0001_initial.py",
+   "sample/migrations/__init__.py",
+   "sample/models.py",
+   "sample/tests.py",
+   "sample/urls.py",
+   "sample/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "sample/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "sample/tests.py"
+   },
+   {
+    "layer": "template",
+    "path": "model_clone/templates/admin/change_form_object_tools.html"
+   }
+  ]
+ },
+ {
+  "id": "C044",
+  "repository": "aropan__clist",
+  "sha": "cacb3e1924ba5dabfb045abd5883d7c3cf4b9dd3",
+  "url": "https://github.com/aropan/clist/commit/cacb3e1924ba5dabfb045abd5883d7c3cf4b9dd3",
+  "drawn_for": "test",
+  "message": "feat(resources): rank resources by daily Activity scores",
+  "migrations": [
+   "src/clist/migrations/0197_resource_activity_score_resource_activity_updated_at.py"
+  ],
+  "targets_schema": [
+   "activity_score",
+   "activity_updated_at",
+   "resource"
+  ],
+  "model_files": [
+   "src/clist/models.py"
+  ],
+  "all_files": [
+   "config/cron",
+   "config/healthchecks/provision.py",
+   "docs/infrastructure.md",
+   "src/clist/management/commands/set_resources_accounts.py",
+   "src/clist/management/commands/set_resources_fields.py",
+   "src/clist/management/commands/update_resource_activity.py",
+   "src/clist/migrations/0197_resource_activity_score_resource_activity_updated_at.py",
+   "src/clist/models.py",
+   "src/clist/resource_activity.py",
+   "src/clist/tests_resource_activity.py",
+   "src/static/css/resources.css",
+   "src/templates/resources.html",
+   "src/true_coders/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "src/true_coders/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "src/clist/tests_resource_activity.py"
+   },
+   {
+    "layer": "template",
+    "path": "src/templates/resources.html"
+   }
+  ]
+ },
+ {
+  "id": "C045",
+  "repository": "freelawproject__courtlistener",
+  "sha": "eda3da82cdaa5a7fa856c141064e7ccd50564d7d",
+  "url": "https://github.com/freelawproject/courtlistener/commit/eda3da82cdaa5a7fa856c141064e7ccd50564d7d",
+  "drawn_for": "template",
+  "message": "feat(webhooks): Add webhook event for expiring docket alerts",
+  "migrations": [
+   "cl/api/migrations/0007_alter_webhook_event_type_noop.py"
+  ],
+  "targets_schema": [
+   "event_type",
+   "webhook"
+  ],
+  "model_files": [
+   "cl/alerts/models.py",
+   "cl/api/models.py"
+  ],
+  "all_files": [
+   "cl/alerts/management/commands/handle_old_docket_alerts.py",
+   "cl/alerts/models.py",
+   "cl/alerts/templates/emails/old_alert_email.html",
+   "cl/alerts/templates/emails/old_alert_email.txt",
+   "cl/alerts/tests.py",
+   "cl/alerts/views.py",
+   "cl/api/migrations/0007_alter_webhook_event_type_noop.py",
+   "cl/api/migrations/0007_alter_webhook_event_type_noop.sql",
+   "cl/api/models.py",
+   "cl/api/templates/webhooks-docs-vlatest.html",
+   "cl/users/api_views.py",
+   "cl/users/templates/includes/old_alerts_report_webhook_dummy.txt",
+   "cl/users/templates/includes/old_alerts_report_webhook_dummy_curl.txt"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "cl/alerts/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "cl/alerts/tests.py"
+   },
+   {
+    "layer": "template",
+    "path": "cl/users/templates/includes/old_alerts_report_webhook_dummy_curl.txt"
+   }
+  ]
+ },
+ {
+  "id": "C046",
+  "repository": "django-helpdesk__django-helpdesk",
+  "sha": "2093bf7faf8b713f3f58b9e1cbbaa28de0753724",
+  "url": "https://github.com/django-helpdesk/django-helpdesk/commit/2093bf7faf8b713f3f58b9e1cbbaa28de0753724",
+  "drawn_for": "view",
+  "message": "adding dedicated_time attribute to Queue model",
+  "migrations": [
+   "helpdesk/migrations/0025_queue_dedicated_time.py"
+  ],
+  "targets_schema": [
+   "dedicated_time",
+   "queue"
+  ],
+  "model_files": [
+   "helpdesk/models.py"
+  ],
+  "all_files": [
+   "helpdesk/admin.py",
+   "helpdesk/migrations/0025_queue_dedicated_time.py",
+   "helpdesk/models.py",
+   "helpdesk/serializers.py",
+   "helpdesk/templates/helpdesk/report_index.html",
+   "helpdesk/views/staff.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "helpdesk/views/staff.py"
+   },
+   {
+    "layer": "template",
+    "path": "helpdesk/templates/helpdesk/report_index.html"
+   }
+  ]
+ },
+ {
+  "id": "C047",
+  "repository": "DjangoCRM__django-crm",
+  "sha": "25030a1a4f3b86bbccbb45b0e6ad5fb8ce9fa3b6",
+  "url": "https://github.com/DjangoCRM/django-crm/commit/25030a1a4f3b86bbccbb45b0e6ad5fb8ce9fa3b6",
+  "drawn_for": "test",
+  "message": "Add features for company logos and contact avatars",
+  "migrations": [
+   "crm/migrations/0010_company_logo.py",
+   "crm/migrations/0011_contact_avatar_lead_avatar.py"
+  ],
+  "targets_schema": [
+   "avatar",
+   "company",
+   "contact",
+   "lead",
+   "logo"
+  ],
+  "model_files": [
+   "crm/models/base_contact.py",
+   "crm/models/company.py"
+  ],
+  "all_files": [
+   "CHANGELOG.md",
+   "crm/admin.py",
+   "crm/migrations/0010_company_logo.py",
+   "crm/migrations/0011_contact_avatar_lead_avatar.py",
+   "crm/models/base_contact.py",
+   "crm/models/company.py",
+   "crm/site/companyadmin.py",
+   "crm/site/contactadmin.py",
+   "crm/site/crmmodeladmin.py",
+   "crm/site/dealadmin.py",
+   "crm/site/leadadmin.py",
+   "crm/site/requestadmin.py",
+   "tests/crm/test_company.py",
+   "tests/crm/test_contact.py",
+   "tests/crm/test_lead.py",
+   "tests/crm/test_lead_conversion.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "tests/crm/test_lead_conversion.py"
+   }
+  ]
+ },
+ {
+  "id": "C048",
+  "repository": "vas3k__vas3k.club",
+  "sha": "aeaa14fa5fe6919edd481a3f3de72ff0816669e9",
+  "url": "https://github.com/vas3k/vas3k.club/commit/aeaa14fa5fe6919edd481a3f3de72ff0816669e9",
+  "drawn_for": "template",
+  "message": "feat: moderation status fix",
+  "migrations": [
+   "posts/migrations/0043_rename_moderation_data_user_to_moderator.py"
+  ],
+  "targets_schema": [],
+  "model_files": [
+   "posts/models/post.py"
+  ],
+  "all_files": [
+   "bot/handlers/moderation.py",
+   "bot/tests/test_moderation.py",
+   "etc/nginx/gitbot.vas3k.club.conf",
+   "godmode/actions/post_moderate.py",
+   "godmode/config.py",
+   "godmode/tests/test_post_moderate.py",
+   "godmode/views/main.py",
+   "posts/migrations/0043_rename_moderation_data_user_to_moderator.py",
+   "posts/models/post.py",
+   "posts/tests/test_feed.py",
+   "posts/tests/test_moderation.py",
+   "templates/posts/widgets/moderation_message.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "godmode/views/main.py"
+   },
+   {
+    "layer": "test",
+    "path": "posts/tests/test_moderation.py"
+   },
+   {
+    "layer": "template",
+    "path": "templates/posts/widgets/moderation_message.html"
+   }
+  ]
+ },
+ {
+  "id": "C049",
+  "repository": "QingdaoU__OnlineJudge",
+  "sha": "a3ca8b23364a2ae3473e9796f9b9eb1ccd19e9ff",
+  "url": "https://github.com/QingdaoU/OnlineJudge/commit/a3ca8b23364a2ae3473e9796f9b9eb1ccd19e9ff",
+  "drawn_for": "view",
+  "message": "Use signals to save ip, user_agent, last_login in sessions",
+  "migrations": [
+   "account/migrations/0006_user_session_keys.py"
+  ],
+  "targets_schema": [
+   "avatar",
+   "github",
+   "session_keys",
+   "user",
+   "userprofile"
+  ],
+  "model_files": [
+   "account/models.py"
+  ],
+  "all_files": [
+   ".travis.yml",
+   "account/__init__.py",
+   "account/apps.py",
+   "account/migrations/0006_user_session_keys.py",
+   "account/models.py",
+   "account/signals.py",
+   "account/tests.py",
+   "account/views/admin.py",
+   "account/views/oj.py",
+   "oj/settings.py",
+   "problem/tests.py",
+   "problem/views/oj.py",
+   "submission/views/oj.py",
+   "utils/captcha/__init__.py",
+   "utils/captcha/views.py",
+   "utils/shortcuts.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "utils/captcha/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "account/tests.py"
+   }
+  ]
+ },
+ {
+  "id": "C050",
+  "repository": "arrobalytics__django-ledger",
+  "sha": "338b08da335fc4fb1f753099aa26a504b282ad28",
+  "url": "https://github.com/arrobalytics/django-ledger/commit/338b08da335fc4fb1f753099aa26a504b282ad28",
+  "drawn_for": "test",
+  "message": "v0.5.6.4 - Django Ledger Admin UI Multiple CoA Support (#189)",
+  "migrations": [
+   "django_ledger/migrations/0015_remove_chartofaccountmodel_locked_and_more.py"
+  ],
+  "targets_schema": [
+   "active",
+   "chartofaccountmodel",
+   "locked"
+  ],
+  "model_files": [
+   "django_ledger/models/accounts.py",
+   "django_ledger/models/coa.py",
+   "django_ledger/models/entity.py"
+  ],
+  "all_files": [
+   "Pipfile.lock",
+   "assets/package-lock.json",
+   "assets/package.json",
+   "django_ledger/__init__.py",
+   "django_ledger/admin/coa.py",
+   "django_ledger/forms/account.py",
+   "django_ledger/forms/coa.py",
+   "django_ledger/io/roles.py",
+   "django_ledger/migrations/0015_remove_chartofaccountmodel_locked_and_more.py",
+   "django_ledger/models/accounts.py",
+   "django_ledger/models/coa.py",
+   "django_ledger/models/entity.py",
+   "django_ledger/templates/django_ledger/account/account_create.html",
+   "django_ledger/templates/django_ledger/account/account_list.html",
+   "django_ledger/templates/django_ledger/account/tags/accounts_table.html",
+   "django_ledger/templates/django_ledger/chart_of_accounts/coa_list.html",
+   "django_ledger/templates/django_ledger/chart_of_accounts/coa_update.html",
+   "django_ledger/templates/django_ledger/chart_of_accounts/includes/coa_card.html",
+   "django_ledger/templates/django_ledger/code_of_accounts/coa_update.html",
+   "django_ledger/templates/django_ledger/invoice/invoice_list.html",
+   "django_ledger/templatetags/django_ledger.py",
+   "django_ledger/tests/base.py",
+   "django_ledger/tests/test_accounts.py",
+   "django_ledger/tests/test_chart_of_accounts.py",
+   "django_ledger/urls/account.py",
+   "django_ledger/urls/chart_of_accounts.py",
+   "django_ledger/views/account.py",
+   "django_ledger/views/coa.py",
+   "django_ledger/views/mixins.py",
+   "pyproject.toml"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "django_ledger/views/mixins.py"
+   },
+   {
+    "layer": "test",
+    "path": "django_ledger/tests/base.py"
+   },
+   {
+    "layer": "template",
+    "path": "django_ledger/templates/django_ledger/code_of_accounts/coa_update.html"
+   }
+  ]
+ },
+ {
+  "id": "C051",
+  "repository": "cfpb__consumerfinance.gov",
+  "sha": "3ee13fea65262072cbabcd45a65f1a93512da0a3",
+  "url": "https://github.com/cfpb/consumerfinance.gov/commit/3ee13fea65262072cbabcd45a65f1a93512da0a3",
+  "drawn_for": "template",
+  "message": "Add print button block",
+  "migrations": [
+   "cfgov/v1/migrations/0025_alter_cfgovpage_sidefoot.py"
+  ],
+  "targets_schema": [
+   "cfgovpage",
+   "sidefoot"
+  ],
+  "model_files": [
+   "cfgov/v1/models/base.py"
+  ],
+  "all_files": [
+   "cfgov/unprocessed/css/molecules/global-header-cta.scss",
+   "cfgov/unprocessed/css/molecules/social-media.scss",
+   "cfgov/unprocessed/css/on-demand/print-button.scss",
+   "cfgov/v1/atomic_elements/molecules.py",
+   "cfgov/v1/jinja2/v1/includes/molecules/print-button.html",
+   "cfgov/v1/locale/es/LC_MESSAGES/django.mo",
+   "cfgov/v1/locale/es/LC_MESSAGES/django.po",
+   "cfgov/v1/migrations/0025_alter_cfgovpage_sidefoot.py",
+   "cfgov/v1/models/base.py"
+  ],
+  "label_files": [
+   {
+    "layer": "template",
+    "path": "cfgov/v1/jinja2/v1/includes/molecules/print-button.html"
+   }
+  ]
+ },
+ {
+  "id": "C052",
+  "repository": "KoalixSwitzerland__koalixcrm",
+  "sha": "e81d117001cab8927aeb2b003a8afc973e63029d",
+  "url": "https://github.com/KoalixSwitzerland/koalixcrm/commit/e81d117001cab8927aeb2b003a8afc973e63029d",
+  "drawn_for": "view",
+  "message": "Feature/430 432 service account grant and OIDC group namespace (#437)",
+  "migrations": [
+   "koalixcrm/core/migrations/0011_service_account_grant_oidc_tenant.py"
+  ],
+  "targets_schema": [
+   "OidcTenant",
+   "ServiceAccountGrant"
+  ],
+  "model_files": [
+   "koalixcrm/core/models/oidc_tenant.py",
+   "koalixcrm/core/models/service_account_grant.py"
+  ],
+  "all_files": [
+   ".gitignore",
+   "README.md",
+   "koalixcrm/auth/oidc_backend.py",
+   "koalixcrm/auth/oidc_views.py",
+   "koalixcrm/core/access.py",
+   "koalixcrm/core/admin/__init__.py",
+   "koalixcrm/core/admin/oidc_tenant_admin.py",
+   "koalixcrm/core/admin/service_account_grant_admin.py",
+   "koalixcrm/core/management/commands/grant_service_account.py",
+   "koalixcrm/core/migrations/0011_service_account_grant_oidc_tenant.py",
+   "koalixcrm/core/models/__init__.py",
+   "koalixcrm/core/models/oidc_tenant.py",
+   "koalixcrm/core/models/service_account_grant.py",
+   "koalixcrm/core/tests/test_dashboard_reachability.py",
+   "koalixcrm/core/tests/test_grant_service_account_command.py",
+   "koalixcrm/core/tests/test_oidc_group_namespacing.py",
+   "koalixcrm/djangoUserExtension/management/commands/seed_document_template_files.py",
+   "koalixcrm/shared/tests/test_workspace_url_authorization.py",
+   "koalixcrm_utils/pg2sqlite.py",
+   "projectsettings/dashboard.py",
+   "tools/migrate_xsl_v1_to_v2.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "koalixcrm/auth/oidc_views.py"
+   },
+   {
+    "layer": "test",
+    "path": "koalixcrm/core/tests/test_grant_service_account_command.py"
+   }
+  ]
+ },
+ {
+  "id": "C053",
+  "repository": "django-cms__django-filer",
+  "sha": "3ba0e04959c9c2731a265c58366adb6fa1cdc3b8",
+  "url": "https://github.com/django-cms/django-filer/commit/3ba0e04959c9c2731a265c58366adb6fa1cdc3b8",
+  "drawn_for": "test",
+  "message": "Get develop into master (#1207)",
+  "migrations": [
+   "filer/migrations/0012_file_mime_type.py"
+  ],
+  "targets_schema": [
+   "file",
+   "mime_type"
+  ],
+  "model_files": [
+   "filer/models/abstract.py",
+   "filer/models/filemodels.py"
+  ],
+  "all_files": [
+   "CHANGELOG.rst",
+   "docs/extending_filer.rst",
+   "filer/admin/clipboardadmin.py",
+   "filer/migrations/0012_file_mime_type.py",
+   "filer/models/abstract.py",
+   "filer/models/filemodels.py",
+   "filer/server/backends/base.py",
+   "filer/server/backends/default.py",
+   "filer/server/backends/nginx.py",
+   "filer/server/backends/xsendfile.py",
+   "filer/server/views.py",
+   "filer/utils/files.py",
+   "tests/test_admin.py",
+   "tests/test_server_backends.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "filer/server/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "tests/test_server_backends.py"
+   }
+  ]
+ },
+ {
+  "id": "C054",
+  "repository": "mataroablog__mataroa",
+  "sha": "772c26282125104b1c7ce541a3205e21396d8d3a",
+  "url": "https://github.com/mataroablog/mataroa/commit/772c26282125104b1c7ce541a3205e21396d8d3a",
+  "drawn_for": "template",
+  "message": "merge subscribe note with footer note",
+  "migrations": [
+   "main/migrations/0105_merge_subscribe_footer_notes.py",
+   "main/migrations/0106_remove_subscribe_note.py"
+  ],
+  "targets_schema": [
+   "footer_note",
+   "subscribe_note",
+   "user"
+  ],
+  "model_files": [
+   "main/models.py"
+  ],
+  "all_files": [
+   "main/migrations/0105_merge_subscribe_footer_notes.py",
+   "main/migrations/0106_remove_subscribe_note.py",
+   "main/models.py",
+   "main/templates/partials/footer_blog.html",
+   "main/views/general.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "main/views/general.py"
+   },
+   {
+    "layer": "template",
+    "path": "main/templates/partials/footer_blog.html"
+   }
+  ]
+ },
+ {
+  "id": "C055",
+  "repository": "apluslms__a-plus",
+  "sha": "5d4ec82aa7061fa59b88f289375894aabda30cd2",
+  "url": "https://github.com/apluslms/a-plus/commit/5d4ec82aa7061fa59b88f289375894aabda30cd2",
+  "drawn_for": "view",
+  "message": "Add button to regrade multiple submissions at once",
+  "migrations": [
+   "exercise/migrations/0044_auto_20220203_2203.py"
+  ],
+  "targets_schema": [
+   "ExerciseTask",
+   "exercisetask"
+  ],
+  "model_files": [
+   "exercise/exercise_models.py"
+  ],
+  "all_files": [
+   "exercise/admin.py",
+   "exercise/exercise_models.py",
+   "exercise/migrations/0044_auto_20220203_2203.py",
+   "exercise/staff_views.py",
+   "exercise/tasks.py",
+   "exercise/templates/exercise/staff/_regrade_submissions.html",
+   "exercise/templates/exercise/staff/_submissions_table.html",
+   "exercise/templates/exercise/staff/_submitters_table.html",
+   "exercise/templatetags/exercise.py",
+   "exercise/urls.py",
+   "exercise/viewbase.py",
+   "locale/en/LC_MESSAGES/django.po",
+   "locale/fi/LC_MESSAGES/django.po"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "exercise/staff_views.py"
+   },
+   {
+    "layer": "template",
+    "path": "exercise/templates/exercise/staff/_submissions_table.html"
+   }
+  ]
+ },
+ {
+  "id": "C056",
+  "repository": "Hopetree__izone",
+  "sha": "bfc085a7fe76f81285f484db7ae2ccb14692500e",
+  "url": "https://github.com/Hopetree/izone/commit/bfc085a7fe76f81285f484db7ae2ccb14692500e",
+  "drawn_for": "test",
+  "message": "feat: 添加新功能，服务监控，对标ServerStatus",
+  "migrations": [
+   "apps/monitor/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "MonitorServer"
+  ],
+  "model_files": [
+   "apps/monitor/models.py"
+  ],
+  "all_files": [
+   "apps/blog/static/blog/css/night.css",
+   "apps/blog/templates/blog/tags/navbar.html",
+   "apps/monitor/__init__.py",
+   "apps/monitor/admin.py",
+   "apps/monitor/apps.py",
+   "apps/monitor/migrations/0001_initial.py",
+   "apps/monitor/migrations/__init__.py",
+   "apps/monitor/models.py",
+   "apps/monitor/static/monitor/css/monitor.css",
+   "apps/monitor/static/monitor/js/monitor.js",
+   "apps/monitor/templates/monitor/index.html",
+   "apps/monitor/tests.py",
+   "apps/monitor/urls.py",
+   "apps/monitor/utils.py",
+   "apps/monitor/views.py",
+   "izone/settings.py",
+   "izone/urls.py",
+   "requirements.txt"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "apps/monitor/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "apps/monitor/tests.py"
+   },
+   {
+    "layer": "template",
+    "path": "apps/blog/templates/blog/tags/navbar.html"
+   }
+  ]
+ },
+ {
+  "id": "C057",
+  "repository": "celery__django-celery-beat",
+  "sha": "8f9fd1b877ffc140d0ba654fad55a9406343bf0d",
+  "url": "https://github.com/celery/django-celery-beat/commit/8f9fd1b877ffc140d0ba654fad55a9406343bf0d",
+  "drawn_for": "template",
+  "message": "Adding human readable descriptions of crontab schedules (#622)",
+  "migrations": [
+   "django_celery_beat/migrations/0018_improve_crontab_helptext.py"
+  ],
+  "targets_schema": [
+   "crontabschedule",
+   "day_of_week"
+  ],
+  "model_files": [
+   "django_celery_beat/models.py"
+  ],
+  "all_files": [
+   "django_celery_beat/admin.py",
+   "django_celery_beat/locale/de/LC_MESSAGES/django.mo",
+   "django_celery_beat/locale/de/LC_MESSAGES/django.po",
+   "django_celery_beat/locale/es/LC_MESSAGES/django.mo",
+   "django_celery_beat/locale/es/LC_MESSAGES/django.po",
+   "django_celery_beat/locale/fr/LC_MESSAGES/django.mo",
+   "django_celery_beat/locale/fr/LC_MESSAGES/django.po",
+   "django_celery_beat/locale/ko/LC_MESSAGES/django.mo",
+   "django_celery_beat/locale/ko/LC_MESSAGES/django.po",
+   "django_celery_beat/locale/ru/LC_MESSAGES/django.mo",
+   "django_celery_beat/locale/ru/LC_MESSAGES/django.po",
+   "django_celery_beat/locale/zh_Hans/LC_MESSAGES/django.mo",
+   "django_celery_beat/locale/zh_Hans/LC_MESSAGES/django.po",
+   "django_celery_beat/migrations/0018_improve_crontab_helptext.py",
+   "django_celery_beat/models.py",
+   "django_celery_beat/templates/admin/djcelery/change_periodictask_form.html",
+   "requirements/default.txt"
+  ],
+  "label_files": [
+   {
+    "layer": "template",
+    "path": "django_celery_beat/templates/admin/djcelery/change_periodictask_form.html"
+   }
+  ]
+ },
+ {
+  "id": "C058",
+  "repository": "lihuacai168__AnotherFasterRunner",
+  "sha": "9a3c17e48c3e527cbaff4228766c90d25cb9def2",
+  "url": "https://github.com/lihuacai168/AnotherFasterRunner/commit/9a3c17e48c3e527cbaff4228766c90d25cb9def2",
+  "drawn_for": "view",
+  "message": "feat: 完成gitlab-ci调用自动化用例接口 feat: 完成gitlab-ci获取测试报告接口 chore: 增加xml解析和model jsonfield依赖",
+  "migrations": [
+   "fastrunner/migrations/0020_auto_20210525_1844.py",
+   "fastrunner/migrations/0021_auto_20210525_2113.py",
+   "fastrunner/migrations/0022_auto_20210525_2145.py"
+  ],
+  "targets_schema": [
+   "ci_job_id",
+   "ci_metadata",
+   "ci_project_id",
+   "project",
+   "report",
+   "yapi_base_url",
+   "yapi_openapi_token"
+  ],
+  "model_files": [
+   "fastrunner/models.py"
+  ],
+  "all_files": [
+   "FasterRunner/settings/dev.py",
+   "FasterRunner/settings/pro.py",
+   "fastrunner/migrations/0020_auto_20210525_1844.py",
+   "fastrunner/migrations/0021_auto_20210525_2113.py",
+   "fastrunner/migrations/0022_auto_20210525_2145.py",
+   "fastrunner/models.py",
+   "fastrunner/serializers.py",
+   "fastrunner/urls.py",
+   "fastrunner/utils/loader.py",
+   "fastrunner/views/ci.py",
+   "fastrunner/views/run_all_auto_case.py",
+   "requirements.txt"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "fastrunner/views/run_all_auto_case.py"
+   }
+  ]
+ },
+ {
+  "id": "C059",
+  "repository": "hassancs91__PyRunner",
+  "sha": "ae4087b306fcc673fb55cea12f898375e8d4a1e5",
+  "url": "https://github.com/hassancs91/PyRunner/commit/ae4087b306fcc673fb55cea12f898375e8d4a1e5",
+  "drawn_for": "test",
+  "message": "feat: add anual schedule",
+  "migrations": [
+   "core/migrations/0055_schedule_yearly_mode.py"
+  ],
+  "targets_schema": [
+   "run_mode",
+   "scriptschedule",
+   "yearly_day",
+   "yearly_month",
+   "yearly_time"
+  ],
+  "model_files": [
+   "core/models/schedule.py"
+  ],
+  "all_files": [
+   "README.md",
+   "core/forms.py",
+   "core/migrations/0055_schedule_yearly_mode.py",
+   "core/models/schedule.py",
+   "core/plugins/api.py",
+   "core/services/backup_service.py",
+   "core/services/schedule_service.py",
+   "core/tasks.py",
+   "core/test_weekly_monthly.py",
+   "core/test_yearly_schedule.py",
+   "docs/plugins.md",
+   "static/js/script_form.js",
+   "templates/cpanel/scripts/_form_sidebar.html"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "core/test_weekly_monthly.py"
+   },
+   {
+    "layer": "template",
+    "path": "templates/cpanel/scripts/_form_sidebar.html"
+   }
+  ]
+ },
+ {
+  "id": "C060",
+  "repository": "getpatchwork__patchwork",
+  "sha": "6e32965b04cc326a678a7b7a499f1389e44b6de9",
+  "url": "https://github.com/getpatchwork/patchwork/commit/6e32965b04cc326a678a7b7a499f1389e44b6de9",
+  "drawn_for": "template",
+  "message": "'mpe mode': click to copy patch IDs",
+  "migrations": [
+   "patchwork/migrations/0019_userprofile_show_ids.py"
+  ],
+  "targets_schema": [
+   "show_ids",
+   "userprofile"
+  ],
+  "model_files": [
+   "patchwork/models.py"
+  ],
+  "all_files": [
+   "patchwork/forms.py",
+   "patchwork/migrations/0019_userprofile_show_ids.py",
+   "patchwork/models.py",
+   "patchwork/templates/patchwork/patch-list.html"
+  ],
+  "label_files": [
+   {
+    "layer": "template",
+    "path": "patchwork/templates/patchwork/patch-list.html"
+   }
+  ]
+ },
+ {
+  "id": "C061",
+  "repository": "python-discord__site",
+  "sha": "a6b8c27e68b529b1060b1213b465457c5c0d685a",
+  "url": "https://github.com/python-discord/site/commit/a6b8c27e68b529b1060b1213b465457c5c0d685a",
+  "drawn_for": "view",
+  "message": "Add support for storing AoC related data in site",
+  "migrations": [
+   "pydis_site/apps/api/migrations/0080_add_aoc_tables.py"
+  ],
+  "targets_schema": [
+   "AocAccountLink",
+   "AocCompletionistBlock"
+  ],
+  "model_files": [
+   "pydis_site/apps/api/models/bot/aoc_completionist_block.py",
+   "pydis_site/apps/api/models/bot/aoc_link.py"
+  ],
+  "all_files": [
+   "pydis_site/apps/api/migrations/0080_add_aoc_tables.py",
+   "pydis_site/apps/api/models/__init__.py",
+   "pydis_site/apps/api/models/bot/__init__.py",
+   "pydis_site/apps/api/models/bot/aoc_completionist_block.py",
+   "pydis_site/apps/api/models/bot/aoc_link.py",
+   "pydis_site/apps/api/serializers.py",
+   "pydis_site/apps/api/urls.py",
+   "pydis_site/apps/api/viewsets/__init__.py",
+   "pydis_site/apps/api/viewsets/bot/__init__.py",
+   "pydis_site/apps/api/viewsets/bot/aoc_completionist_block.py",
+   "pydis_site/apps/api/viewsets/bot/aoc_link.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "pydis_site/apps/api/viewsets/bot/aoc_completionist_block.py"
+   }
+  ]
+ },
+ {
+  "id": "C062",
+  "repository": "Kuldeeep18__LeadOrbit",
+  "sha": "b6bc912ee9cc3990d463525d14650db5d3b811c4",
+  "url": "https://github.com/Kuldeeep18/LeadOrbit/commit/b6bc912ee9cc3990d463525d14650db5d3b811c4",
+  "drawn_for": "test",
+  "message": "Add global unsubscribe domain blocklist",
+  "migrations": [
+   "backend/campaigns/migrations/0007_alter_campaignlead_status.py",
+   "backend/leads/migrations/0002_blockeddomain.py"
+  ],
+  "targets_schema": [
+   "BlockedDomain",
+   "campaignlead",
+   "status"
+  ],
+  "model_files": [
+   "backend/campaigns/models.py",
+   "backend/leads/models.py"
+  ],
+  "all_files": [
+   "backend/backend/urls.py",
+   "backend/campaigns/migrations/0007_alter_campaignlead_status.py",
+   "backend/campaigns/models.py",
+   "backend/campaigns/tasks.py",
+   "backend/campaigns/tests.py",
+   "backend/leads/migrations/0002_blockeddomain.py",
+   "backend/leads/models.py",
+   "backend/leads/serializers.py",
+   "backend/leads/tests.py",
+   "backend/leads/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "backend/leads/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "backend/leads/tests.py"
+   }
+  ]
+ },
+ {
+  "id": "C063",
+  "repository": "stellar__django-polaris",
+  "sha": "3be7e66c78df76742ea4ad096468ef6982c8d513",
+  "url": "https://github.com/stellar/django-polaris/commit/3be7e66c78df76742ea4ad096468ef6982c8d513",
+  "drawn_for": "template",
+  "message": "Added user tracking and KYC form (#74)",
+  "migrations": [
+   "example/server/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "PolarisStellarAccount",
+   "PolarisUser",
+   "PolarisUserTransaction"
+  ],
+  "model_files": [
+   "example/server/models.py"
+  ],
+  "all_files": [
+   "README.rst",
+   "docs/integrations/index.rst",
+   "example/server/forms.py",
+   "example/server/integrations.py",
+   "example/server/migrations/0001_initial.py",
+   "example/server/models.py",
+   "polaris/polaris/deposit/views.py",
+   "polaris/polaris/static/base.css",
+   "polaris/polaris/templates/deposit/form.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "polaris/polaris/deposit/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "polaris/polaris/templates/deposit/form.html"
+   }
+  ]
+ },
+ {
+  "id": "C064",
+  "repository": "django__djangoproject.com",
+  "sha": "2a781ed4aa5c152311772793469ba413ec427cda",
+  "url": "https://github.com/django/djangoproject.com/commit/2a781ed4aa5c152311772793469ba413ec427cda",
+  "drawn_for": "view",
+  "message": "Fixed #719 -- Renamed \"developer member\" to \"individual member\".",
+  "migrations": [
+   "members/migrations/0004_individual_members.py"
+  ],
+  "targets_schema": [
+   "IndividualMember"
+  ],
+  "model_files": [
+   "members/models.py"
+  ],
+  "all_files": [
+   "djangoproject/templates/members/developermember_list.html",
+   "djangoproject/templates/members/individualmember_list.html",
+   "members/admin.py",
+   "members/migrations/0004_individual_members.py",
+   "members/models.py",
+   "members/test_models.py",
+   "members/test_views.py",
+   "members/urls.py",
+   "members/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "members/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "members/test_models.py"
+   },
+   {
+    "layer": "template",
+    "path": "djangoproject/templates/members/developermember_list.html"
+   }
+  ]
+ },
+ {
+  "id": "C065",
+  "repository": "simplecto__django-reference-implementation",
+  "sha": "ba1874028d88d2db07f98577e9a8d2db805aca04",
+  "url": "https://github.com/simplecto/django-reference-implementation/commit/ba1874028d88d2db07f98577e9a8d2db805aca04",
+  "drawn_for": "test",
+  "message": "refactor: extract 2FA middleware to standalone require2fa Django app",
+  "migrations": [
+   "src/require2fa/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "TwoFactorConfig"
+  ],
+  "model_files": [
+   "src/require2fa/models.py"
+  ],
+  "all_files": [
+   "src/config/settings.py",
+   "src/myapp/middleware.py",
+   "src/myapp/migrations/0009_remove_required_2fa_field.py",
+   "src/myapp/models/__init__.py",
+   "src/myapp/tests/test_2fa_middleware.py",
+   "src/require2fa/__init__.py",
+   "src/require2fa/admin.py",
+   "src/require2fa/apps.py",
+   "src/require2fa/middleware.py",
+   "src/require2fa/migrations/0001_initial.py",
+   "src/require2fa/migrations/0002_copy_2fa_setting.py",
+   "src/require2fa/migrations/__init__.py",
+   "src/require2fa/models.py",
+   "src/require2fa/tests/__init__.py",
+   "src/require2fa/tests/test_middleware.py",
+   "src/require2fa/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "src/require2fa/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "src/myapp/tests/test_2fa_middleware.py"
+   }
+  ]
+ },
+ {
+  "id": "C066",
+  "repository": "PragmaticMates__django-invoicing",
+  "sha": "e4089a49b2fe9bc00c9d588dfe9f1bcbf029243d",
+  "url": "https://github.com/PragmaticMates/django-invoicing/commit/e4089a49b2fe9bc00c9d588dfe9f1bcbf029243d",
+  "drawn_for": "template",
+  "message": "discount field moved from invoice to invoice item",
+  "migrations": [
+   "invoicing/migrations/0002_auto_20170123_1806.py",
+   "invoicing/migrations/0003_auto_20170123_1810.py"
+  ],
+  "targets_schema": [
+   "discount",
+   "invoice",
+   "item"
+  ],
+  "model_files": [
+   "invoicing/models.py"
+  ],
+  "all_files": [
+   "invoicing/admin.py",
+   "invoicing/migrations/0002_auto_20170123_1806.py",
+   "invoicing/migrations/0003_auto_20170123_1810.py",
+   "invoicing/models.py",
+   "invoicing/templates/invoicing/formatters/html.html"
+  ],
+  "label_files": [
+   {
+    "layer": "template",
+    "path": "invoicing/templates/invoicing/formatters/html.html"
+   }
+  ]
+ },
+ {
+  "id": "C067",
+  "repository": "ellmetha__django-machina",
+  "sha": "ea3b0fe0fd46b2b4ac8fdced2749ceccc5550c58",
+  "url": "https://github.com/ellmetha/django-machina/commit/ea3b0fe0fd46b2b4ac8fdced2749ceccc5550c58",
+  "drawn_for": "view",
+  "message": "Add first post / last post foreign keys to the Topic model",
+  "migrations": [
+   "machina/apps/forum_conversation/migrations/0007_auto_20160903_0450.py",
+   "machina/apps/forum_conversation/migrations/0008_auto_20160903_0512.py",
+   "tests/_testsite/apps/forum_conversation/migrations/0007_auto_20160903_0450.py",
+   "tests/_testsite/apps/forum_conversation/migrations/0008_auto_20160903_0512.py"
+  ],
+  "targets_schema": [
+   "first_post",
+   "last_post",
+   "topic"
+  ],
+  "model_files": [
+   "machina/apps/forum_conversation/abstract_models.py"
+  ],
+  "all_files": [
+   "docs/release_notes/v0.4.rst",
+   "machina/apps/forum/views.py",
+   "machina/apps/forum_conversation/abstract_models.py",
+   "machina/apps/forum_conversation/migrations/0007_auto_20160903_0450.py",
+   "machina/apps/forum_conversation/migrations/0008_auto_20160903_0512.py",
+   "tests/_testsite/apps/forum_conversation/migrations/0007_auto_20160903_0450.py",
+   "tests/_testsite/apps/forum_conversation/migrations/0007_topic_dummy.py",
+   "tests/_testsite/apps/forum_conversation/migrations/0008_auto_20160903_0512.py",
+   "tests/_testsite/apps/forum_conversation/migrations/0009_topic_dummy.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "machina/apps/forum/views.py"
+   }
+  ]
+ },
+ {
+  "id": "C068",
+  "repository": "django-getpaid__django-getpaid",
+  "sha": "bb434c2b13041d52d1eef171e32a2f673bd0e704",
+  "url": "https://github.com/django-getpaid/django-getpaid/commit/bb434c2b13041d52d1eef171e32a2f673bd0e704",
+  "drawn_for": "test",
+  "message": "feat(django): update example app, fix types, add unique payment migration, update version",
+  "migrations": [
+   "getpaid/migrations/0007_unique_non_failed_payment_per_order.py"
+  ],
+  "targets_schema": [
+   "payment"
+  ],
+  "model_files": [
+   "example/orders/models.py"
+  ],
+  "all_files": [
+   "example/orders/forms.py",
+   "example/orders/models.py",
+   "example/orders/templates/home.html",
+   "getpaid/__init__.py",
+   "getpaid/abstracts.py",
+   "getpaid/backends/dummy/processor.py",
+   "getpaid/migrations/0007_unique_non_failed_payment_per_order.py",
+   "getpaid/types.py",
+   "tests/test_abstracts.py",
+   "tests/test_forms.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "tests/test_abstracts.py"
+   },
+   {
+    "layer": "template",
+    "path": "example/orders/templates/home.html"
+   }
+  ]
+ },
+ {
+  "id": "C069",
+  "repository": "fabiocaccamo__django-admin-interface",
+  "sha": "2301eedc8bdc011edc5270c519e5e6c915cdc3f4",
+  "url": "https://github.com/fabiocaccamo/django-admin-interface/commit/2301eedc8bdc011edc5270c519e5e6c915cdc3f4",
+  "drawn_for": "template",
+  "message": "Added possibility to hide recent actions",
+  "migrations": [
+   "admin_interface/migrations/0005_add_recent_actions_visible.py"
+  ],
+  "targets_schema": [
+   "recent_actions_visible",
+   "theme"
+  ],
+  "model_files": [
+   "admin_interface/models.py"
+  ],
+  "all_files": [
+   "admin_interface/admin.py",
+   "admin_interface/migrations/0005_add_recent_actions_visible.py",
+   "admin_interface/models.py",
+   "admin_interface/templates/admin/base_site.html",
+   "admin_interface/templates/admin_interface/css/recent-actions.css"
+  ],
+  "label_files": [
+   {
+    "layer": "template",
+    "path": "admin_interface/templates/admin/base_site.html"
+   }
+  ]
+ },
+ {
+  "id": "C070",
+  "repository": "mwinamijr__django-scms",
+  "sha": "e3d9f9608732c6c57bf4eea39667180c9f519b2d",
+  "url": "https://github.com/mwinamijr/django-scms/commit/e3d9f9608732c6c57bf4eea39667180c9f519b2d",
+  "drawn_for": "view",
+  "message": "created views and urls for timetable",
+  "migrations": [
+   "academic/migrations/0003_allocatedsubject_delete_subjectallocation.py",
+   "schedule/migrations/0001_initial.py"
+  ],
+  "targets_schema": [
+   "AllocatedSubject",
+   "Period",
+   "SubjectAllocation"
+  ],
+  "model_files": [
+   "academic/models.py"
+  ],
+  "all_files": [
+   "academic/admin.py",
+   "academic/migrations/0003_allocatedsubject_delete_subjectallocation.py",
+   "academic/models.py",
+   "academic/serializers.py",
+   "api/schedule/urls.py",
+   "schedule/migrations/0001_initial.py",
+   "schedule/views.py",
+   "school/urls.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "schedule/views.py"
+   }
+  ]
+ },
+ {
+  "id": "C071",
+  "repository": "matijakolaric-com__django-music-publisher",
+  "sha": "945fc217d37de1b7ab7189f3910cac73204a8784",
+  "url": "https://github.com/matijakolaric-com/django-music-publisher/commit/945fc217d37de1b7ab7189f3910cac73204a8784",
+  "drawn_for": "test",
+  "message": "made writer capacity required, migration with new society codes",
+  "migrations": [
+   "music_publisher/migrations/0012_alter_cwrexport_nwr_rev_and_more.py"
+  ],
+  "targets_schema": [
+   "cwrexport",
+   "mr_society",
+   "nwr_rev",
+   "pr_society",
+   "society_code",
+   "sr_society",
+   "workacknowledgement",
+   "writer"
+  ],
+  "model_files": [
+   "music_publisher/models.py"
+  ],
+  "all_files": [
+   "music_publisher/forms.py",
+   "music_publisher/migrations/0012_alter_cwrexport_nwr_rev_and_more.py",
+   "music_publisher/models.py",
+   "music_publisher/tests/tests.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "music_publisher/tests/tests.py"
+   }
+  ]
+ },
+ {
+  "id": "C072",
+  "repository": "DjangoGirls__djangogirls",
+  "sha": "222175b39717173cc40dc878665a57baf33408e3",
+  "url": "https://github.com/DjangoGirls/djangogirls/commit/222175b39717173cc40dc878665a57baf33408e3",
+  "drawn_for": "template",
+  "message": "Display global partners from database",
+  "migrations": [
+   "globalpartners/migrations/0002_alter_globalpartner_sponsor_level_annual.py"
+  ],
+  "targets_schema": [
+   "globalpartner",
+   "sponsor_level_annual"
+  ],
+  "model_files": [
+   "globalpartners/models.py"
+  ],
+  "all_files": [
+   "core/context_processors.py",
+   "globalpartners/migrations/0002_alter_globalpartner_sponsor_level_annual.py",
+   "globalpartners/models.py",
+   "templates/event/global_sponsors.html",
+   "templates/includes/_main_sponsors.html",
+   "tests/core/conftest.py",
+   "tests/core/test_views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "tests/core/conftest.py"
+   },
+   {
+    "layer": "template",
+    "path": "templates/includes/_main_sponsors.html"
+   }
+  ]
+ },
+ {
+  "id": "C073",
+  "repository": "apache__airavata-django-portal",
+  "sha": "26e2f053c38d616db4ad2bba7a04b9828d6b1dc8",
+  "url": "https://github.com/apache/airavata-django-portal/commit/26e2f053c38d616db4ad2bba7a04b9828d6b1dc8",
+  "drawn_for": "view",
+  "message": "AIRAVATA-3468 Store IDP userinfo",
+  "migrations": [
+   "django_airavata/apps/auth/migrations/0009_auto_20210625_1725.py"
+  ],
+  "targets_schema": [
+   "IDPUserInfo",
+   "created_date",
+   "updated_date",
+   "userinfo"
+  ],
+  "model_files": [
+   "django_airavata/apps/auth/models.py"
+  ],
+  "all_files": [
+   "django_airavata/apps/auth/backends.py",
+   "django_airavata/apps/auth/migrations/0009_auto_20210625_1725.py",
+   "django_airavata/apps/auth/models.py",
+   "django_airavata/apps/auth/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "django_airavata/apps/auth/views.py"
+   }
+  ]
+ },
+ {
+  "id": "C074",
+  "repository": "kiwitcms__Kiwi",
+  "sha": "9e33378fdddef3854cdb8d8c9a67ebd5ae260087",
+  "url": "https://github.com/kiwitcms/Kiwi/commit/9e33378fdddef3854cdb8d8c9a67ebd5ae260087",
+  "drawn_for": "test",
+  "message": "Rename TestCaseRun to TestExecution",
+  "migrations": [
+   "tcms/testruns/migrations/0006_rename_test_case_run_to_test_execution.py"
+  ],
+  "targets_schema": [
+   "HistoricalTestExecution",
+   "TestExecution",
+   "TestExecutionStatus",
+   "historicaltestexecution"
+  ],
+  "model_files": [
+   "tcms/core/contrib/linkreference/models.py",
+   "tcms/testcases/models.py",
+   "tcms/testruns/models.py"
+  ],
+  "all_files": [
+   "tcms/core/ajax.py",
+   "tcms/core/contrib/linkreference/models.py",
+   "tcms/core/contrib/linkreference/tests.py",
+   "tcms/core/contrib/linkreference/views.py",
+   "tcms/core/tests/test_views.py",
+   "tcms/templates/case/get_details_case_run.html",
+   "tcms/templates/run/get.html",
+   "tcms/templates/run/get_case_runs.html",
+   "tcms/testcases/models.py",
+   "tcms/testcases/tests/test_views.py",
+   "tcms/testcases/views.py",
+   "tcms/testruns/data.py",
+   "tcms/testruns/forms.py",
+   "tcms/testruns/migrations/0006_rename_test_case_run_to_test_execution.py",
+   "tcms/testruns/models.py",
+   "tcms/testruns/tests/test_data.py",
+   "tcms/testruns/tests/test_update_caserun_status_view.py",
+   "tcms/testruns/tests/test_views.py",
+   "tcms/testruns/views.py",
+   "tcms/tests/__init__.py",
+   "tcms/tests/factories.py",
+   "tcms/xmlrpc/api/bug.py",
+   "tcms/xmlrpc/api/testcaserun.py",
+   "tcms/xmlrpc/api/testcaserunstatus.py",
+   "tcms/xmlrpc/api/testrun.py",
+   "tcms/xmlrpc/tests/test_testcaserun.py",
+   "tcms/xmlrpc/tests/test_testrun.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "tcms/testruns/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "tcms/core/contrib/linkreference/tests.py"
+   },
+   {
+    "layer": "template",
+    "path": "tcms/templates/run/get.html"
+   }
+  ]
+ },
+ {
+  "id": "C075",
+  "repository": "delitamakanda__elearning",
+  "sha": "7827bb8cdd21f5215d13bf2ee262076669b32a8b",
+  "url": "https://github.com/delitamakanda/elearning/commit/7827bb8cdd21f5215d13bf2ee262076669b32a8b",
+  "drawn_for": "template",
+  "message": "add form contact",
+  "migrations": [
+   "students/migrations/0003_auto_20190720_1413.py",
+   "students/migrations/0004_auto_20190720_1417.py"
+  ],
+  "targets_schema": [
+   "Comment",
+   "Post",
+   "author",
+   "comment",
+   "post",
+   "tags"
+  ],
+  "model_files": [
+   "agenda/models.py"
+  ],
+  "all_files": [
+   "agenda/admin.py",
+   "agenda/forms.py",
+   "agenda/migrations/0010_auto_20190720_1417.py",
+   "agenda/models.py",
+   "agenda/templates/calendar/index.html",
+   "courses/templates/base.html",
+   "myelearning/settings.py",
+   "requirements-dev.txt",
+   "requirements.txt",
+   "students/forms.py",
+   "students/migrations/0003_auto_20190720_1413.py",
+   "students/migrations/0004_auto_20190720_1417.py",
+   "students/templates/students/contact/contact_form.html",
+   "students/templates/students/contact/contact_template.txt",
+   "students/urls.py",
+   "students/views/classroom.py",
+   "vuejs/src/components/CalendarEvent.vue",
+   "vuejs/webpack-stats.json"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "students/views/classroom.py"
+   },
+   {
+    "layer": "template",
+    "path": "students/templates/students/contact/contact_template.txt"
+   }
+  ]
+ },
+ {
+  "id": "C076",
+  "repository": "silverapp__silver",
+  "sha": "030b04db060f217b881c98d7bcb72e57686ca86b",
+  "url": "https://github.com/silverapp/silver/commit/030b04db060f217b881c98d7bcb72e57686ca86b",
+  "drawn_for": "view",
+  "message": "Reduce query numbers (#576)",
+  "migrations": [
+   "silver/migrations/0044_auto_20171115_1809.py"
+  ],
+  "targets_schema": [
+   "billinglog",
+   "subscription"
+  ],
+  "model_files": [
+   "silver/models/plans.py",
+   "silver/models/subscriptions.py"
+  ],
+  "all_files": [
+   "CHANGELOG.md",
+   "setup.py",
+   "silver/admin.py",
+   "silver/api/serializers/common.py",
+   "silver/api/serializers/payment_methods_serializers.py",
+   "silver/api/serializers/subscriptions_serializers.py",
+   "silver/api/views/plan_views.py",
+   "silver/migrations/0044_auto_20171115_1809.py",
+   "silver/models/plans.py",
+   "silver/models/subscriptions.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "silver/api/views/plan_views.py"
+   }
+  ]
+ },
+ {
+  "id": "C077",
+  "repository": "python-social-auth__social-app-django",
+  "sha": "dc180d0fd42665a91466ec31c778139e53892a9f",
+  "url": "https://github.com/python-social-auth/social-app-django/commit/dc180d0fd42665a91466ec31c778139e53892a9f",
+  "drawn_for": "test",
+  "message": "fix(migrations): repair historical Twitch OIDC identifier keys",
+  "migrations": [
+   "social_django/migrations/0021_repair_twitch_id_keys.py"
+  ],
+  "targets_schema": [],
+  "model_files": [],
+  "all_files": [
+   "CHANGELOG.md",
+   "social_django/migrations/0021_repair_twitch_id_keys.py",
+   "tests/test_migrations.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "tests/test_migrations.py"
+   }
+  ]
+ },
+ {
+  "id": "C078",
+  "repository": "explorerhq__sql-explorer",
+  "sha": "64170743b46d310684982dfe745d65643c08e844",
+  "url": "https://github.com/explorerhq/sql-explorer/commit/64170743b46d310684982dfe745d65643c08e844",
+  "drawn_for": "template",
+  "message": "5.0.2 - Addresses #633 + some styling (#634)",
+  "migrations": [
+   "explorer/migrations/0019_alter_databaseconnection_engine.py"
+  ],
+  "targets_schema": [
+   "databaseconnection",
+   "engine"
+  ],
+  "model_files": [],
+  "all_files": [
+   ".github/workflows/lint.yml",
+   "HISTORY.rst",
+   "explorer/__init__.py",
+   "explorer/migrations/0019_alter_databaseconnection_engine.py",
+   "explorer/src/js/pivot-setup.js",
+   "explorer/src/scss/assistant.scss",
+   "explorer/src/scss/variables.scss",
+   "explorer/templates/explorer/assistant.html",
+   "explorer/templates/explorer/preview_pane.html"
+  ],
+  "label_files": [
+   {
+    "layer": "template",
+    "path": "explorer/templates/explorer/preview_pane.html"
+   }
+  ]
+ },
+ {
+  "id": "C079",
+  "repository": "DataTalksClub__course-management-platform",
+  "sha": "f643cd14c197888e24ce74b04bf05b57699c66f7",
+  "url": "https://github.com/DataTalksClub/course-management-platform/commit/f643cd14c197888e24ce74b04bf05b57699c66f7",
+  "drawn_for": "view",
+  "message": "Make CMP-Relay integration survive Relay outages",
+  "migrations": [
+   "data/migrations/0006_datamaileroutboxevent_longer_retries.py"
+  ],
+  "targets_schema": [
+   "datamaileroutboxevent",
+   "max_attempts"
+  ],
+  "model_files": [
+   "data/models.py"
+  ],
+  "all_files": [
+   "accounts/tests_email_preferences.py",
+   "accounts/views/email_preferences.py",
+   "course_management/datamailer/preferences.py",
+   "course_management/datamailer_outbox_retry.py",
+   "course_management/datamailer_outbox_senders.py",
+   "courses/static/settings_toggles.js",
+   "courses/tests/test_datamailer_outbox.py",
+   "courses/tests/test_datamailer_outbox_preferences.py",
+   "courses/tests/test_datamailer_preferences.py",
+   "data/migrations/0006_datamaileroutboxevent_longer_retries.py",
+   "data/models.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "accounts/views/email_preferences.py"
+   },
+   {
+    "layer": "test",
+    "path": "accounts/tests_email_preferences.py"
+   }
+  ]
+ },
+ {
+  "id": "C080",
+  "repository": "kobotoolbox__kobocat",
+  "sha": "9aa04241e7f0f703904c8bc9bae8f5d143377c7a",
+  "url": "https://github.com/kobotoolbox/kobocat/commit/9aa04241e7f0f703904c8bc9bae8f5d143377c7a",
+  "drawn_for": "test",
+  "message": "Fix double subtract of soft deleted attachments",
+  "migrations": [
+   "onadata/apps/logger/migrations/0033_add_deleted_at_field_to_attachment.py"
+  ],
+  "targets_schema": [
+   "attachment",
+   "deleted_at"
+  ],
+  "model_files": [
+   "onadata/apps/logger/models/attachment.py"
+  ],
+  "all_files": [
+   "onadata/apps/api/tests/viewsets/test_attachment_viewset.py",
+   "onadata/apps/logger/management/commands/soft_delete_orphan_attachments.py",
+   "onadata/apps/logger/migrations/0033_add_deleted_at_field_to_attachment.py",
+   "onadata/apps/logger/migrations/0033_add_replaced_at_field_to_attachment.py",
+   "onadata/apps/logger/models/attachment.py",
+   "onadata/apps/logger/signals.py",
+   "onadata/apps/logger/xform_instance_parser.py",
+   "onadata/apps/viewer/views.py",
+   "onadata/libs/utils/logger_tools.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "onadata/apps/viewer/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "onadata/apps/api/tests/viewsets/test_attachment_viewset.py"
+   }
+  ]
+ },
+ {
+  "id": "C081",
+  "repository": "thiagopena__djangoSIGE",
+  "sha": "ada80b1b4c3b1c7ec76246bd5d83251447cc5721",
+  "url": "https://github.com/thiagopena/djangoSIGE/commit/ada80b1b4c3b1c7ec76246bd5d83251447cc5721",
+  "drawn_for": "template",
+  "message": "Adicionando testes fiscal, pequenas modificacoes",
+  "migrations": [
+   "djangosige/apps/fiscal/migrations/0003_auto_20170915_0904.py"
+  ],
+  "targets_schema": [
+   "ind_pres",
+   "notafiscal"
+  ],
+  "model_files": [
+   "djangosige/apps/fiscal/models/nota_fiscal.py"
+  ],
+  "all_files": [
+   "djangosige/apps/fiscal/migrations/0003_auto_20170915_0904.py",
+   "djangosige/apps/fiscal/models/nota_fiscal.py",
+   "djangosige/apps/fiscal/views/processador_nf.py",
+   "djangosige/templates/fiscal/nota_fiscal/nota_fiscal_form.html",
+   "djangosige/tests/fiscal/__init__.py",
+   "djangosige/tests/fiscal/test_views.py",
+   "djangosige/tests/fixtures/test_db_backup.json",
+   "djangosige/tests/test_case.py",
+   "djangosige/tests/test_settings.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "djangosige/apps/fiscal/views/processador_nf.py"
+   },
+   {
+    "layer": "test",
+    "path": "djangosige/tests/test_settings.py"
+   },
+   {
+    "layer": "template",
+    "path": "djangosige/templates/fiscal/nota_fiscal/nota_fiscal_form.html"
+   }
+  ]
+ },
+ {
+  "id": "C082",
+  "repository": "mpkasp__django-bom",
+  "sha": "083a9be3c3a93a952bbb4708ad39d09c5feefeac",
+  "url": "https://github.com/mpkasp/django-bom/commit/083a9be3c3a93a952bbb4708ad39d09c5feefeac",
+  "drawn_for": "view",
+  "message": "refactor and rename sourcing integration",
+  "migrations": [
+   "bom/migrations/0056_rename_sourcing_fields.py"
+  ],
+  "targets_schema": [
+   "manufacturerpart",
+   "partclass",
+   "sourcing_disable",
+   "sourcing_enabled"
+  ],
+  "model_files": [
+   "bom/models.py"
+  ],
+  "all_files": [
+   "bom/csv_headers.py",
+   "bom/forms.py",
+   "bom/migrations/0056_rename_sourcing_fields.py",
+   "bom/models.py",
+   "bom/part_bom.py",
+   "bom/templates/bom/bom-action-table.html",
+   "bom/templates/bom/edit-manufacturer-part.html",
+   "bom/templates/bom/settings.html",
+   "bom/third_party_apis/base_api.py",
+   "bom/third_party_apis/mouser.py",
+   "bom/third_party_apis/sourcing/__init__.py",
+   "bom/third_party_apis/sourcing/base.py",
+   "bom/third_party_apis/sourcing/mouser.py",
+   "bom/third_party_apis/test_apis.py",
+   "bom/views/json_views.py",
+   "bom/views/views.py",
+   "pyproject.toml"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "bom/views/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "bom/third_party_apis/test_apis.py"
+   },
+   {
+    "layer": "template",
+    "path": "bom/templates/bom/settings.html"
+   }
+  ]
+ },
+ {
+  "id": "C083",
+  "repository": "CTPUG__wafer",
+  "sha": "28de809fbaf570257c8a0b67c9b0fd52f2a337ad",
+  "url": "https://github.com/CTPUG/wafer/commit/28de809fbaf570257c8a0b67c9b0fd52f2a337ad",
+  "drawn_for": "test",
+  "message": "TalkType: add submission deadline and accept late submissions",
+  "migrations": [
+   "wafer/talks/migrations/0018_talk_type_submission_details.py"
+  ],
+  "targets_schema": [
+   "accept_late_submissions",
+   "submission_deadline",
+   "talktype"
+  ],
+  "model_files": [
+   "wafer/talks/models.py"
+  ],
+  "all_files": [
+   "wafer/talks/admin.py",
+   "wafer/talks/forms.py",
+   "wafer/talks/migrations/0018_talk_type_submission_details.py",
+   "wafer/talks/models.py",
+   "wafer/talks/tests/test_talk_type.py",
+   "wafer/talks/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "wafer/talks/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "wafer/talks/tests/test_talk_type.py"
+   }
+  ]
+ },
+ {
+  "id": "C084",
+  "repository": "SEED-platform__seed",
+  "sha": "0753827c433e3ea9a04f3dd42c4e8cbec8c59b32",
+  "url": "https://github.com/SEED-platform/seed/commit/0753827c433e3ea9a04f3dd42c4e8cbec8c59b32",
+  "drawn_for": "template",
+  "message": "Add ability to retrieve all Audit Template submissions (#4750)",
+  "migrations": [
+   "seed/lib/superperms/orgs/migrations/0038_alter_organization_audit_template_status_type.py"
+  ],
+  "targets_schema": [
+   "audit_template_status_type",
+   "audit_template_status_types",
+   "organization"
+  ],
+  "model_files": [
+   "seed/lib/superperms/orgs/models.py"
+  ],
+  "all_files": [
+   "locale/en_US/LC_MESSAGES/django.mo",
+   "locale/en_US/LC_MESSAGES/django.po",
+   "locale/fr_CA/LC_MESSAGES/django.mo",
+   "locale/fr_CA/LC_MESSAGES/django.po",
+   "seed/audit_template/audit_template.py",
+   "seed/lib/superperms/orgs/migrations/0038_alter_organization_audit_template_status_type.py",
+   "seed/lib/superperms/orgs/models.py",
+   "seed/static/seed/js/controllers/organization_settings_controller.js",
+   "seed/static/seed/locales/en_US.json",
+   "seed/static/seed/locales/fr_CA.json",
+   "seed/static/seed/partials/organization_settings.html",
+   "seed/static/seed/scss/style.scss",
+   "seed/tests/test_account_views.py",
+   "seed/tests/test_audit_template.py",
+   "seed/views/v3/organizations.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "seed/views/v3/organizations.py"
+   },
+   {
+    "layer": "test",
+    "path": "seed/tests/test_audit_template.py"
+   },
+   {
+    "layer": "template",
+    "path": "seed/static/seed/partials/organization_settings.html"
+   }
+  ]
+ },
+ {
+  "id": "C085",
+  "repository": "Ehco1996__django-sspanel",
+  "sha": "760ac47fd294f7489f628ea5c4f4b871b9a33836",
+  "url": "https://github.com/Ehco1996/django-sspanel/commit/760ac47fd294f7489f628ea5c4f4b871b9a33836",
+  "drawn_for": "view",
+  "message": "feature:  add UserSubLog",
+  "migrations": [
+   "apps/proxy/migrations/0002_auto_20201122_0831.py",
+   "apps/sspanel/migrations/0007_auto_20201122_0831.py"
+  ],
+  "targets_schema": [
+   "UserSubLog",
+   "announcement",
+   "donate",
+   "emailsendlog",
+   "goods",
+   "invitecode",
+   "moneycode",
+   "proxynode",
+   "purchasehistory",
+   "rebaterecord",
+   "sequence",
+   "ticket",
+   "user",
+   "usercheckinlog",
+   "userorder",
+   "userreflog"
+  ],
+  "model_files": [
+   "apps/sspanel/models.py"
+  ],
+  "all_files": [
+   "apps/api/views.py",
+   "apps/proxy/migrations/0002_auto_20201122_0831.py",
+   "apps/sspanel/admin.py",
+   "apps/sspanel/migrations/0007_auto_20201122_0831.py",
+   "apps/sspanel/models.py",
+   "apps/sub.py",
+   "apps/utils.py",
+   "configs/default/sites.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "apps/api/views.py"
+   }
+  ]
+ },
+ {
+  "id": "C086",
+  "repository": "django-cms__django-cms",
+  "sha": "8d50660e7bcf8e480b32f36b4fb409c09f8b3fcd",
+  "url": "https://github.com/django-cms/django-cms/commit/8d50660e7bcf8e480b32f36b4fb409c09f8b3fcd",
+  "drawn_for": "test",
+  "message": "fix: Slug uniqueness not checked when moving page (#8185)",
+  "migrations": [
+   "cms/migrations/0041_alter_pageurl_unique_together_pageurl_site_and_more.py"
+  ],
+  "targets_schema": [
+   "pageurl"
+  ],
+  "model_files": [
+   "cms/models/pagemodel.py"
+  ],
+  "all_files": [
+   ".github/workflows/test.yml",
+   "cms/admin/forms.py",
+   "cms/admin/pageadmin.py",
+   "cms/api.py",
+   "cms/forms/validators.py",
+   "cms/migrations/0041_alter_pageurl_unique_together_pageurl_site_and_more.py",
+   "cms/models/pagemodel.py",
+   "cms/tests/test_forms.py",
+   "cms/tests/test_page.py",
+   "cms/tests/test_templatetags.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "cms/tests/test_page.py"
+   }
+  ]
+ },
+ {
+  "id": "C087",
+  "repository": "milesmcc__shynet",
+  "sha": "a766c1eaa261abf0c2e203cf455d798348035446",
+  "url": "https://github.com/milesmcc/shynet/commit/a766c1eaa261abf0c2e203cf455d798348035446",
+  "drawn_for": "template",
+  "message": "Add ip address exclusion support (closes #22)",
+  "migrations": [
+   "shynet/core/migrations/0005_service_ignored_ips.py"
+  ],
+  "targets_schema": [
+   "ignored_ips",
+   "service"
+  ],
+  "model_files": [
+   "shynet/core/models.py"
+  ],
+  "all_files": [
+   "Pipfile",
+   "Pipfile.lock",
+   "shynet/analytics/migrations/0003_auto_20200502_1227.py",
+   "shynet/analytics/tasks.py",
+   "shynet/analytics/views/ingress.py",
+   "shynet/core/management/commands/startup_checks.py",
+   "shynet/core/migrations/0004_service_collect_ips.py",
+   "shynet/core/migrations/0005_service_ignored_ips.py",
+   "shynet/core/models.py",
+   "shynet/dashboard/forms.py",
+   "shynet/dashboard/templates/dashboard/includes/service_form.html",
+   "shynet/dashboard/templatetags/helpers.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "shynet/analytics/views/ingress.py"
+   },
+   {
+    "layer": "template",
+    "path": "shynet/dashboard/templates/dashboard/includes/service_form.html"
+   }
+  ]
+ },
+ {
+  "id": "C088",
+  "repository": "bookwyrm-social__bookwyrm",
+  "sha": "40fff02eec549fffe17b3073ff3cfe194f9abdd7",
+  "url": "https://github.com/bookwyrm-social/bookwyrm/commit/40fff02eec549fffe17b3073ff3cfe194f9abdd7",
+  "drawn_for": "view",
+  "message": "Approve or delete import guesses",
+  "migrations": [
+   "bookwyrm/migrations/0114_importjob_source.py"
+  ],
+  "targets_schema": [
+   "importjob",
+   "source"
+  ],
+  "model_files": [
+   "bookwyrm/models/import_job.py"
+  ],
+  "all_files": [
+   "bookwyrm/importers/importer.py",
+   "bookwyrm/migrations/0114_importjob_source.py",
+   "bookwyrm/models/import_job.py",
+   "bookwyrm/templates/import/import_status.html",
+   "bookwyrm/templates/import/manual_review.html",
+   "bookwyrm/urls.py",
+   "bookwyrm/views/__init__.py",
+   "bookwyrm/views/imports/manually_review.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "bookwyrm/views/imports/manually_review.py"
+   },
+   {
+    "layer": "template",
+    "path": "bookwyrm/templates/import/manual_review.html"
+   }
+  ]
+ },
+ {
+  "id": "C089",
+  "repository": "citusdata__django-multitenant",
+  "sha": "13768659b239c4c9d763a6ed44872346322232b8",
+  "url": "https://github.com/citusdata/django-multitenant/commit/13768659b239c4c9d763a6ed44872346322232b8",
+  "drawn_for": "test",
+  "message": "fix queryset when using custom class",
+  "migrations": [
+   "django_multitenant/tests/migrations/0008_auto_20190412_0831.py",
+   "django_multitenant/tests/migrations/0009_auto_20190412_0839.py"
+  ],
+  "targets_schema": [
+   "opened",
+   "somerelatedmodel",
+   "task"
+  ],
+  "model_files": [],
+  "all_files": [
+   "django_multitenant/mixins.py",
+   "django_multitenant/tests/migrations/0008_auto_20190412_0831.py",
+   "django_multitenant/tests/migrations/0009_auto_20190412_0839.py",
+   "django_multitenant/tests/models.py",
+   "django_multitenant/tests/test_models.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "django_multitenant/tests/models.py"
+   }
+  ]
+ },
+ {
+  "id": "C090",
+  "repository": "AmbitionEng__django-pghistory",
+  "sha": "43645ea8dcb9f920d73168def179c77f8acadf93",
+  "url": "https://github.com/AmbitionEng/django-pghistory/commit/43645ea8dcb9f920d73168def179c77f8acadf93",
+  "drawn_for": "template",
+  "message": "Rename \"tracking\" module to \"runtime\" module.",
+  "migrations": [
+   "pghistory/tests/migrations/0003_customeventwithcontext_denormcontext_and_more.py",
+   "pghistory/tests/migrations/0004_auto_20221010_2039.py"
+  ],
+  "targets_schema": [
+   "CustomEventProxy",
+   "CustomEventWithContext",
+   "CustomEvents",
+   "DenormContext",
+   "DenormContextEvent",
+   "DenormContextEventNoId",
+   "SnapshotImageField",
+   "SnapshotImageFieldEvent",
+   "customeventwithcontext",
+   "denormcontext",
+   "denormcontextevent",
+   "denormcontexteventnoid",
+   "fk_field",
+   "pgh_context",
+   "pgh_obj",
+   "snapshotimagefieldevent"
+  ],
+  "model_files": [
+   "pghistory/models.py"
+  ],
+  "all_files": [
+   "docs/admin.rst",
+   "docs/event_models.rst",
+   "docs/settings.rst",
+   "pghistory/__init__.py",
+   "pghistory/admin/core.py",
+   "pghistory/admin/templates/admin/change_form_object_tools.html",
+   "pghistory/admin/templates/admin/change_list_object_tools.html",
+   "pghistory/core.py",
+   "pghistory/migrations/0005_events_middlewareevents.py",
+   "pghistory/models.py",
+   "pghistory/runtime.py",
+   "pghistory/tests/migrations/0003_auto_20220927_2032.py",
+   "pghistory/tests/migrations/0003_customeventwithcontext_denormcontext_and_more.py",
+   "pghistory/tests/migrations/0004_auto_20221004_2346.py",
+   "pghistory/tests/migrations/0004_auto_20221010_2039.py",
+   "pghistory/tests/models.py",
+   "pghistory/tests/test_admin.py",
+   "pghistory/tests/test_core.py",
+   "pghistory/tests/test_middleware.py",
+   "pghistory/tests/test_models.py",
+   "pghistory/trigger.py",
+   "pghistory/utils.py",
+   "poetry.lock",
+   "pyproject.toml",
+   "settings.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "pghistory/tests/test_core.py"
+   },
+   {
+    "layer": "template",
+    "path": "pghistory/admin/templates/admin/change_list_object_tools.html"
+   }
+  ]
+ },
+ {
+  "id": "C091",
+  "repository": "open5e__open5e-api",
+  "sha": "533f406bebecc249138602bcb41d361ec0ec385c",
+  "url": "https://github.com/open5e/open5e-api/commit/533f406bebecc249138602bcb41d361ec0ec385c",
+  "drawn_for": "view",
+  "message": "add condition concept POC",
+  "migrations": [
+   "api_v2/migrations/0042_add_condition_concept.py"
+  ],
+  "targets_schema": [
+   "ConditionConcept"
+  ],
+  "model_files": [
+   "api_v2/models/condition.py"
+  ],
+  "all_files": [
+   "api_v2/admin.py",
+   "api_v2/management/commands/export.py",
+   "api_v2/management/commands/import.py",
+   "api_v2/management/commands/populate_concepts.py",
+   "api_v2/migrations/0042_add_condition_concept.py",
+   "api_v2/models/__init__.py",
+   "api_v2/models/condition.py",
+   "api_v2/serializers/__init__.py",
+   "api_v2/serializers/condition.py",
+   "api_v2/tests/responses/TestObjects.test_wish_example.received.json",
+   "api_v2/urls.py",
+   "api_v2/views/__init__.py",
+   "api_v2/views/condition.py",
+   "data/v2/en-publishing/a5e-ag/Conditions.json"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "api_v2/views/condition.py"
+   },
+   {
+    "layer": "test",
+    "path": "api_v2/tests/responses/TestObjects.test_wish_example.received.json"
+   }
+  ]
+ },
+ {
+  "id": "C092",
+  "repository": "sissbruecker__linkding",
+  "sha": "41f79e35a0a75cc208a371318d7dcf21f285b7ec",
+  "url": "https://github.com/sissbruecker/linkding/commit/41f79e35a0a75cc208a371318d7dcf21f285b7ec",
+  "drawn_for": "test",
+  "message": "Allow saving search preferences (#540)",
+  "migrations": [
+   "bookmarks/migrations/0025_userprofile_search_preferences.py"
+  ],
+  "targets_schema": [
+   "search_preferences",
+   "userprofile"
+  ],
+  "model_files": [
+   "bookmarks/models.py"
+  ],
+  "all_files": [
+   "bookmarks/api/routes.py",
+   "bookmarks/feeds.py",
+   "bookmarks/migrations/0025_userprofile_search_preferences.py",
+   "bookmarks/models.py",
+   "bookmarks/queries.py",
+   "bookmarks/styles/bookmark-page.scss",
+   "bookmarks/styles/spectre.scss",
+   "bookmarks/templates/bookmarks/search.html",
+   "bookmarks/templatetags/bookmarks.py",
+   "bookmarks/tests/helpers.py",
+   "bookmarks/tests/test_bookmark_action_view.py",
+   "bookmarks/tests/test_bookmark_archived_view.py",
+   "bookmarks/tests/test_bookmark_index_view.py",
+   "bookmarks/tests/test_bookmark_search_form.py",
+   "bookmarks/tests/test_bookmark_search_model.py",
+   "bookmarks/tests/test_bookmark_search_tag.py",
+   "bookmarks/tests/test_bookmark_shared_view.py",
+   "bookmarks/tests/test_bookmarks_api.py",
+   "bookmarks/tests/test_queries.py",
+   "bookmarks/tests/test_user_select_tag.py",
+   "bookmarks/views/bookmarks.py",
+   "bookmarks/views/partials/contexts.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "bookmarks/views/bookmarks.py"
+   },
+   {
+    "layer": "test",
+    "path": "bookmarks/tests/test_bookmarks_api.py"
+   },
+   {
+    "layer": "template",
+    "path": "bookmarks/templates/bookmarks/search.html"
+   }
+  ]
+ },
+ {
+  "id": "C093",
+  "repository": "mozilla__addons-server",
+  "sha": "de18ebf5c804b8600620206551a36e494c1939fa",
+  "url": "https://github.com/mozilla/addons-server/commit/de18ebf5c804b8600620206551a36e494c1939fa",
+  "drawn_for": "template",
+  "message": "Add waffle flag for the beta stats (#14542)",
+  "migrations": [
+   "src/olympia/stats/migrations/0002_beta_stats_flag.py"
+  ],
+  "targets_schema": [],
+  "model_files": [],
+  "all_files": [
+   "settings.py",
+   "src/olympia/devhub/templates/devhub/addons/listing/item_actions.html",
+   "src/olympia/devhub/templates/devhub/includes/addons_edit_nav.html",
+   "src/olympia/devhub/tests/test_views.py",
+   "src/olympia/devhub/tests/test_views_edit.py",
+   "src/olympia/lib/settings_base.py",
+   "src/olympia/stats/migrations/0002_beta_stats_flag.py",
+   "src/olympia/stats/templates/stats/stats.html",
+   "src/olympia/stats/tests/test_views.py",
+   "src/olympia/stats/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "src/olympia/stats/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "src/olympia/devhub/tests/test_views_edit.py"
+   },
+   {
+    "layer": "template",
+    "path": "src/olympia/stats/templates/stats/stats.html"
+   }
+  ]
+ },
+ {
+  "id": "C094",
+  "repository": "okfn__website",
+  "sha": "1280f937cddbe4764742e6f38635d8dc1feed25f",
+  "url": "https://github.com/okfn/website/commit/1280f937cddbe4764742e6f38635d8dc1feed25f",
+  "drawn_for": "view",
+  "message": "[#304] Remove unused field from networkgroup (#305)",
+  "migrations": [
+   "foundation/organisation/migrations/0004_remove_fields_from_networkgroup.py"
+  ],
+  "targets_schema": [
+   "gplus_url",
+   "networkgroup",
+   "wiki_url",
+   "youtube_url"
+  ],
+  "model_files": [
+   "foundation/organisation/models.py"
+  ],
+  "all_files": [
+   "foundation/organisation/migrations/0004_remove_fields_from_networkgroup.py",
+   "foundation/organisation/models.py",
+   "foundation/organisation/templates/organisation/networkgroup_detail.html",
+   "foundation/organisation/templates/search/organisation/networkgroup.html",
+   "foundation/organisation/tests/test_cms_plugins.py",
+   "foundation/organisation/tests/test_views.py",
+   "foundation/organisation/views.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "foundation/organisation/views.py"
+   },
+   {
+    "layer": "test",
+    "path": "foundation/organisation/tests/test_cms_plugins.py"
+   },
+   {
+    "layer": "template",
+    "path": "foundation/organisation/templates/search/organisation/networkgroup.html"
+   }
+  ]
+ },
+ {
+  "id": "C095",
+  "repository": "AmbitionEng__django-pgtrigger",
+  "sha": "20d958ec4d8046f55536ee17f7272149d684c026",
+  "url": "https://github.com/AmbitionEng/django-pgtrigger/commit/20d958ec4d8046f55536ee17f7272149d684c026",
+  "drawn_for": "test",
+  "message": "Added \"Referencing\" construct for statement-level triggers.",
+  "migrations": [
+   "pgtrigger/tests/migrations/0003_auto_20200718_0938.py"
+  ],
+  "targets_schema": [
+   "logentry",
+   "new_field",
+   "old_field"
+  ],
+  "model_files": [],
+  "all_files": [
+   "README.rst",
+   "docs/index.rst",
+   "docs/package.rst",
+   "docs/tutorial.rst",
+   "pgtrigger/__init__.py",
+   "pgtrigger/core.py",
+   "pgtrigger/tests/migrations/0002_logentry_tologmodel.py",
+   "pgtrigger/tests/migrations/0003_auto_20200718_0938.py",
+   "pgtrigger/tests/models.py",
+   "pgtrigger/tests/test_core.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "pgtrigger/tests/models.py"
+   }
+  ]
+ },
+ {
+  "id": "C096",
+  "repository": "pennersr__django-allauth",
+  "sha": "7491c8c03660839dec00f883fb58905f3e46b3ed",
+  "url": "https://github.com/pennersr/django-allauth/commit/7491c8c03660839dec00f883fb58905f3e46b3ed",
+  "drawn_for": "template",
+  "message": "chore(accounts): Drop unique email, add unique verified email",
+  "migrations": [
+   "allauth/account/migrations/0004_alter_emailaddress_drop_unique_email.py"
+  ],
+  "targets_schema": [
+   "email",
+   "emailaddress"
+  ],
+  "model_files": [
+   "allauth/account/models.py"
+  ],
+  "all_files": [
+   "allauth/account/auth_backends.py",
+   "allauth/account/forms.py",
+   "allauth/account/migrations/0003_alter_emailaddress_create_unique_verified_email.py",
+   "allauth/account/migrations/0004_alter_emailaddress_drop_unique_email.py",
+   "allauth/account/models.py",
+   "allauth/account/utils.py",
+   "allauth/account/views.py",
+   "allauth/templates/account/email_confirm.html"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "allauth/account/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "allauth/templates/account/email_confirm.html"
+   }
+  ]
+ },
+ {
+  "id": "C097",
+  "repository": "jimmy201602__webterminal",
+  "sha": "7ac2b7f51e993626ee0cb0fd3310ea92699fe10f",
+  "url": "https://github.com/jimmy201602/webterminal/commit/7ac2b7f51e993626ee0cb0fd3310ea92699fe10f",
+  "drawn_for": "view",
+  "message": "add detect webterminal helper detect switch",
+  "migrations": [
+   "common/migrations/0011_settings.py"
+  ],
+  "targets_schema": [
+   "Settings"
+  ],
+  "model_files": [
+   "common/models.py"
+  ],
+  "all_files": [
+   "common/admin.py",
+   "common/context_processors.py",
+   "common/migrations/0011_settings.py",
+   "common/models.py",
+   "common/views.py",
+   "templates/base.html",
+   "webterminal/settings.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "common/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "templates/base.html"
+   }
+  ]
+ },
+ {
+  "id": "C098",
+  "repository": "learningequality__studio",
+  "sha": "9e7c0f7fff6f749bc04b8acb8635f848eaa5823d",
+  "url": "https://github.com/learningequality/studio/commit/9e7c0f7fff6f749bc04b8acb8635f848eaa5823d",
+  "drawn_for": "test",
+  "message": "CommunityLibrarySubmission viewset",
+  "migrations": [
+   "contentcuration/contentcuration/migrations/0155_communitylibrarysubmission_submission_date_created_idx.py"
+  ],
+  "targets_schema": [
+   "communitylibrarysubmission"
+  ],
+  "model_files": [
+   "contentcuration/contentcuration/models.py"
+  ],
+  "all_files": [
+   "contentcuration/contentcuration/migrations/0155_communitylibrarysubmission_submission_date_created_idx.py",
+   "contentcuration/contentcuration/models.py",
+   "contentcuration/contentcuration/tests/viewsets/test_community_library_submission.py",
+   "contentcuration/contentcuration/urls.py",
+   "contentcuration/contentcuration/viewsets/community_library_submission.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "contentcuration/contentcuration/viewsets/community_library_submission.py"
+   },
+   {
+    "layer": "test",
+    "path": "contentcuration/contentcuration/tests/viewsets/test_community_library_submission.py"
+   }
+  ]
+ },
+ {
+  "id": "C099",
+  "repository": "meeb__tubesync",
+  "sha": "b6ed2a1894e138fc5fa1a1e4a9073f9c3a824da1",
+  "url": "https://github.com/meeb/tubesync/commit/b6ed2a1894e138fc5fa1a1e4a9073f9c3a824da1",
+  "drawn_for": "template",
+  "message": "refactor: rename Source.prefer_audio_track to audio_track",
+  "migrations": [
+   "tubesync/sync/migrations/0038_source_audio_track.py"
+  ],
+  "targets_schema": [
+   "audio_track",
+   "source"
+  ],
+  "model_files": [
+   "tubesync/sync/models/source.py"
+  ],
+  "all_files": [
+   "tubesync/sync/forms.py",
+   "tubesync/sync/matching.py",
+   "tubesync/sync/migrations/0038_source_audio_track.py",
+   "tubesync/sync/migrations/0038_source_prefer_audio_track.py",
+   "tubesync/sync/models/source.py",
+   "tubesync/sync/templates/sync/source.html",
+   "tubesync/sync/tests/test_format_matching.py",
+   "tubesync/sync/tests/test_frontend.py"
+  ],
+  "label_files": [
+   {
+    "layer": "test",
+    "path": "tubesync/sync/tests/test_frontend.py"
+   },
+   {
+    "layer": "template",
+    "path": "tubesync/sync/templates/sync/source.html"
+   }
+  ]
+ },
+ {
+  "id": "C100",
+  "repository": "TareqMonwer__Django-School-Management",
+  "sha": "b3b530261dcba205320f7af231f04cfa9ced6665",
+  "url": "https://github.com/TareqMonwer/Django-School-Management/commit/b3b530261dcba205320f7af231f04cfa9ced6665",
+  "drawn_for": "view",
+  "message": "comment publishing on blog article.",
+  "migrations": [
+   "articles/migrations/0016_auto_20210227_1428.py",
+   "articles/migrations/0017_auto_20210227_1506.py",
+   "payments/migrations/0002_auto_20210227_1428.py"
+  ],
+  "targets_schema": [
+   "ProxyComment",
+   "approved_by",
+   "comment",
+   "ssladmissionpaymentverfication",
+   "sslpayment"
+  ],
+  "model_files": [
+   "articles/models.py"
+  ],
+  "all_files": [
+   "articles/admin.py",
+   "articles/forms.py",
+   "articles/migrations/0016_auto_20210227_1428.py",
+   "articles/migrations/0017_auto_20210227_1506.py",
+   "articles/models.py",
+   "articles/templates/articles/detail.html",
+   "articles/views.py",
+   "payments/migrations/0002_auto_20210227_1428.py"
+  ],
+  "label_files": [
+   {
+    "layer": "view",
+    "path": "articles/views.py"
+   },
+   {
+    "layer": "template",
+    "path": "articles/templates/articles/detail.html"
+   }
+  ]
+ }
+]

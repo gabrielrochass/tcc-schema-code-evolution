@@ -64,7 +64,7 @@ class SyntheticRepo(unittest.TestCase):
         first = self.commit("one", **{"app/migrations/0001_a.py": MIGRATION.format(dep="0", field="a")})
         self.git("mv", "app", "newapp")
         self.commit("move")
-        sha, flags = self.origin("newapp/migrations/0001_a.py")
+        sha, flags, _ = self.origin("newapp/migrations/0001_a.py")
         self.assertEqual(sha, first)
         self.assertIn("renamed", flags)
 
@@ -74,9 +74,16 @@ class SyntheticRepo(unittest.TestCase):
         self.git("rm", "-q", path)
         self.commit("delete")
         again = self.commit("again", **{path: MIGRATION.format(dep="0", field="zzz")})
-        sha, flags = self.origin(path)
+        sha, flags, _ = self.origin(path)
         self.assertEqual(sha, again)
         self.assertIn("readded", flags)
+
+    def test_renumbered_migration_is_flagged(self):
+        self.commit("one", **{"app/migrations/0002_a.py": MIGRATION.format(dep="0001", field="a")})
+        (self.repo / "app/migrations/0002_a.py").unlink()
+        self.commit("fix conflict", **{
+            "app/migrations/0003_a.py": MIGRATION.format(dep="0002_b", field="a")})
+        self.assertIn("renumbered", analyze_repo(self.repo)["migrations"][0]["flags"])
 
     def test_root_commit_files_are_counted_and_flagged(self):
         self.commit("import", **{"app/migrations/0001_a.py": MIGRATION.format(dep="0", field="a"),
@@ -127,6 +134,9 @@ class Classifier(unittest.TestCase):
         "templates/mail/body.txt": "template",
         "app/admin.py": "admin",
         "app/urls.py": "url",
+        "doc/tests_draft.py": "test",
+        "doc/views_ballot.py": "view",
+        "examples/demo/app/forms.py": "form",
         "locale/pt_BR/LC_MESSAGES/django.po": "locale",
         "CHANGELOG.md": "other",
     }

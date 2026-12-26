@@ -12,14 +12,14 @@ DJANGO_LAYERS = ("model", "view", "template", "test", "admin", "serializer",
 
 TEST_SEGMENT = re.compile(r"^(tests?|testing|e2e|cypress|__tests__|specs?|.+_tests?|tests?_.+)$")
 TEST_BASENAME = re.compile(
-    r"^(tests?\.py|test_.*\.py|.*_tests?\.py|conftest\.py|.*\.(test|spec)\.[jt]sx?)$")
+    r"^(tests?\.py|tests?_.*\.py|.*_tests?\.py|conftest\.py|.*\.(test|spec)\.[jt]sx?)$")
 PY_LAYERS = [
     ("model", re.compile(r"^(.+_)?models?\.py$"), {"models"}),
-    ("view", re.compile(r"^(.+_)?(views?|viewsets?)\.py$"), {"views", "viewsets"}),
+    ("view", re.compile(r"^(.+_)?(views?|viewsets?)(_.+)?\.py$"), {"views", "viewsets"}),
     ("serializer", re.compile(r"^(.+_)?serializers?\.py$"), {"serializers"}),
     ("form", re.compile(r"^(.+_)?forms?\.py$"), {"forms"}),
-    ("admin", re.compile(r"^(.+_)?admin\.py$"), {"admin"}),
-    ("url", re.compile(r"^(.+_)?urls?\.py$"), {"urls"}),
+    ("admin", re.compile(r"^.*admin\.py$"), {"admin"}),
+    ("url", re.compile(r"^(.+_)?urls?(_.+)?\.py$"), {"urls"}),
 ]
 TEMPLATE_EXT = (".html", ".jinja", ".jinja2", ".j2")
 FRONTEND_EXT = (".js", ".jsx", ".ts", ".tsx", ".vue", ".css", ".scss", ".sass", ".less")

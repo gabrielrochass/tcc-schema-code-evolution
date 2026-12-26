@@ -1430,7 +1430,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_add_manytomany_field/migrations/0001_initial.py",
 "commit_sha": "ca6b6232005dbbc8dbba67d07022daf6814298ea",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -1446,7 +1448,9 @@
 "migration": "0002_b_many_to_many.py",
 "rel_path": "tests/test_project/app_add_manytomany_field/migrations/0002_b_many_to_many.py",
 "commit_sha": "ca6b6232005dbbc8dbba67d07022daf6814298ea",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -1461,7 +1465,9 @@
 "migration": "0001_create_table.py",
 "rel_path": "tests/test_project/app_add_not_null_column/migrations/0001_create_table.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1475,7 +1481,9 @@
 "migration": "0002_add_new_not_null_field.py",
 "rel_path": "tests/test_project/app_add_not_null_column/migrations/0002_add_new_not_null_field.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -1490,7 +1498,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_add_not_null_column_followed_by_db_default/migrations/0001_initial.py",
 "commit_sha": "18a39cb3fca0322a4a3366fb19ac07e6346580fc",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1504,7 +1514,9 @@
 "migration": "0002_a_not_null_field_db_default.py",
 "rel_path": "tests/test_project/app_add_not_null_column_followed_by_db_default/migrations/0002_a_not_null_field_db_default.py",
 "commit_sha": "18a39cb3fca0322a4a3366fb19ac07e6346580fc",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -1519,7 +1531,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_add_not_null_column_followed_by_default/migrations/0001_initial.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1533,7 +1547,9 @@
 "migration": "0002_a_not_null_field.py",
 "rel_path": "tests/test_project/app_add_not_null_column_followed_by_default/migrations/0002_a_not_null_field.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -1548,7 +1564,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_add_not_null_column_with_null_db_default/migrations/0001_initial.py",
 "commit_sha": "28a0686d3b4bf7b4b5e4e326bb59ff824fbf84a7",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1562,7 +1580,9 @@
 "migration": "0002_a_not_null_field_with_null_db_default.py",
 "rel_path": "tests/test_project/app_add_not_null_column_with_null_db_default/migrations/0002_a_not_null_field_with_null_db_default.py",
 "commit_sha": "28a0686d3b4bf7b4b5e4e326bb59ff824fbf84a7",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -1577,7 +1597,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_alter_column/migrations/0001_initial.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1591,7 +1613,9 @@
 "migration": "0002_auto_20190414_1456.py",
 "rel_path": "tests/test_project/app_alter_column/migrations/0002_auto_20190414_1456.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -1606,7 +1630,9 @@
 "migration": "0001_create_table.py",
 "rel_path": "tests/test_project/app_alter_column_drop_not_null/migrations/0001_create_table.py",
 "commit_sha": "5e2c7bbfaf307d3323a5e9abf19c7d1f3f108faf",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1620,7 +1646,9 @@
 "migration": "0002_drop_not_null.py",
 "rel_path": "tests/test_project/app_alter_column_drop_not_null/migrations/0002_drop_not_null.py",
 "commit_sha": "5e2c7bbfaf307d3323a5e9abf19c7d1f3f108faf",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -1635,7 +1663,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_correct/migrations/0001_initial.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1649,7 +1679,9 @@
 "migration": "0002_foo.py",
 "rel_path": "tests/test_project/app_correct/migrations/0002_foo.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -1664,7 +1696,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_create_index_concurrently_exclusive/migrations/0001_initial.py",
 "commit_sha": "b2f755ef3623768eaf3c3a442804464babd7e777",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1678,7 +1712,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_create_index_exclusive/migrations/0001_initial.py",
 "commit_sha": "0c5519d9dcacee4d31df804490903211a6fdba74",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1692,7 +1728,9 @@
 "migration": "0002_user_email.py",
 "rel_path": "tests/test_project/app_create_index_exclusive/migrations/0002_user_email.py",
 "commit_sha": "0c5519d9dcacee4d31df804490903211a6fdba74",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -1707,7 +1745,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_create_table_with_not_null_column/migrations/0001_initial.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1721,7 +1761,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_data_migrations/migrations/0001_initial.py",
 "commit_sha": "691b1b82cba7c225c06903f8da36d3d41d0849bb",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1735,7 +1777,9 @@
 "migration": "0002_missing_reverse.py",
 "rel_path": "tests/test_project/app_data_migrations/migrations/0002_missing_reverse.py",
 "commit_sha": "691b1b82cba7c225c06903f8da36d3d41d0849bb",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -1747,7 +1791,9 @@
 "migration": "0003_incorrect_arguments.py",
 "rel_path": "tests/test_project/app_data_migrations/migrations/0003_incorrect_arguments.py",
 "commit_sha": "691b1b82cba7c225c06903f8da36d3d41d0849bb",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -1759,7 +1805,9 @@
 "migration": "0004_partial_function.py",
 "rel_path": "tests/test_project/app_data_migrations/migrations/0004_partial_function.py",
 "commit_sha": "2d15ea84f927eb30b2dc13ceb8b3868dbfd1e631",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -1771,7 +1819,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_drop_column/migrations/0001_initial.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1785,7 +1835,9 @@
 "migration": "0002_remove_a_field_b.py",
 "rel_path": "tests/test_project/app_drop_column/migrations/0002_remove_a_field_b.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -1800,7 +1852,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_drop_table/migrations/0001_initial.py",
 "commit_sha": "b79f9794ec883e19fc1881e98f91b68638d3ba9f",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1814,7 +1868,9 @@
 "migration": "0002_delete_a.py",
 "rel_path": "tests/test_project/app_drop_table/migrations/0002_delete_a.py",
 "commit_sha": "b79f9794ec883e19fc1881e98f91b68638d3ba9f",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "DeleteModel"
 ],
@@ -1828,7 +1884,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_ignore_migration/migrations/0001_initial.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1842,7 +1900,9 @@
 "migration": "0002_ignore_migration.py",
 "rel_path": "tests/test_project/app_ignore_migration/migrations/0002_ignore_migration.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -1857,7 +1917,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_make_not_null_with_django_default/migrations/0001_initial.py",
 "commit_sha": "f21ff2c27868ab3e7a8144d54792f341e5eade7e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1871,7 +1933,9 @@
 "migration": "0002_make_not_null_with_django_default.py",
 "rel_path": "tests/test_project/app_make_not_null_with_django_default/migrations/0002_make_not_null_with_django_default.py",
 "commit_sha": "f21ff2c27868ab3e7a8144d54792f341e5eade7e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -1886,7 +1950,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_make_not_null_with_lib_default/migrations/0001_initial.py",
 "commit_sha": "f21ff2c27868ab3e7a8144d54792f341e5eade7e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1900,7 +1966,9 @@
 "migration": "0002_make_not_null_with_lib_default.py",
 "rel_path": "tests/test_project/app_make_not_null_with_lib_default/migrations/0002_make_not_null_with_lib_default.py",
 "commit_sha": "f21ff2c27868ab3e7a8144d54792f341e5eade7e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -1915,7 +1983,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_rename_column/migrations/0001_initial.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1929,7 +1999,9 @@
 "migration": "0002_auto_20190414_1502.py",
 "rel_path": "tests/test_project/app_rename_column/migrations/0002_auto_20190414_1502.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RenameField"
 ],
@@ -1944,7 +2016,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_rename_table/migrations/0001_initial.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1958,7 +2032,9 @@
 "migration": "0002_auto_20190414_1500.py",
 "rel_path": "tests/test_project/app_rename_table/migrations/0002_auto_20190414_1500.py",
 "commit_sha": "26ed4ecf628c2d5c17f8deb0cf2c9cab9b7fec3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RenameModel"
 ],
@@ -1972,7 +2048,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_unique_together/migrations/0001_initial.py",
 "commit_sha": "8aac58abbe20b25460878e62d00b9aa3e8b8e610",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -1986,7 +2064,9 @@
 "migration": "0002_auto_20190729_2122.py",
 "rel_path": "tests/test_project/app_unique_together/migrations/0002_auto_20190729_2122.py",
 "commit_sha": "8aac58abbe20b25460878e62d00b9aa3e8b8e610",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterUniqueTogether"
 ],
@@ -2000,7 +2080,9 @@
 "migration": "0003_auto_20190729_2122.py",
 "rel_path": "tests/test_project/app_unique_together/migrations/0003_auto_20190729_2122.py",
 "commit_sha": "8aac58abbe20b25460878e62d00b9aa3e8b8e610",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterUniqueTogether"
 ],
@@ -2014,7 +2096,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/app_with_custom_name/migrations/0001_initial.py",
 "commit_sha": "0ee05a2b30c5c3c9490cd9e20e943526aa99ce63",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -2028,7 +2112,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/makemigrations_backward_incompatible_migration_missing/migrations/0001_initial.py",
 "commit_sha": "c2c26ae106953ebf9bced4340622e1b688734de1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -2042,7 +2128,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_project/makemigrations_correct_migration_missing/migrations/0001_initial.py",
 "commit_sha": "c2c26ae106953ebf9bced4340622e1b688734de1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -2087,7 +2175,9 @@
 "migration": "0002_check_leg_trigger_20160903_1149.py",
 "rel_path": "hordak/migrations/0002_check_leg_trigger_20160903_1149.py",
 "commit_sha": "aa837d0caa2e9e9ac6719084e4b1d433b15786c8",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -2099,7 +2189,9 @@
 "migration": "0003_check_zero_amount_20160907_0921.py",
 "rel_path": "hordak/migrations/0003_check_zero_amount_20160907_0921.py",
 "commit_sha": "aa837d0caa2e9e9ac6719084e4b1d433b15786c8",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunSQL"
 ],
@@ -3010,7 +3102,9 @@
 "migration": "0001_initial.py",
 "rel_path": "pghistory/tests/migrations/0001_initial.py",
 "commit_sha": "ecfcf966e8b0525200f19f19cd23fa862aaa0d89",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -3058,7 +3152,9 @@
 "migration": "0002_auto_20220808_1420.py",
 "rel_path": "pghistory/tests/migrations/0002_auto_20220808_1420.py",
 "commit_sha": "aea6056366fed4eef4b78baa4c84657f8d303da2",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -3072,7 +3168,9 @@
 "migration": "0003_customeventwithcontext_denormcontext_and_more.py",
 "rel_path": "pghistory/tests/migrations/0003_customeventwithcontext_denormcontext_and_more.py",
 "commit_sha": "43645ea8dcb9f920d73168def179c77f8acadf93",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -3110,7 +3208,9 @@
 "migration": "0004_auto_20221010_2039.py",
 "rel_path": "pghistory/tests/migrations/0004_auto_20221010_2039.py",
 "commit_sha": "43645ea8dcb9f920d73168def179c77f8acadf93",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -3131,7 +3231,9 @@
 "migration": "0005_auto_20230408_1619.py",
 "rel_path": "pghistory/tests/migrations/0005_auto_20230408_1619.py",
 "commit_sha": "0be9242821e7aee096f030678944a919b397ba28",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -3147,7 +3249,9 @@
 "migration": "0007_delete_customaggregateevent_and_more.py",
 "rel_path": "pghistory/tests/migrations/0007_delete_customaggregateevent_and_more.py",
 "commit_sha": "8849fc6b305450061fedb30d14f054bc450f5e58",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "DeleteModel",
 "AlterField",
@@ -3166,7 +3270,9 @@
 "migration": "0009_alter_custommodelevent_pgh_obj_and_more.py",
 "rel_path": "pghistory/tests/migrations/0009_alter_custommodelevent_pgh_obj_and_more.py",
 "commit_sha": "8849fc6b305450061fedb30d14f054bc450f5e58",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -3187,7 +3293,9 @@
 "migration": "0010_bigautofieldmodel_bigautofieldmodelevent_and_more.py",
 "rel_path": "pghistory/tests/migrations/0010_bigautofieldmodel_bigautofieldmodelevent_and_more.py",
 "commit_sha": "15595fe43953165395d47b1a25ebc5a9d805fcc5",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -3208,7 +3316,9 @@
 "migration": "0011_ignoreautofieldssnapshotmodelcreatedatupdatedatmycharfieldmyintfieldevent_and_more.py",
 "rel_path": "pghistory/tests/migrations/0011_ignoreautofieldssnapshotmodelcreatedatupdatedatmycharfieldmyintfieldevent_and_more.py",
 "commit_sha": "a209ac609e214ac239aaa232ef535c74f35c05a0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -3284,7 +3394,9 @@
 "migration": "0012_alter_bigautofieldmodelevent_pgh_context_and_more.py",
 "rel_path": "pghistory/tests/migrations/0012_alter_bigautofieldmodelevent_pgh_context_and_more.py",
 "commit_sha": "27d8d4a7def24d8316eb21c8671106f297455f55",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -3348,7 +3460,9 @@
 "migration": "0013_concreteparent_concretechild_concretechildevent_and_more.py",
 "rel_path": "pghistory/tests/migrations/0013_concreteparent_concretechild_concretechildevent_and_more.py",
 "commit_sha": "8a7086503f31613195fa2e66c9d739604a3e2b5d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -3366,7 +3480,9 @@
 "migration": "0014_customautofieldmodel_custombigautofieldmodel_and_more.py",
 "rel_path": "pghistory/tests/migrations/0014_customautofieldmodel_custombigautofieldmodel_and_more.py",
 "commit_sha": "58a5513d89e30276c5ab9437c498e8d798f3262e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -3382,7 +3498,9 @@
 "migration": "0015_denormcontexteventnoidstatement_and_more.py",
 "rel_path": "pghistory/tests/migrations/0015_denormcontexteventnoidstatement_and_more.py",
 "commit_sha": "e9fe592d343cc333c7fc0786e47fe9e5746d793c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -3422,7 +3540,9 @@
 "migration": "0016_condstatement_condstatementevent_and_more.py",
 "rel_path": "pghistory/tests/migrations/0016_condstatement_condstatementevent_and_more.py",
 "commit_sha": "e9fe592d343cc333c7fc0786e47fe9e5746d793c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -3443,7 +3563,9 @@
 "migration": "0001_initial.py",
 "rel_path": "pgtrigger/tests/migrations/0001_initial.py",
 "commit_sha": "1f737f0a0fff6bc4e9984e492c31478343d5db6b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -3465,7 +3587,9 @@
 "migration": "0002_logentry_tologmodel.py",
 "rel_path": "pgtrigger/tests/migrations/0002_logentry_tologmodel.py",
 "commit_sha": "c0cc365bb79f69c36d9b1c3be39270c67c00b048",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -3481,7 +3605,9 @@
 "migration": "0003_auto_20200718_0938.py",
 "rel_path": "pgtrigger/tests/migrations/0003_auto_20200718_0938.py",
 "commit_sha": "20d958ec4d8046f55536ee17f7272149d684c026",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -3498,7 +3624,9 @@
 "migration": "0004_fsm.py",
 "rel_path": "pgtrigger/tests/migrations/0004_fsm.py",
 "commit_sha": "bd3980ef41fd04ff4b4c956f5fdbefe78f453915",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -3512,7 +3640,9 @@
 "migration": "0005_customsoftdelete.py",
 "rel_path": "pgtrigger/tests/migrations/0005_customsoftdelete.py",
 "commit_sha": "b9b155229b2a591d12d20e960817cc59df711715",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -3526,7 +3656,9 @@
 "migration": "0006_customtablename.py",
 "rel_path": "pgtrigger/tests/migrations/0006_customtablename.py",
 "commit_sha": "a0e1f6da6c32ac06e9e8a2f1021d0135fdcedf3e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -3540,7 +3672,9 @@
 "migration": "0007_auto_20220808_1055.py",
 "rel_path": "pgtrigger/tests/migrations/0007_auto_20220808_1055.py",
 "commit_sha": "4cb0f657ac27b3e01dada3c46e223a75a7d60d60",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "AddField",
@@ -3559,7 +3693,9 @@
 "migration": "0008_searchmodel.py",
 "rel_path": "pgtrigger/tests/migrations/0008_searchmodel.py",
 "commit_sha": "671e8bea65ae46380069aa6f266476866126f92e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -3573,7 +3709,9 @@
 "migration": "0009_orderschema_receiptschema.py",
 "rel_path": "pgtrigger/tests/migrations/0009_orderschema_receiptschema.py",
 "commit_sha": "98342f2d9640a31bebfda7c087e9182b07e172de",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -3589,7 +3727,9 @@
 "migration": "0012_alter_partitionmodel_options.py",
 "rel_path": "pgtrigger/tests/migrations/0012_alter_partitionmodel_options.py",
 "commit_sha": "863b8cb53104526945bb4985b316c612c6d4e587",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterModelOptions"
 ],
@@ -3603,7 +3743,9 @@
 "migration": "0013_alter_testtrigger_m2m_field_changedcondition.py",
 "rel_path": "pgtrigger/tests/migrations/0013_alter_testtrigger_m2m_field_changedcondition.py",
 "commit_sha": "1471a355a3ba5ef4193dad83d1bc1b64c95ef338",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "CreateModel"
@@ -3620,7 +3762,9 @@
 "migration": "0015_concretechild_abstractchild.py",
 "rel_path": "pgtrigger/tests/migrations/0015_concretechild_abstractchild.py",
 "commit_sha": "1d17a51992386572956e9ba1f84010173f581583",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -5164,7 +5308,9 @@
 "migration": "0001_initial.py",
 "rel_path": "test_app/migrations/0001_initial.py",
 "commit_sha": "2f9243e7ca2b764811f4d97e740c7fafec381284",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -5223,7 +5369,9 @@
 "migration": "0002_set_up_resources_test_data.py",
 "rel_path": "test_app/migrations/0002_set_up_resources_test_data.py",
 "commit_sha": "3eb2b780e3fd805b8f765d3f15272ba67b238ca7",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "RunPython"
@@ -5238,7 +5386,9 @@
 "migration": "0003_immutablelogentrynotcommon_immutablelogentry.py",
 "rel_path": "test_app/migrations/0003_immutablelogentrynotcommon_immutablelogentry.py",
 "commit_sha": "52635278f9fac79dbce7a1198eb1ddf9d137f27f",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -5254,7 +5404,9 @@
 "migration": "0004_multiplefieldsmodel_animal.py",
 "rel_path": "test_app/migrations/0004_multiplefieldsmodel_animal.py",
 "commit_sha": "002939243762face3ce83bf657bac3a0e012145e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -5270,7 +5422,9 @@
 "migration": "0005_city.py",
 "rel_path": "test_app/migrations/0005_city.py",
 "commit_sha": "002939243762face3ce83bf657bac3a0e012145e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -5284,7 +5438,9 @@
 "migration": "0007_alter_animal_created_by_alter_animal_modified_by_and_more.py",
 "rel_path": "test_app/migrations/0007_alter_animal_created_by_alter_animal_modified_by_and_more.py",
 "commit_sha": "caba6467a55c2d9bafe370503e472ca053728101",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -5330,7 +5486,9 @@
 "migration": "0008_secretcolor.py",
 "rel_path": "test_app/migrations/0008_secretcolor.py",
 "commit_sha": "84d4800622d41f3357784d95bcab7b82e56d81e4",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -5344,7 +5502,9 @@
 "migration": "0009_city_state.py",
 "rel_path": "test_app/migrations/0009_city_state.py",
 "commit_sha": "688dbf3fab7d04d28a7318435bb7c8212a7416e4",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -5359,7 +5519,9 @@
 "migration": "0010_manageduser.py",
 "rel_path": "test_app/migrations/0010_manageduser.py",
 "commit_sha": "86bf3932dc6a6b9394c922b6e4ea14d20125aeb9",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -5373,7 +5535,9 @@
 "migration": "0011_publicdata.py",
 "rel_path": "test_app/migrations/0011_publicdata.py",
 "commit_sha": "9e7ba7fc552da20875f9d81fa86f2bf646c7cfc6",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -5387,7 +5551,9 @@
 "migration": "0012_encryptionjsonmodel.py",
 "rel_path": "test_app/migrations/0012_encryptionjsonmodel.py",
 "commit_sha": "8eab0c06bfee9c1ad29661bbaa373a19a6fe7525",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -5401,7 +5567,9 @@
 "migration": "0013_alter_manageduser_managers_alter_user_managers.py",
 "rel_path": "test_app/migrations/0013_alter_manageduser_managers_alter_user_managers.py",
 "commit_sha": "a76a0f39c7cea4e0ff4f468be342b8cd7240ecc0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterModelManagers",
 "AlterModelManagers"
@@ -5417,7 +5585,9 @@
 "migration": "0014_autoextrauuidmodel_manualextrauuidmodel_and_more.py",
 "rel_path": "test_app/migrations/0014_autoextrauuidmodel_manualextrauuidmodel_and_more.py",
 "commit_sha": "44205b2fddd715a394c11dd0596f8f735278b675",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -5435,7 +5605,9 @@
 "migration": "0015_logentry.py",
 "rel_path": "test_app/migrations/0015_logentry.py",
 "commit_sha": "c29dee148f1e9d535da13ba718ab91f3246b50a6",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -5449,7 +5621,9 @@
 "migration": "0016_organization_extra_field.py",
 "rel_path": "test_app/migrations/0016_organization_extra_field.py",
 "commit_sha": "2103d896de936ad1ebbeec21c8d123aaf76afe2b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -5464,7 +5638,9 @@
 "migration": "0017_thingsomeoneshares_thingsomeoneowns.py",
 "rel_path": "test_app/migrations/0017_thingsomeoneshares_thingsomeoneowns.py",
 "commit_sha": "2a85c91b2d38f4a93564ad2453f50b7e0b94ccd8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -5480,7 +5656,9 @@
 "migration": "0018_alter_animal_created_alter_animal_created_by_and_more.py",
 "rel_path": "test_app/migrations/0018_alter_animal_created_alter_animal_created_by_and_more.py",
 "commit_sha": "3adf499546981bdee8e795173741d094cec19ec1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -5569,7 +5747,9 @@
 "migration": "0019_metadata_test_model.py",
 "rel_path": "test_app/migrations/0019_metadata_test_model.py",
 "commit_sha": "b78db1b683b16d1f3157d71f7276294919aec1b0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -8319,7 +8499,9 @@
 "migration": "0047_enrollment_language.py",
 "rel_path": "course/migrations/0047_enrollment_language.py",
 "commit_sha": "1d251395e1bc9a04379203427e946bba45dfcc61",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -8334,7 +8516,9 @@
 "migration": "0048_delete_duplicate_enrollments.py",
 "rel_path": "course/migrations/0048_delete_duplicate_enrollments.py",
 "commit_sha": "1d251395e1bc9a04379203427e946bba45dfcc61",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython",
 "AlterUniqueTogether"
@@ -22718,7 +22902,8 @@
 "rel_path": "example/accounts/migrations/0001_initial.py",
 "commit_sha": "b710e3a3b7fddb729e6146061a5c4549182ce7bc",
 "flags": [
-"readded"
+"readded",
+"test_project"
 ],
 "operation_types": [
 "CreateModel",
@@ -22743,7 +22928,8 @@
 "rel_path": "example/vendors/migrations/0001_initial.py",
 "commit_sha": "b710e3a3b7fddb729e6146061a5c4549182ce7bc",
 "flags": [
-"readded"
+"readded",
+"test_project"
 ],
 "operation_types": [
 "CreateModel",
@@ -22884,7 +23070,9 @@
 "migration": "0001_initial.py",
 "rel_path": "test_abstract/migrations/0001_initial.py",
 "commit_sha": "7799a2c415c2573c26f30786005d77051f84367a",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -22910,7 +23098,9 @@
 "migration": "0002_custominvitation.py",
 "rel_path": "test_abstract/migrations/0002_custominvitation.py",
 "commit_sha": "1e17c29cd189b2bb59420c10607bd92ae745404e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -22924,7 +23114,9 @@
 "migration": "0003_alter_custominvitation_invited_by_and_more.py",
 "rel_path": "test_abstract/migrations/0003_alter_custominvitation_invited_by_and_more.py",
 "commit_sha": "322b415a7e9f9f701eb2100ff408c5d3e921c103",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -22947,7 +23139,9 @@
 "migration": "0004_alter_customorganization_slug.py",
 "rel_path": "test_abstract/migrations/0004_alter_customorganization_slug.py",
 "commit_sha": "139f6fd72fc58323527e37f623e57c4567674804",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -22962,7 +23156,9 @@
 "migration": "0001_initial.py",
 "rel_path": "test_accounts/migrations/0001_initial.py",
 "commit_sha": "958d240411b245b1500a30cffa2f7a028991e21c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -22988,7 +23184,9 @@
 "migration": "0002_model_update.py",
 "rel_path": "test_accounts/migrations/0002_model_update.py",
 "commit_sha": "fc10103244e96b139d33a380a5b796847ae9b6ee",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -23003,7 +23201,9 @@
 "migration": "0003_accountinvitation.py",
 "rel_path": "test_accounts/migrations/0003_accountinvitation.py",
 "commit_sha": "1e17c29cd189b2bb59420c10607bd92ae745404e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -23017,7 +23217,9 @@
 "migration": "0004_alter_account_users_and_more.py",
 "rel_path": "test_accounts/migrations/0004_alter_account_users_and_more.py",
 "commit_sha": "322b415a7e9f9f701eb2100ff408c5d3e921c103",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -23040,7 +23242,9 @@
 "migration": "0001_initial.py",
 "rel_path": "test_custom/migrations/0001_initial.py",
 "commit_sha": "cd147943c2402beb7fa80c81d347848ea33b7af9",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -23054,7 +23258,9 @@
 "migration": "0002_model_update.py",
 "rel_path": "test_custom/migrations/0002_model_update.py",
 "commit_sha": "fc10103244e96b139d33a380a5b796847ae9b6ee",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterModelOptions"
 ],
@@ -23068,7 +23274,9 @@
 "migration": "0001_initial.py",
 "rel_path": "test_vendors/migrations/0001_initial.py",
 "commit_sha": "958d240411b245b1500a30cffa2f7a028991e21c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -23094,7 +23302,9 @@
 "migration": "0002_model_update.py",
 "rel_path": "test_vendors/migrations/0002_model_update.py",
 "commit_sha": "fc10103244e96b139d33a380a5b796847ae9b6ee",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -23114,7 +23324,9 @@
 "migration": "0003_vendorinvitation.py",
 "rel_path": "test_vendors/migrations/0003_vendorinvitation.py",
 "commit_sha": "1e17c29cd189b2bb59420c10607bd92ae745404e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -23128,7 +23340,9 @@
 "migration": "0004_alter_vendor_users_alter_vendorinvitation_invited_by_and_more.py",
 "rel_path": "test_vendors/migrations/0004_alter_vendor_users_alter_vendorinvitation_invited_by_and_more.py",
 "commit_sha": "322b415a7e9f9f701eb2100ff408c5d3e921c103",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -25378,7 +25592,9 @@
 "migration": "0094_importitem_book_guess.py",
 "rel_path": "bookwyrm/migrations/0094_importitem_book_guess.py",
 "commit_sha": "255e59503b8c4a5cfdff372674e3db7612765694",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -25494,7 +25710,9 @@
 "migration": "0102_remove_connector_local.py",
 "rel_path": "bookwyrm/migrations/0102_remove_connector_local.py",
 "commit_sha": "e6e44decf9a8a723c0342d545e22042a2c1065d5",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -25879,7 +26097,9 @@
 "migration": "0125_alter_user_preferred_language.py",
 "rel_path": "bookwyrm/migrations/0125_alter_user_preferred_language.py",
 "commit_sha": "79f6fb966e0757e842ff0d3ce7dcd3f36d65cf9e",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -26400,7 +26620,9 @@
 "migration": "0155_user_show_guided_tour.py",
 "rel_path": "bookwyrm/migrations/0155_user_show_guided_tour.py",
 "commit_sha": "356c1c0b625d09037bb25b9e9cd8d0745883fca1",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "RunPython"
@@ -26783,7 +27005,9 @@
 "migration": "0176_hashtag_support.py",
 "rel_path": "bookwyrm/migrations/0176_hashtag_support.py",
 "commit_sha": "e8a306437f1e8b0103c23e4367962f2179115e78",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "AddField"
@@ -27013,7 +27237,9 @@
 "migration": "0188_theme_loads.py",
 "rel_path": "bookwyrm/migrations/0188_theme_loads.py",
 "commit_sha": "c2742b4d8078ab35c409e0ea2bf7cdb1eb544b0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -27549,7 +27775,9 @@
 "migration": "0212_userrelationshipimport_and_more.py",
 "rel_path": "bookwyrm/migrations/0212_userrelationshipimport_and_more.py",
 "commit_sha": "910fe15ca75e15ccfc61c091b50bfe19a5c791ff",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "RemoveField",
@@ -27879,7 +28107,9 @@
 "migration": "0229_series_mergedseries_seriesbook.py",
 "rel_path": "bookwyrm/migrations/0229_series_mergedseries_seriesbook.py",
 "commit_sha": "3356a3e583df5d95502085b0d2387cd8563121cd",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -27931,7 +28161,9 @@
 "migration": "0233_author_born_precision_author_died_precision_and_more.py",
 "rel_path": "bookwyrm/migrations/0233_author_born_precision_author_died_precision_and_more.py",
 "commit_sha": "53d926f469b4491d161812f8518930ea90388db0",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -27952,7 +28184,9 @@
 "migration": "0234_listitem_raw_notes.py",
 "rel_path": "bookwyrm/migrations/0234_listitem_raw_notes.py",
 "commit_sha": "157c17bd7f35d8c11fc9da8cccf64ecb7a7f2a52",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -27967,7 +28201,9 @@
 "migration": "0236_user_blocked_books.py",
 "rel_path": "bookwyrm/migrations/0236_user_blocked_books.py",
 "commit_sha": "c4e0041ffcb622082cea224f9bf4fe4712b6f380",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -28088,7 +28324,9 @@
 "migration": "0238_user_is_profile_private.py",
 "rel_path": "bookwyrm/migrations/0238_user_is_profile_private.py",
 "commit_sha": "fe3340e76b886bbd7f9be5fcf11bef4717079c94",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -28103,7 +28341,9 @@
 "migration": "0239_alter_list_options_alter_listitem_options_and_more.py",
 "rel_path": "bookwyrm/migrations/0239_alter_list_options_alter_listitem_options_and_more.py",
 "commit_sha": "c3409a3c29e152cd316c7dff5b83d95dc9fa826d",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterModelOptions",
 "AlterModelOptions",
@@ -28180,7 +28420,9 @@
 "migration": "0243_alter_author_options_alter_edition_options_and_more.py",
 "rel_path": "bookwyrm/migrations/0243_alter_author_options_alter_edition_options_and_more.py",
 "commit_sha": "86617a43a7eef0630a0bb94ca820a9b04f0ee4e1",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterModelOptions",
 "AlterModelOptions",
@@ -28288,7 +28530,9 @@
 "migration": "0250_remove_series_user.py",
 "rel_path": "bookwyrm/migrations/0250_remove_series_user.py",
 "commit_sha": "4ea6f678bee12721b88b498820b0cccdb95a5868",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -34061,7 +34305,9 @@
 "migration": "0028_cfgovimage_description.py",
 "rel_path": "cfgov/v1/migrations/0028_cfgovimage_description.py",
 "commit_sha": "3fd4c60bc4ef18abdd202fab6556240dcb90ba77",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -34376,7 +34622,9 @@
 "migration": "0019_chesspuzzle.py",
 "rel_path": "game/migrations/0019_chesspuzzle.py",
 "commit_sha": "96ee1b510a058624df7eb52a335157a483e41f06",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "RunPython"
@@ -34934,7 +35182,9 @@
 "migration": "0001_initial.py",
 "rel_path": "django_multitenant/tests/migrations/0001_initial.py",
 "commit_sha": "0e817b25d1916606bc0734c06ffc01c9eaa47ee8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -34987,7 +35237,9 @@
 "migration": "0004_auto_20190301_0834.py",
 "rel_path": "django_multitenant/tests/migrations/0004_auto_20190301_0834.py",
 "commit_sha": "f7297a3d70b300fe98ab1cdcba72cef0a74636bf",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -35004,7 +35256,9 @@
 "migration": "0005_auto_20190301_0842.py",
 "rel_path": "django_multitenant/tests/migrations/0005_auto_20190301_0842.py",
 "commit_sha": "f7297a3d70b300fe98ab1cdcba72cef0a74636bf",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -35019,7 +35273,9 @@
 "migration": "0006_subtask_project.py",
 "rel_path": "django_multitenant/tests/migrations/0006_subtask_project.py",
 "commit_sha": "f7297a3d70b300fe98ab1cdcba72cef0a74636bf",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -35034,7 +35290,9 @@
 "migration": "0007_alter_foreignkey_field.py",
 "rel_path": "django_multitenant/tests/migrations/0007_alter_foreignkey_field.py",
 "commit_sha": "0f3d67c9a07b5ee4f1ba0296a5d2fc8e59f9f36b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -35049,7 +35307,9 @@
 "migration": "0008_auto_20190412_0831.py",
 "rel_path": "django_multitenant/tests/migrations/0008_auto_20190412_0831.py",
 "commit_sha": "13768659b239c4c9d763a6ed44872346322232b8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -35064,7 +35324,9 @@
 "migration": "0009_auto_20190412_0839.py",
 "rel_path": "django_multitenant/tests/migrations/0009_auto_20190412_0839.py",
 "commit_sha": "13768659b239c4c9d763a6ed44872346322232b8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField",
 "AddField"
@@ -35081,7 +35343,9 @@
 "migration": "0010_auto_20190517_1514.py",
 "rel_path": "django_multitenant/tests/migrations/0010_auto_20190517_1514.py",
 "commit_sha": "ed68f3c1733b049fc9b817d21879cd39a4dce78d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -35095,7 +35359,9 @@
 "migration": "0012_auto_20190517_1606.py",
 "rel_path": "django_multitenant/tests/migrations/0012_auto_20190517_1606.py",
 "commit_sha": "ed68f3c1733b049fc9b817d21879cd39a4dce78d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AddField",
@@ -35114,7 +35380,9 @@
 "migration": "0013_auto_20190517_1607.py",
 "rel_path": "django_multitenant/tests/migrations/0013_auto_20190517_1607.py",
 "commit_sha": "ed68f3c1733b049fc9b817d21879cd39a4dce78d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField",
 "DeleteModel"
@@ -35131,7 +35399,9 @@
 "migration": "0014_auto_20190828_1314.py",
 "rel_path": "django_multitenant/tests/migrations/0014_auto_20190828_1314.py",
 "commit_sha": "d79baab860dafb02e98c7f85614725ea13368864",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -35145,7 +35415,9 @@
 "migration": "0015_auto_20190829_1334.py",
 "rel_path": "django_multitenant/tests/migrations/0015_auto_20190829_1334.py",
 "commit_sha": "d79baab860dafb02e98c7f85614725ea13368864",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -35159,7 +35431,9 @@
 "migration": "0016_auto_20191025_0844.py",
 "rel_path": "django_multitenant/tests/migrations/0016_auto_20191025_0844.py",
 "commit_sha": "e3dcd6816f8b0d4c615dd3ec274ce3058e76e1f8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -35174,7 +35448,9 @@
 "migration": "0017_auto_20200204_0929.py",
 "rel_path": "django_multitenant/tests/migrations/0017_auto_20200204_0929.py",
 "commit_sha": "c013f3e633b41bcc455b44a7eabb39ea397ada7f",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -35189,7 +35465,9 @@
 "migration": "0019_auto_20200129_0357.py",
 "rel_path": "django_multitenant/tests/migrations/0019_auto_20200129_0357.py",
 "commit_sha": "973d1723d818ea5e8b65a042c4e73b23a9ee0db3",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -35204,7 +35482,9 @@
 "migration": "0020_auto_20200129_0404.py",
 "rel_path": "django_multitenant/tests/migrations/0020_auto_20200129_0404.py",
 "commit_sha": "973d1723d818ea5e8b65a042c4e73b23a9ee0db3",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -35219,7 +35499,9 @@
 "migration": "0021_auto_20200129_0453.py",
 "rel_path": "django_multitenant/tests/migrations/0021_auto_20200129_0453.py",
 "commit_sha": "973d1723d818ea5e8b65a042c4e73b23a9ee0db3",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -35234,7 +35516,9 @@
 "migration": "0023_auto_20200412_0603.py",
 "rel_path": "django_multitenant/tests/migrations/0023_auto_20200412_0603.py",
 "commit_sha": "c28473262c9f649e0e17cc477191d83d6bdce33d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "RunSQL",
@@ -35250,7 +35534,9 @@
 "migration": "0024_business_tenant_alter_account_id_and_more.py",
 "rel_path": "django_multitenant/tests/migrations/0024_business_tenant_alter_account_id_and_more.py",
 "commit_sha": "12efe25b1a73a1af7f3de833f3097b2cac6707d9",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -35272,7 +35558,10 @@
 "migration": "0025_data_load.py",
 "rel_path": "django_multitenant/tests/migrations/0025_data_load.py",
 "commit_sha": "12efe25b1a73a1af7f3de833f3097b2cac6707d9",
-"flags": [],
+"flags": [
+"renumbered",
+"test_project"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -35284,7 +35573,10 @@
 "migration": "0026_product_purchase_store_alter_account_id_and_more.py",
 "rel_path": "django_multitenant/tests/migrations/0026_product_purchase_store_alter_account_id_and_more.py",
 "commit_sha": "12efe25b1a73a1af7f3de833f3097b2cac6707d9",
-"flags": [],
+"flags": [
+"renumbered",
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -35319,7 +35611,9 @@
 "migration": "0028_migrationuseinmigrationsmodel_alter_account_managers_and_more.py",
 "rel_path": "django_multitenant/tests/migrations/0028_migrationuseinmigrationsmodel_alter_account_managers_and_more.py",
 "commit_sha": "737f1408b818d2de0b0d219fb4b348980eb7afdd",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "AlterModelManagers",
@@ -35373,7 +35667,9 @@
 "migration": "0029_migration_tests_apps_get_model_20230318_0300.py",
 "rel_path": "django_multitenant/tests/migrations/0029_migration_tests_apps_get_model_20230318_0300.py",
 "commit_sha": "737f1408b818d2de0b0d219fb4b348980eb7afdd",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -35385,7 +35681,9 @@
 "migration": "0030_store_user_alter_account_id_alter_aliasedtask_id_and_more.py",
 "rel_path": "django_multitenant/tests/migrations/0030_store_user_alter_account_id_alter_aliasedtask_id_and_more.py",
 "commit_sha": "5c15dc5dca13cf242bbceb457bd02f36215c75cd",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RunSQL",
 "RunSQL",
@@ -35404,7 +35702,9 @@
 "migration": "0031_alter_transaction_date.py",
 "rel_path": "django_multitenant/tests/migrations/0031_alter_transaction_date.py",
 "commit_sha": "ab0acaf894a6d21246fa21b3865568a71cab296c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -35720,7 +36020,9 @@
 "migration": "0010_update_upload_folder_names.py",
 "rel_path": "apps/challenges/migrations/0010_update_upload_folder_names.py",
 "commit_sha": "ad63de2d10893526263c66a1f50f1cc18e7cd934",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -39516,7 +39818,9 @@
 "migration": "0030_submission_started_when.py",
 "rel_path": "src/apps/competitions/migrations/0030_submission_started_when.py",
 "commit_sha": "1e2c5b69bb15e86a8a32dc7f36bb1b20ac22658f",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -40104,7 +40408,9 @@
 "migration": "0063_remove_competition_allow_robot_submissions.py",
 "rel_path": "src/apps/competitions/migrations/0063_remove_competition_allow_robot_submissions.py",
 "commit_sha": "26664e718277cc5a976c2949755d651dc11ce408",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -41187,7 +41493,9 @@
 "migration": "0024_remove_user_is_bot.py",
 "rel_path": "src/apps/profiles/migrations/0024_remove_user_is_bot.py",
 "commit_sha": "26664e718277cc5a976c2949755d651dc11ce408",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -42126,7 +42434,9 @@
 "migration": "0020_talk_url_public.py",
 "rel_path": "wafer/talks/migrations/0020_talk_url_public.py",
 "commit_sha": "4e619ba424d5c8ab7813e30c8c81297030a6bddb",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -44681,7 +44991,6 @@
 "rel_path": "dfirtrack_config/migrations/0016_workflows.py",
 "commit_sha": "6b32def7f98a4aea0cf97c064fe0c62e31ceafe9",
 "flags": [
-"moved_edited",
 "readded",
 "renamed"
 ],
@@ -45096,7 +45405,9 @@
 "migration": "0026_refactor_user_config.py",
 "rel_path": "dfirtrack_config/migrations/0026_refactor_user_config.py",
 "commit_sha": "9b98b7162da827a9d953b1de17203ef7cdeef8bf",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "DeleteModel",
 "CreateModel",
@@ -48310,7 +48621,9 @@
 "migration": "0026_title_placeholders.py",
 "rel_path": "cms/migrations/0026_title_placeholders.py",
 "commit_sha": "83d38dbb2e51b4cb65aff5726a1c415de7a1c376",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -48328,7 +48641,9 @@
 "migration": "0027_title_placeholders_data_migration.py",
 "rel_path": "cms/migrations/0027_title_placeholders_data_migration.py",
 "commit_sha": "83d38dbb2e51b4cb65aff5726a1c415de7a1c376",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -48340,7 +48655,9 @@
 "migration": "0028_remove_page_placeholders.py",
 "rel_path": "cms/migrations/0028_remove_page_placeholders.py",
 "commit_sha": "83d38dbb2e51b4cb65aff5726a1c415de7a1c376",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField",
 "RemoveField"
@@ -49113,7 +49430,8 @@
 "rel_path": "tests/utils/custom_image/migrations/0001_initial.py",
 "commit_sha": "07beee79549323f3ddbe0139c389b4bbffef6cd3",
 "flags": [
-"renamed"
+"renamed",
+"test_project"
 ],
 "operation_types": [
 "CreateModel"
@@ -49129,7 +49447,8 @@
 "rel_path": "tests/utils/custom_image/migrations/0002_auto_20160621_1510.py",
 "commit_sha": "44029a076029463229a7fe9df16d8ecb3855f817",
 "flags": [
-"renamed"
+"renamed",
+"test_project"
 ],
 "operation_types": [
 "AlterField",
@@ -49148,7 +49467,8 @@
 "rel_path": "tests/utils/custom_image/migrations/0003_auto_20180414_2059.py",
 "commit_sha": "2966dbf7b38b2ad9744cd3355f0c0278cf9e7c38",
 "flags": [
-"renamed"
+"renamed",
+"test_project"
 ],
 "operation_types": [
 "AlterModelOptions",
@@ -49165,7 +49485,9 @@
 "migration": "0004_alter_image_file_ptr.py",
 "rel_path": "tests/utils/custom_image/migrations/0004_alter_image_file_ptr.py",
 "commit_sha": "deafdc29f785010e31373b87c0bc828c83fb40eb",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AddField"
@@ -49183,7 +49505,8 @@
 "rel_path": "tests/utils/extended_app/migrations/0001_initial.py",
 "commit_sha": "bb6ca570d7e6f06c06bae564f1846262b2b42fe2",
 "flags": [
-"renamed"
+"renamed",
+"test_project"
 ],
 "operation_types": [
 "CreateModel",
@@ -49201,7 +49524,8 @@
 "rel_path": "tests/utils/test_app/migrations/0001_initial.py",
 "commit_sha": "8671c6b8c5edb073c82fccca37035e39ea3fed25",
 "flags": [
-"renamed"
+"renamed",
+"test_project"
 ],
 "operation_types": [
 "CreateModel"
@@ -49216,7 +49540,9 @@
 "migration": "0001_initial.py",
 "rel_path": "example/orders/migrations/0001_initial.py",
 "commit_sha": "16c5f18f1d47cbcf565e73a29a1ec86b534810f7",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -49232,7 +49558,9 @@
 "migration": "0002_auto_20200417_2107.py",
 "rel_path": "example/orders/migrations/0002_auto_20200417_2107.py",
 "commit_sha": "dece3983813d6fcb2a5ee3668362b9c9fc397fb3",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -49249,7 +49577,9 @@
 "migration": "0003_fix_amount_refunded_precision.py",
 "rel_path": "example/orders/migrations/0003_fix_amount_refunded_precision.py",
 "commit_sha": "c1ce661eb7acba0c256e4e847a57741590366f40",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -49267,7 +49597,9 @@
 "migration": "0004_fix_amount_locked_verbose_name.py",
 "rel_path": "example/orders/migrations/0004_fix_amount_locked_verbose_name.py",
 "commit_sha": "c1ce661eb7acba0c256e4e847a57741590366f40",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -49285,7 +49617,9 @@
 "migration": "0005_remove_fsm_fields.py",
 "rel_path": "example/orders/migrations/0005_remove_fsm_fields.py",
 "commit_sha": "80c6f86470fcc3c4f4ee06d2316869e359a4b535",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -49302,7 +49636,9 @@
 "migration": "0006_custompayment_provider_data.py",
 "rel_path": "example/orders/migrations/0006_custompayment_provider_data.py",
 "commit_sha": "152b732083885ea4291bd70b925e7f440bec41cd",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -49317,7 +49653,9 @@
 "migration": "0007_alter_custompayment_external_id_alter_order_name_and_more.py",
 "rel_path": "example/orders/migrations/0007_alter_custompayment_external_id_alter_order_name_and_more.py",
 "commit_sha": "520f4dfdc2da0b7efcc2752f81fe8b3140151d3c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "RunPython",
@@ -49338,7 +49676,9 @@
 "migration": "0008_alter_custompayment_status.py",
 "rel_path": "example/orders/migrations/0008_alter_custompayment_status.py",
 "commit_sha": "e29e9c86afa5dbf651a6ea886daf20c3e2740122",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -49353,7 +49693,9 @@
 "migration": "0009_alter_custompayment_status.py",
 "rel_path": "example/orders/migrations/0009_alter_custompayment_status.py",
 "commit_sha": "00ff3e2a9019f9bc1fa4c8f8fbcea7af43280614",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -49368,7 +49710,9 @@
 "migration": "0001_initial.py",
 "rel_path": "example/paywall/migrations/0001_initial.py",
 "commit_sha": "e64b68ea4d7b3bdc51675d91791489789cdb7805",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -49382,7 +49726,9 @@
 "migration": "0002_auto_20200417_2107.py",
 "rel_path": "example/paywall/migrations/0002_auto_20200417_2107.py",
 "commit_sha": "dece3983813d6fcb2a5ee3668362b9c9fc397fb3",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField",
 "AddField",
@@ -49403,7 +49749,9 @@
 "migration": "0003_auto_20200419_1500.py",
 "rel_path": "example/paywall/migrations/0003_auto_20200419_1500.py",
 "commit_sha": "9a86869e10bb2a8c8bf3c458fe2e1efab44b0ed7",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -49424,7 +49772,9 @@
 "migration": "0004_remove_fsm_fields.py",
 "rel_path": "example/paywall/migrations/0004_remove_fsm_fields.py",
 "commit_sha": "80c6f86470fcc3c4f4ee06d2316869e359a4b535",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -49441,7 +49791,9 @@
 "migration": "0005_alter_paymententry_payment_status.py",
 "rel_path": "example/paywall/migrations/0005_alter_paymententry_payment_status.py",
 "commit_sha": "00ff3e2a9019f9bc1fa4c8f8fbcea7af43280614",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -49643,7 +49995,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/default_order_app/migrations/0001_initial.py",
 "commit_sha": "22f690078a29ed8bf328bda4d9432f22c329b952",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -49657,7 +50011,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/durable_test_app/migrations/0001_initial.py",
 "commit_sha": "6ca305c653366b4f479f73340ce417a81f07c202",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -49673,7 +50029,9 @@
 "migration": "0002_alter_payment_status.py",
 "rel_path": "tests/durable_test_app/migrations/0002_alter_payment_status.py",
 "commit_sha": "00ff3e2a9019f9bc1fa4c8f8fbcea7af43280614",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -49688,7 +50046,9 @@
 "migration": "0001_initial.py",
 "rel_path": "example_project/articles/migrations/0001_initial.py",
 "commit_sha": "9c00a6e3146ce4c67ca630c18a8c5894c1ba2940",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -49710,7 +50070,9 @@
 "migration": "0002_custom_generic_permissions.py",
 "rel_path": "example_project/articles/migrations/0002_custom_generic_permissions.py",
 "commit_sha": "d00b80fce42248acf1d971394e15f5e4ce489ca1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -49734,7 +50096,9 @@
 "migration": "0003_auto_20230727_0659.py",
 "rel_path": "example_project/articles/migrations/0003_auto_20230727_0659.py",
 "commit_sha": "3f46bbeb9b836dbde3a614a8b3f84228f49cea1b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -49753,7 +50117,9 @@
 "migration": "0001_initial.py",
 "rel_path": "example_project/core/migrations/0001_initial.py",
 "commit_sha": "ac6950dc64ba6fde1434ff40946667d3cc8356ce",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -49767,7 +50133,9 @@
 "migration": "0002_auto_20190629_0848.py",
 "rel_path": "example_project/core/migrations/0002_auto_20190629_0848.py",
 "commit_sha": "af87523120dacf83fabb5287213681faa62c12a3",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -49784,7 +50152,9 @@
 "migration": "0003_auto_20230727_0659.py",
 "rel_path": "example_project/core/migrations/0003_auto_20230727_0659.py",
 "commit_sha": "3f46bbeb9b836dbde3a614a8b3f84228f49cea1b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -49801,7 +50171,9 @@
 "migration": "0001_initial.py",
 "rel_path": "example_project/posts/migrations/0001_initial.py",
 "commit_sha": "ac6950dc64ba6fde1434ff40946667d3cc8356ce",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -49815,7 +50187,9 @@
 "migration": "0002_auto_20190629_0848.py",
 "rel_path": "example_project/posts/migrations/0002_auto_20190629_0848.py",
 "commit_sha": "af87523120dacf83fabb5287213681faa62c12a3",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -49832,7 +50206,9 @@
 "migration": "0003_alter_post_id.py",
 "rel_path": "example_project/posts/migrations/0003_alter_post_id.py",
 "commit_sha": "3f46bbeb9b836dbde3a614a8b3f84228f49cea1b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -49847,7 +50223,9 @@
 "migration": "0001_initial.py",
 "rel_path": "example_project_custom_group/articles/migrations/0001_initial.py",
 "commit_sha": "b9ce162941066e700083c52eab5d95f2ccc2ac27",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -49869,7 +50247,9 @@
 "migration": "0002_initial.py",
 "rel_path": "example_project_custom_group/articles/migrations/0002_initial.py",
 "commit_sha": "b9ce162941066e700083c52eab5d95f2ccc2ac27",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -49908,7 +50288,9 @@
 "migration": "0001_initial.py",
 "rel_path": "example_project_custom_group/core/migrations/0001_initial.py",
 "commit_sha": "b9ce162941066e700083c52eab5d95f2ccc2ac27",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -49924,7 +50306,9 @@
 "migration": "0001_initial.py",
 "rel_path": "example_project_custom_group/posts/migrations/0001_initial.py",
 "commit_sha": "b9ce162941066e700083c52eab5d95f2ccc2ac27",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -49998,7 +50382,9 @@
 "migration": "0001_initial.py",
 "rel_path": "guardian/testapp/migrations/0001_initial.py",
 "commit_sha": "e0ce87d16dc6f3287f86a628267d6564393ce220",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -50040,7 +50426,9 @@
 "migration": "0002_logentrywithgroup.py",
 "rel_path": "guardian/testapp/migrations/0002_logentrywithgroup.py",
 "commit_sha": "e0ce87d16dc6f3287f86a628267d6564393ce220",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -50056,7 +50444,8 @@
 "commit_sha": "88b8d41ada5de7db2452d67e28955332bf48ecf8",
 "flags": [
 "readded",
-"renamed"
+"renamed",
+"test_project"
 ],
 "operation_types": [
 "AlterField",
@@ -50074,7 +50463,9 @@
 "migration": "0004_childtestmodel_parenttestmodel.py",
 "rel_path": "guardian/testapp/migrations/0004_childtestmodel_parenttestmodel.py",
 "commit_sha": "448a6149be8de47a62bd31c71eee1d94e688c5ef",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -50090,7 +50481,9 @@
 "migration": "0005_uuidpkmodel.py",
 "rel_path": "guardian/testapp/migrations/0005_uuidpkmodel.py",
 "commit_sha": "9c981804bbebe9d91f1d4d78292bedf292745986",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -50104,7 +50497,9 @@
 "migration": "0006_auto_20230727_0658.py",
 "rel_path": "guardian/testapp/migrations/0006_auto_20230727_0658.py",
 "commit_sha": "3f46bbeb9b836dbde3a614a8b3f84228f49cea1b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -50140,7 +50535,9 @@
 "migration": "0007_genericgroupobjectpermission.py",
 "rel_path": "guardian/testapp/migrations/0007_genericgroupobjectpermission.py",
 "commit_sha": "25b9a2c5b9048ba28c4ab5621d90de5104e060e1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -50154,7 +50551,9 @@
 "migration": "0008_fix_project_timezone.py",
 "rel_path": "guardian/testapp/migrations/0008_fix_project_timezone.py",
 "commit_sha": "5df61a75371ae2b7612457ff5ddfc935f0d1fb9a",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -50169,7 +50568,9 @@
 "migration": "0009_userprofile.py",
 "rel_path": "guardian/testapp/migrations/0009_userprofile.py",
 "commit_sha": "b0ed69b6a4e2f936c65bcc2408500b1ba4cc59f2",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -50183,7 +50584,9 @@
 "migration": "0010_textpkmodel.py",
 "rel_path": "guardian/testapp/migrations/0010_textpkmodel.py",
 "commit_sha": "811a22022928bd84dce328e8f71ee522620d51b3",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -50262,7 +50665,8 @@
 "rel_path": "src/helpdesk/migrations/0002_populate_usersettings.py",
 "commit_sha": "f434292cfc53daf4b0df9f726c15336c0282bbcc",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -50276,7 +50680,8 @@
 "rel_path": "src/helpdesk/migrations/0003_initial_data_import.py",
 "commit_sha": "f434292cfc53daf4b0df9f726c15336c0282bbcc",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -50290,7 +50695,8 @@
 "rel_path": "src/helpdesk/migrations/0004_add_per_queue_staff_membership.py",
 "commit_sha": "42f478b98cf1152c4a8376ee7f674054f870377b",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel"
@@ -51346,7 +51752,9 @@
 "migration": "0001_initial.py",
 "rel_path": "test/test_project/test_app/migrations/0001_initial.py",
 "commit_sha": "d21fa38066e46fa3f8beb8c506da47abd1d428d0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -51413,7 +51821,9 @@
 "migration": "0002_add_feed_approver_auth_group.py",
 "rel_path": "aggregator/migrations/0002_add_feed_approver_auth_group.py",
 "commit_sha": "002f83dbe52b1bbabbb8310d128be590c32fb998",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -54645,7 +55055,9 @@
 "migration": "0003_packageexample_created_by.py",
 "rel_path": "package/migrations/0003_packageexample_created_by.py",
 "commit_sha": "4103b26c7d966cfb2baddafa3e71439432ae6518",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -54735,7 +55147,9 @@
 "migration": "0007_package_score.py",
 "rel_path": "package/migrations/0007_package_score.py",
 "commit_sha": "6e7f6a6d7930082f52fdda3e1aa4b921f14742d9",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -54817,7 +55231,9 @@
 "migration": "0012_alter_package_repo_description.py",
 "rel_path": "package/migrations/0012_alter_package_repo_description.py",
 "commit_sha": "08fcf51882ef396600b57470b748ccf73b302f18",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -58400,7 +58816,8 @@
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0001_initial.py",
 "commit_sha": "0fc75e1353fda8d31cd82f460ce3c64a045dbdbd",
 "flags": [
-"moved_edited"
+"moved_edited",
+"test_project"
 ],
 "operation_types": [
 "CreateModel",
@@ -58422,7 +58839,9 @@
 "migration": "0002_post_anonymous_key.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0002_post_anonymous_key.py",
 "commit_sha": "98c0481380ecd92265959d002cf3deb5c7da17f8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -58437,7 +58856,9 @@
 "migration": "0003_auto_20160228_2051.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0003_auto_20160228_2051.py",
 "commit_sha": "98c0481380ecd92265959d002cf3deb5c7da17f8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -58452,7 +58873,9 @@
 "migration": "0004_auto_20160427_0502.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0004_auto_20160427_0502.py",
 "commit_sha": "98c0481380ecd92265959d002cf3deb5c7da17f8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -58467,7 +58890,9 @@
 "migration": "0005_auto_20160607_0455.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0005_auto_20160607_0455.py",
 "commit_sha": "98c0481380ecd92265959d002cf3deb5c7da17f8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -58484,7 +58909,9 @@
 "migration": "0006_post_enable_signature.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0006_post_enable_signature.py",
 "commit_sha": "98c0481380ecd92265959d002cf3deb5c7da17f8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -58499,7 +58926,9 @@
 "migration": "0007_auto_20160903_0450.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0007_auto_20160903_0450.py",
 "commit_sha": "ea3b0fe0fd46b2b4ac8fdced2749ceccc5550c58",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -58516,7 +58945,9 @@
 "migration": "0008_auto_20160903_0512.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0008_auto_20160903_0512.py",
 "commit_sha": "ea3b0fe0fd46b2b4ac8fdced2749ceccc5550c58",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -58528,7 +58959,9 @@
 "migration": "0009_auto_20160925_2126.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0009_auto_20160925_2126.py",
 "commit_sha": "636090a941098dc7d8e5d9a0f8a572617b5d3021",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -58543,7 +58976,9 @@
 "migration": "0010_auto_20170120_0224.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0010_auto_20170120_0224.py",
 "commit_sha": "636090a941098dc7d8e5d9a0f8a572617b5d3021",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -58558,7 +58993,10 @@
 "migration": "0011_topic_dummy.py",
 "rel_path": "tests/_testsite/apps/forum_conversation/migrations/0011_topic_dummy.py",
 "commit_sha": "636090a941098dc7d8e5d9a0f8a572617b5d3021",
-"flags": [],
+"flags": [
+"renumbered",
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -59713,7 +60151,9 @@
 "migration": "0007_alter_realtimequeue_item_type_noop.py",
 "rel_path": "cl/alerts/migrations/0007_alter_realtimequeue_item_type_noop.py",
 "commit_sha": "c663e3a7f6ee9fee097bda239b44e895241568e1",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -59788,7 +60228,9 @@
 "migration": "0011_add_schedule_alert_hit_content_type.py",
 "rel_path": "cl/alerts/migrations/0011_add_schedule_alert_hit_content_type.py",
 "commit_sha": "7dd1e430a69d267eb760ce2755a56522ec6c8ee9",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -60371,7 +60813,9 @@
 "migration": "0003_add_unmatched_citation_from_recap.py",
 "rel_path": "cl/citations/migrations/0003_add_unmatched_citation_from_recap.py",
 "commit_sha": "f1c38a503d38a7b8f533c06ed1cc66e097524723",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "CreateModel",
@@ -60870,7 +61314,9 @@
 "migration": "0009_pghistory_v3_4_0_trigger_update.py",
 "rel_path": "cl/favorites/migrations/0009_pghistory_v3_4_0_trigger_update.py",
 "commit_sha": "ade51d7ce577b3044b0301ce1a1a2e25222ecf3f",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -61828,7 +62274,9 @@
 "migration": "0015_alter_pacerhtmlfiles_upload_type_noop.py",
 "rel_path": "cl/recap/migrations/0015_alter_pacerhtmlfiles_upload_type_noop.py",
 "commit_sha": "7c00aa1a012e50dd2b314fb48c4b7fa7ff07a02d",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -62445,7 +62893,9 @@
 "migration": "0013_add_docket_entry_time_filed.py",
 "rel_path": "cl/search/migrations/0013_add_docket_entry_time_filed.py",
 "commit_sha": "86d598951e2c431f61f115ecea4649d260912f18",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -62602,7 +63052,9 @@
 "migration": "0023_add_docket_sources_noop.py",
 "rel_path": "cl/search/migrations/0023_add_docket_sources_noop.py",
 "commit_sha": "25bfb8d95aae6c3fc4253a93c29a9dd271225695",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -62663,7 +63115,9 @@
 "migration": "0028_alter_docket_source_noop.py",
 "rel_path": "cl/search/migrations/0028_alter_docket_source_noop.py",
 "commit_sha": "cb56768d4cb92a0f8636db918f6d9ec2db96abca",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -62680,7 +63134,9 @@
 "migration": "0029_search_models_acms_update.py",
 "rel_path": "cl/search/migrations/0029_search_models_acms_update.py",
 "commit_sha": "9a9d44d2de706336895ed8c7cc2ac2443c397feb",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -62767,7 +63223,9 @@
 "migration": "0033_order_opinions.py",
 "rel_path": "cl/search/migrations/0033_order_opinions.py",
 "commit_sha": "d1e2e004f24f326d96b0d0754965de72b28b8590",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -62785,7 +63243,9 @@
 "migration": "0034_add_harvard_pdf_to_opinioncluster.py",
 "rel_path": "cl/search/migrations/0034_add_harvard_pdf_to_opinioncluster.py",
 "commit_sha": "59c3089e6363c87e510141ade1617c855f2fb906",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -62903,7 +63363,9 @@
 "migration": "0040_add_opinion_main_version_field.py",
 "rel_path": "cl/search/migrations/0040_add_opinion_main_version_field.py",
 "commit_sha": "f5e9357d92d8ac33943b3e246bf0617504e6b937",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -62951,7 +63413,9 @@
 "migration": "0043_add_date_fields_citation_model.py",
 "rel_path": "cl/search/migrations/0043_add_date_fields_citation_model.py",
 "commit_sha": "5b62742ca8f34cecbceafc26c6d395826e9fc35d",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -63022,7 +63486,9 @@
 "migration": "0048_create_scotus_docket_metadata.py",
 "rel_path": "cl/search/migrations/0048_create_scotus_docket_metadata.py",
 "commit_sha": "049e362a4c7c47c0fd6736b5520ed095c25b0cee",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -63073,7 +63539,9 @@
 "migration": "0051_texas_models.py",
 "rel_path": "cl/search/migrations/0051_texas_models.py",
 "commit_sha": "b4aa63ced106cef3e979211b3f0e4f4dec0e9bc6",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -63200,7 +63668,9 @@
 "migration": "0055_opinioncontent_remove_opinion_update_update_and_more.py",
 "rel_path": "cl/search/migrations/0055_opinioncontent_remove_opinion_update_update_and_more.py",
 "commit_sha": "043172250f2f8a437a654e36acfeb16b8c5ce790",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "AddField",
@@ -63237,7 +63707,9 @@
 "migration": "0056_trialcourtdata.py",
 "rel_path": "cl/search/migrations/0056_trialcourtdata.py",
 "commit_sha": "af13b08b1a8b9c68321ad8fcaa1b321aa4bdc8f1",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -63270,7 +63742,9 @@
 "migration": "0058_texasdocument_processing_error.py",
 "rel_path": "cl/search/migrations/0058_texasdocument_processing_error.py",
 "commit_sha": "aaed551a8066905904a6c8e59aaa3624cc044281",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -69213,7 +69687,9 @@
 "migration": "0105_alter_notification_code.py",
 "rel_path": "hc/api/migrations/0105_alter_notification_code.py",
 "commit_sha": "26a57343b1f53cbe4f37d9cb74aa190d3b14f191",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -75468,7 +75944,9 @@
 "migration": "0009_add_rfc_states.py",
 "rel_path": "ietf/doc/migrations/0009_add_rfc_states.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -75480,7 +75958,9 @@
 "migration": "0010_dochistory_rfc_number_document_rfc_number.py",
 "rel_path": "ietf/doc/migrations/0010_dochistory_rfc_number_document_rfc_number.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -75497,7 +75977,9 @@
 "migration": "0011_create_rfc_documents.py",
 "rel_path": "ietf/doc/migrations/0011_create_rfc_documents.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -75509,7 +75991,9 @@
 "migration": "0012_move_rfc_docevents.py",
 "rel_path": "ietf/doc/migrations/0012_move_rfc_docevents.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -75521,7 +76005,9 @@
 "migration": "0013_rfc_relateddocuments.py",
 "rel_path": "ietf/doc/migrations/0013_rfc_relateddocuments.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -75533,7 +76019,9 @@
 "migration": "0014_move_rfc_docaliases.py",
 "rel_path": "ietf/doc/migrations/0014_move_rfc_docaliases.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -75545,7 +76033,9 @@
 "migration": "0015_relate_no_aliases.py",
 "rel_path": "ietf/doc/migrations/0015_relate_no_aliases.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "RenameField",
@@ -75569,7 +76059,9 @@
 "migration": "0016_relate_hist_no_aliases.py",
 "rel_path": "ietf/doc/migrations/0016_relate_hist_no_aliases.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "RenameField",
@@ -75593,7 +76085,9 @@
 "migration": "0017_delete_docalias.py",
 "rel_path": "ietf/doc/migrations/0017_delete_docalias.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "DeleteModel"
 ],
@@ -75607,7 +76101,9 @@
 "migration": "0018_move_dochistory.py",
 "rel_path": "ietf/doc/migrations/0018_move_dochistory.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -75619,7 +76115,9 @@
 "migration": "0019_subseries.py",
 "rel_path": "ietf/doc/migrations/0019_subseries.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -75631,7 +76129,9 @@
 "migration": "0020_move_errata_tags.py",
 "rel_path": "ietf/doc/migrations/0020_move_errata_tags.py",
 "commit_sha": "b215867cb1c173d181d25893608b8f1da8a0ad0b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -75798,7 +76298,9 @@
 "migration": "0032_remove_rfcauthor_email.py",
 "rel_path": "ietf/doc/migrations/0032_remove_rfcauthor_email.py",
 "commit_sha": "d7319030f3d3a38bf0c048e713bc1f068ca228ed",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -76458,7 +76960,9 @@
 "migration": "0005_rfc_recipients.py",
 "rel_path": "ietf/mailtrigger/migrations/0005_rfc_recipients.py",
 "commit_sha": "8e3e59079a5e8dc1b2c49e12ed2eee66899e8a09",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -76748,7 +77252,9 @@
 "migration": "0012_registration_registrationticket.py",
 "rel_path": "ietf/meeting/migrations/0012_registration_registrationticket.py",
 "commit_sha": "be06d7c4d34a6fc18bc30d4a064dc3ffcf18c2cf",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -77145,7 +77651,9 @@
 "migration": "0010_rfc_doctype_names.py",
 "rel_path": "ietf/name/migrations/0010_rfc_doctype_names.py",
 "commit_sha": "402186477f10f5880f9a9b4e0b595284b1cdbdd2",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -77157,7 +77665,9 @@
 "migration": "0011_subseries.py",
 "rel_path": "ietf/name/migrations/0011_subseries.py",
 "commit_sha": "402186477f10f5880f9a9b4e0b595284b1cdbdd2",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -77169,7 +77679,9 @@
 "migration": "0012_adjust_important_dates.py",
 "rel_path": "ietf/name/migrations/0012_adjust_important_dates.py",
 "commit_sha": "402186477f10f5880f9a9b4e0b595284b1cdbdd2",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -77368,7 +77880,9 @@
 "migration": "0002_add_uncheck_reminder.py",
 "rel_path": "ietf/nomcom/migrations/0002_add_uncheck_reminder.py",
 "commit_sha": "5f36905515c81d19f7afd2710304f5f0226da6ce",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -84569,7 +85083,8 @@
 "rel_path": "tcms/testruns/migrations/0009_remove_autofield.py",
 "commit_sha": "c6b475948615f483737269d0672dba389278b141",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RenameField",
@@ -86425,7 +86940,9 @@
 "migration": "0005_instance_xml_hash.py",
 "rel_path": "onadata/apps/logger/migrations/0005_instance_xml_hash.py",
 "commit_sha": "9b61c61b6109c58ff265ded5b82cd6448dfc41ef",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -86517,7 +87034,9 @@
 "migration": "0011_add-index-to-instance-uuid_and_xform_uuid.py",
 "rel_path": "onadata/apps/logger/migrations/0011_add-index-to-instance-uuid_and_xform_uuid.py",
 "commit_sha": "0781df3c1d0a3caf99ee37a53079f59f409295d5",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunSQL",
 "RunSQL",
@@ -86587,7 +87106,9 @@
 "migration": "0015_add_delete_data_permission.py",
 "rel_path": "onadata/apps/logger/migrations/0015_add_delete_data_permission.py",
 "commit_sha": "5c30d3a756a77a4cd73afae31cec80ab04118d76",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterModelOptions",
 "AlterModelOptions",
@@ -86680,7 +87201,8 @@
 "rel_path": "onadata/apps/logger/migrations/0023_add_xform_attachment_storage_bytes.py",
 "commit_sha": "ee4a13c6bf1c30d3ce896c9bd85891275a8d2898",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -86697,7 +87219,8 @@
 "rel_path": "onadata/apps/logger/migrations/0024_add_xform_counters.py",
 "commit_sha": "963425dcda589e273ec618c0d113f9ac4341e8b4",
 "flags": [
-"multi_add"
+"multi_add",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -86721,7 +87244,8 @@
 "rel_path": "onadata/apps/logger/migrations/0025_delete_submissioncounter.py",
 "commit_sha": "963425dcda589e273ec618c0d113f9ac4341e8b4",
 "flags": [
-"multi_add"
+"multi_add",
+"renumbered"
 ],
 "operation_types": [
 "DeleteModel"
@@ -86770,7 +87294,9 @@
 "migration": "0028_add_user_to_daily_submission_counters.py",
 "rel_path": "onadata/apps/logger/migrations/0028_add_user_to_daily_submission_counters.py",
 "commit_sha": "822298d4d8c6048fe6df26f5570a1260f50d1c3c",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "RunPython",
@@ -86794,7 +87320,9 @@
 "migration": "0029_populate_daily_xform_counters_for_year.py",
 "rel_path": "onadata/apps/logger/migrations/0029_populate_daily_xform_counters_for_year.py",
 "commit_sha": "822298d4d8c6048fe6df26f5570a1260f50d1c3c",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -86930,7 +87458,9 @@
 "migration": "0004_drop_tokenstoragemodel_table.py",
 "rel_path": "onadata/apps/main/migrations/0004_drop_tokenstoragemodel_table.py",
 "commit_sha": "cc58f863c07a4ea7f2999ea23a296f8240972d11",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField",
 "DeleteModel"
@@ -87040,7 +87570,8 @@
 "rel_path": "onadata/apps/main/migrations/0011_drop_old_kpi_tables.py",
 "commit_sha": "33127c6dbedb63ead78295dfd3fa0a15151766f6",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -87385,7 +87916,9 @@
 "migration": "0012_replace_markup_with_markdownx.py",
 "rel_path": "hub/migrations/0012_replace_markup_with_markdownx.py",
 "commit_sha": "9b02c1bd2258206c26b0262228ee050d5d046eea",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField",
 "AlterField"
@@ -87402,7 +87935,9 @@
 "migration": "0013_alter_constance_config.py",
 "rel_path": "hub/migrations/0013_alter_constance_config.py",
 "commit_sha": "107978fe15bcb60ad609c737690e54f64d355d68",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -87541,7 +88076,9 @@
 "migration": "0022_delete_v1usertracker.py",
 "rel_path": "hub/migrations/0022_delete_v1usertracker.py",
 "commit_sha": "7cf61a5ab6850565a79fdf1ba4f41d84159eb34c",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "DeleteModel"
 ],
@@ -87809,7 +88346,9 @@
 "migration": "0003_add_emailcontent_model.py",
 "rel_path": "kobo/apps/accounts/migrations/0003_add_emailcontent_model.py",
 "commit_sha": "3de4738fb711481b0a051aebd6229b1012e7b3a6",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -87823,7 +88362,9 @@
 "migration": "0004_socialappcustomdata.py",
 "rel_path": "kobo/apps/accounts/migrations/0004_socialappcustomdata.py",
 "commit_sha": "3de4738fb711481b0a051aebd6229b1012e7b3a6",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -88153,7 +88694,9 @@
 "migration": "0014_add_modify_qa_data_action.py",
 "rel_path": "kobo/apps/audit_log/migrations/0014_add_modify_qa_data_action.py",
 "commit_sha": "adb1719fc75b04e8e7140cd01e9d785467ecd600",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -88857,7 +89400,9 @@
 "migration": "0009_backfill_attachment_model.py",
 "rel_path": "kobo/apps/long_running_migrations/migrations/0009_backfill_attachment_model.py",
 "commit_sha": "7e269caa4d183fa93ee615e3fc79f0de5140cb19",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -90132,7 +90677,9 @@
 "migration": "0036_alter_instance_date_created_and_more.py",
 "rel_path": "kobo/apps/openrosa/apps/logger/migrations/0036_alter_instance_date_created_and_more.py",
 "commit_sha": "91d19095e46ff88cf0b2b0e6ffe3d5a0c71ea126",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -90256,7 +90803,9 @@
 "migration": "0043_add_new_columns_to_attachment.py",
 "rel_path": "kobo/apps/openrosa/apps/logger/migrations/0043_add_new_columns_to_attachment.py",
 "commit_sha": "11ffc2674c78512aa522a62a592e866105f4b165",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -90281,7 +90830,9 @@
 "migration": "0045_xform_add_pending_transfer.py",
 "rel_path": "kobo/apps/openrosa/apps/logger/migrations/0045_xform_add_pending_transfer.py",
 "commit_sha": "e86b238d2bb9ee8187dbcf3b7da3385152d134c6",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -91078,7 +91629,8 @@
 "rel_path": "kobo/apps/project_ownership/migrations/0004_create_proxy_and_add_invite_type.py",
 "commit_sha": "6840503041e0889e0bcf6169a28097f039abbea6",
 "flags": [
-"multi_add"
+"multi_add",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -92192,7 +92744,9 @@
 "migration": "0016_asset_settings.py",
 "rel_path": "kpi/migrations/0016_asset_settings.py",
 "commit_sha": "313ee6ff004eadbf8bc4453abe4c52b5959b6892",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -92523,7 +93077,8 @@
 "rel_path": "kpi/migrations/0034_alter_asset_file_name_and_file_type.py",
 "commit_sha": "fab7f6482cee9529b551a8bd6fc3e7177df594a2",
 "flags": [
-"multi_add"
+"multi_add",
+"renumbered"
 ],
 "operation_types": [
 "RenameField",
@@ -92542,7 +93097,8 @@
 "rel_path": "kpi/migrations/0035_nullable_asset_file_content.py",
 "commit_sha": "fab7f6482cee9529b551a8bd6fc3e7177df594a2",
 "flags": [
-"multi_add"
+"multi_add",
+"renumbered"
 ],
 "operation_types": [
 "AlterField"
@@ -92559,7 +93115,8 @@
 "rel_path": "kpi/migrations/0036_add_date_deleted_field_to_asset_file.py",
 "commit_sha": "fab7f6482cee9529b551a8bd6fc3e7177df594a2",
 "flags": [
-"multi_add"
+"multi_add",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -92590,7 +93147,9 @@
 "migration": "0038_add_data_sharing_to_asset.py",
 "rel_path": "kpi/migrations/0038_add_data_sharing_to_asset.py",
 "commit_sha": "5bf1055eb51e512f1bb4f0548183121fa0bbc833",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -92607,7 +93166,9 @@
 "migration": "0039_add_support_paired_data_to_asset_file.py",
 "rel_path": "kpi/migrations/0039_add_support_paired_data_to_asset_file.py",
 "commit_sha": "5bf1055eb51e512f1bb4f0548183121fa0bbc833",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AlterField"
@@ -92625,7 +93186,8 @@
 "rel_path": "kpi/migrations/0040_synchronous_export.py",
 "commit_sha": "8d4e9ee2ddb3d4714da83c0637b454b4c527348e",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel"
@@ -92641,7 +93203,8 @@
 "rel_path": "kpi/migrations/0041_asset_advanced_features.py",
 "commit_sha": "86c33f846a2662f0c8ef92894229aba2a79eff51",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -92704,7 +93267,9 @@
 "migration": "0045_project_view_export_task.py",
 "rel_path": "kpi/migrations/0045_project_view_export_task.py",
 "commit_sha": "426d8a5767c240df551f3d0e8417f37ecdb03d6d",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "CreateModel"
@@ -92737,7 +93302,9 @@
 "migration": "0048_remove_onetimeauthenticationkey.py",
 "rel_path": "kpi/migrations/0048_remove_onetimeauthenticationkey.py",
 "commit_sha": "6edd66c7ff7480ead03fdc59ba0fade2393acce4",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "DeleteModel"
 ],
@@ -92778,7 +93345,9 @@
 "migration": "0052_add_deployment_status_to_asset.py",
 "rel_path": "kpi/migrations/0052_add_deployment_status_to_asset.py",
 "commit_sha": "b6ddfa255a6090758c07c74701d6e6e9b98d04db",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "RunPython"
@@ -92860,7 +93429,9 @@
 "migration": "0059_assetexportsettings_date_created_and_more.py",
 "rel_path": "kpi/migrations/0059_assetexportsettings_date_created_and_more.py",
 "commit_sha": "91d19095e46ff88cf0b2b0e6ffe3d5a0c71ea126",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -92940,7 +93511,9 @@
 "migration": "0063_add_is_excluded_from_projects_list_to_asset.py",
 "rel_path": "kpi/migrations/0063_add_is_excluded_from_projects_list_to_asset.py",
 "commit_sha": "7ea3403d360e8f61b60afaab1cdbbe75827970b2",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -92956,7 +93529,8 @@
 "rel_path": "kpi/migrations/0064_create_projecthistorylogexporttask.py",
 "commit_sha": "994beaac75bd46afc19007800f5a57a291fb8064",
 "flags": [
-"multi_add"
+"multi_add",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel"
@@ -93588,7 +94162,8 @@
 "rel_path": "ix/pg_vector/tests/pg_vector_test/migrations/0001_initial.py",
 "commit_sha": "328d25e0d44d55639a3e5fb1a9f35c6e3ed9a72f",
 "flags": [
-"multi_add"
+"multi_add",
+"test_project"
 ],
 "operation_types": [
 "RunSQL",
@@ -93605,7 +94180,8 @@
 "rel_path": "ix/pg_vector/tests/pg_vector_test/migrations/0002_add_indexes.py",
 "commit_sha": "328d25e0d44d55639a3e5fb1a9f35c6e3ed9a72f",
 "flags": [
-"multi_add"
+"multi_add",
+"test_project"
 ],
 "operation_types": [
 "AddField"
@@ -94617,7 +95193,6 @@
 "rel_path": "contentcuration/contentcuration/migrations/0097_task.py",
 "commit_sha": "cd5a17acb80684ac27b143d0e9a09e5ce3a1eb84",
 "flags": [
-"moved_edited",
 "readded",
 "renamed"
 ],
@@ -94677,7 +95252,9 @@
 "migration": "0100_calculate_included_languages.py",
 "rel_path": "contentcuration/contentcuration/migrations/0100_calculate_included_languages.py",
 "commit_sha": "110eb01e4c4633949eae607d3199bb1c4b91f7e3",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -94689,7 +95266,9 @@
 "migration": "0101_extra_fields_json_field.py",
 "rel_path": "contentcuration/contentcuration/migrations/0101_extra_fields_json_field.py",
 "commit_sha": "999bd74b92004f330c00bc64617af30667655959",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunSQL",
 "RunSQL"
@@ -94800,7 +95379,9 @@
 "migration": "0108_mptt_tree_id_migration.py",
 "rel_path": "contentcuration/contentcuration/migrations/0108_mptt_tree_id_migration.py",
 "commit_sha": "01602755c05e73d7879a55ceedc02b5389cc44f9",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -94941,7 +95522,9 @@
 "migration": "0117_assessment_id_index.py",
 "rel_path": "contentcuration/contentcuration/migrations/0117_assessment_id_index.py",
 "commit_sha": "77d9f6bb30ddca10b3ebe7a58427ee6c9e7439da",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "SeparateDatabaseAndState"
 ],
@@ -95097,7 +95680,9 @@
 "migration": "0126_auto_20210219_2314.py",
 "rel_path": "contentcuration/contentcuration/migrations/0126_auto_20210219_2314.py",
 "commit_sha": "c5b24ddd4e6f4782c311cc2a64c410aab7065a2f",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -95343,7 +95928,9 @@
 "migration": "0137_channelhistory.py",
 "rel_path": "contentcuration/contentcuration/migrations/0137_channelhistory.py",
 "commit_sha": "74f59c2393e1323bd1ac5bd410c8044cb77acfdb",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "AddIndex"
@@ -95456,7 +96043,9 @@
 "migration": "0144_soft_delete_user.py",
 "rel_path": "contentcuration/contentcuration/migrations/0144_soft_delete_user.py",
 "commit_sha": "774b59ba208e94fbfecdd3507915891166594ea8",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "CreateModel"
@@ -95604,7 +96193,9 @@
 "migration": "0152_alter_assessmentitem_type.py",
 "rel_path": "contentcuration/contentcuration/migrations/0152_alter_assessmentitem_type.py",
 "commit_sha": "a3a59253c2e0e29137e2d3b46f01e8ca8c902f82",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -96112,7 +96703,9 @@
 "migration": "0009_contentnode_options.py",
 "rel_path": "contentcuration/kolibri_content/migrations/0009_contentnode_options.py",
 "commit_sha": "a4730cbfe6b55dfcba3498c7e72b661231c42d4e",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -96242,7 +96835,8 @@
 "rel_path": "contentcuration/kolibri_content/migrations/0016_contentnode_duration.py",
 "commit_sha": "5d6711a332c482026258ebb04d1b8c63970c135a",
 "flags": [
-"multi_add"
+"multi_add",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -96259,7 +96853,8 @@
 "rel_path": "contentcuration/kolibri_content/migrations/0017_alter_contentnode_kind.py",
 "commit_sha": "5d6711a332c482026258ebb04d1b8c63970c135a",
 "flags": [
-"multi_add"
+"multi_add",
+"renumbered"
 ],
 "operation_types": [
 "AlterField"
@@ -98006,7 +98601,9 @@
 "migration": "0006_exporter_options.py",
 "rel_path": "promgen/migrations/0006_exporter_options.py",
 "commit_sha": "3a97e70e225b7ef66eeeb1c99891fbd5a61082de",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "AlterUniqueTogether"
@@ -98240,7 +98837,9 @@
 "migration": "0019_sender_enabled.py",
 "rel_path": "promgen/migrations/0019_sender_enabled.py",
 "commit_sha": "c47101b0131b6dae225d4d37c058b7871bbaf0e0",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -102413,7 +103012,9 @@
 "migration": "0001_initial.py",
 "rel_path": "testapp/migrations/0001_initial.py",
 "commit_sha": "4f302e0d5328347217eb87b397e3abec3502a2cc",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -102441,7 +103042,9 @@
 "migration": "0002_test_unique_nullable_part1.py",
 "rel_path": "testapp/migrations/0002_test_unique_nullable_part1.py",
 "commit_sha": "5eec3e1926206c3a633897c42e8f6f621e1ee0c5",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -102455,7 +103058,9 @@
 "migration": "0003_test_unique_nullable_part2.py",
 "rel_path": "testapp/migrations/0003_test_unique_nullable_part2.py",
 "commit_sha": "5eec3e1926206c3a633897c42e8f6f621e1ee0c5",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "RenameField"
@@ -102472,7 +103077,9 @@
 "migration": "0004_test_unique_type_change_part1.py",
 "rel_path": "testapp/migrations/0004_test_unique_type_change_part1.py",
 "commit_sha": "853f5b5a9825d7b9f4f9ceb85c43d0367cdd380a",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "CreateModel"
@@ -102489,7 +103096,9 @@
 "migration": "0005_test_unique_type_change_part2.py",
 "rel_path": "testapp/migrations/0005_test_unique_type_change_part2.py",
 "commit_sha": "853f5b5a9825d7b9f4f9ceb85c43d0367cdd380a",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -102508,7 +103117,9 @@
 "migration": "0006_test_remove_onetoone_field_part1.py",
 "rel_path": "testapp/migrations/0006_test_remove_onetoone_field_part1.py",
 "commit_sha": "76a1317121fa1526eb3bc022dbe85f9921b69af8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -102522,7 +103133,9 @@
 "migration": "0007_test_remove_onetoone_field_part2.py",
 "rel_path": "testapp/migrations/0007_test_remove_onetoone_field_part2.py",
 "commit_sha": "76a1317121fa1526eb3bc022dbe85f9921b69af8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -102537,7 +103150,9 @@
 "migration": "0008_test_drop_table_with_foreign_key_reference_part1.py",
 "rel_path": "testapp/migrations/0008_test_drop_table_with_foreign_key_reference_part1.py",
 "commit_sha": "3dc0113fd8fce9f7ecd88619414137989ed35ac9",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -102553,7 +103168,9 @@
 "migration": "0009_test_drop_table_with_foreign_key_reference_part2.py",
 "rel_path": "testapp/migrations/0009_test_drop_table_with_foreign_key_reference_part2.py",
 "commit_sha": "3dc0113fd8fce9f7ecd88619414137989ed35ac9",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "DeleteModel",
 "DeleteModel"
@@ -102569,7 +103186,9 @@
 "migration": "0010_pizza_topping.py",
 "rel_path": "testapp/migrations/0010_pizza_topping.py",
 "commit_sha": "b310f179aaec6db164ccddba537172d78b28bb31",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -102586,7 +103205,8 @@
 "rel_path": "testapp/migrations/0011_test_unique_constraints.py",
 "commit_sha": "35bacff3bb7d27d96e05b3a434c74a5747b6df8e",
 "flags": [
-"merge_only"
+"merge_only",
+"test_project"
 ],
 "operation_types": [
 "CreateModel",
@@ -102606,7 +103226,9 @@
 "migration": "0012_test_indexes_retained_part1.py",
 "rel_path": "testapp/migrations/0012_test_indexes_retained_part1.py",
 "commit_sha": "70bcb3abea76e76d53c8f58d998960593cd7d833",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -102620,7 +103242,9 @@
 "migration": "0013_test_indexes_retained_part2.py",
 "rel_path": "testapp/migrations/0013_test_indexes_retained_part2.py",
 "commit_sha": "70bcb3abea76e76d53c8f58d998960593cd7d833",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "RenameField",
@@ -102639,7 +103263,9 @@
 "migration": "0014_test_rename_m2mfield_part1.py",
 "rel_path": "testapp/migrations/0014_test_rename_m2mfield_part1.py",
 "commit_sha": "853f5b5a9825d7b9f4f9ceb85c43d0367cdd380a",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -102655,7 +103281,9 @@
 "migration": "0015_test_rename_m2mfield_part2.py",
 "rel_path": "testapp/migrations/0015_test_rename_m2mfield_part2.py",
 "commit_sha": "853f5b5a9825d7b9f4f9ceb85c43d0367cdd380a",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RenameField"
 ],
@@ -102671,7 +103299,8 @@
 "rel_path": "testapp/migrations/0017_binarydata_testcheckconstraintwithunicode_and_more.py",
 "commit_sha": "d01c01e64274951d45489be65d96b76950ef0995",
 "flags": [
-"multi_add"
+"multi_add",
+"test_project"
 ],
 "operation_types": [
 "CreateModel"
@@ -102687,7 +103316,8 @@
 "rel_path": "testapp/migrations/0018_choice_question.py",
 "commit_sha": "4ae1e2449764e2895f2afd902cfcee0eb57586f2",
 "flags": [
-"multi_add"
+"multi_add",
+"test_project"
 ],
 "operation_types": [
 "CreateModel",
@@ -102705,7 +103335,8 @@
 "rel_path": "testapp/migrations/0019_customer_name_customer_address.py",
 "commit_sha": "130495303fd2b9340923ae0ade7b9f9e8b774ad7",
 "flags": [
-"multi_add"
+"multi_add",
+"test_project"
 ],
 "operation_types": [
 "CreateModel",
@@ -102722,7 +103353,9 @@
 "migration": "0020_autofield_to_bigautofield.py",
 "rel_path": "testapp/migrations/0020_autofield_to_bigautofield.py",
 "commit_sha": "b02c82106209c9eade32a8f1302bebab1983cdec",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -102737,7 +103370,9 @@
 "migration": "0021_multiple_autofield_to_bigauto.py",
 "rel_path": "testapp/migrations/0021_multiple_autofield_to_bigauto.py",
 "commit_sha": "b02c82106209c9eade32a8f1302bebab1983cdec",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -102756,7 +103391,10 @@
 "migration": "0022_timezone.py",
 "rel_path": "testapp/migrations/0022_timezone.py",
 "commit_sha": "cd4c142c3af09d86e71f58c87991865f83513190",
-"flags": [],
+"flags": [
+"renumbered",
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -102770,7 +103408,9 @@
 "migration": "0023_number.py",
 "rel_path": "testapp/migrations/0023_number.py",
 "commit_sha": "40f08bada531ee04a3535bb190ccaaf8771e80fc",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -102784,7 +103424,9 @@
 "migration": "0024_publisher_book.py",
 "rel_path": "testapp/migrations/0024_publisher_book.py",
 "commit_sha": "422cc3dedec2491997c1423f6b99bd25088ed105",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -102800,7 +103442,9 @@
 "migration": "0025_modelwithnullablefieldsofdifferenttypes.py",
 "rel_path": "testapp/migrations/0025_modelwithnullablefieldsofdifferenttypes.py",
 "commit_sha": "4df6db39482931af94fd58120b35e7e504f788a6",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -103560,7 +104204,9 @@
 "migration": "0019_update_disabled_accounts_aliases.py",
 "rel_path": "modoboa/admin/migrations/0019_update_disabled_accounts_aliases.py",
 "commit_sha": "b0e308034c7b09543067d84a90cc16d0e9da9c05",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -103572,7 +104218,9 @@
 "migration": "0020_auto_20210130_2226.py",
 "rel_path": "modoboa/admin/migrations/0020_auto_20210130_2226.py",
 "commit_sha": "b0e308034c7b09543067d84a90cc16d0e9da9c05",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -104308,7 +104956,8 @@
 "rel_path": "modoboa/core/migrations/0002_delete_extension.py",
 "commit_sha": "dde98c235c4438e2eef37263e446b14bc369efb5",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "DeleteModel"
@@ -104586,7 +105235,9 @@
 "migration": "0019_auto_20200121_1659.py",
 "rel_path": "modoboa/core/migrations/0019_auto_20200121_1659.py",
 "commit_sha": "f8d5f072f801d68423097486e3142690b337e850",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel",
 "AlterUniqueTogether"
@@ -105342,7 +105993,8 @@
 "rel_path": "modoboa/relaydomains/migrations/0003_auto_20170116_1508.py",
 "commit_sha": "2e6b17655fb07b48af06c9b73db6c18dd291823b",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -105360,7 +106012,9 @@
 "migration": "0004_auto_20161105_1424.py",
 "rel_path": "modoboa/relaydomains/migrations/0004_auto_20161105_1424.py",
 "commit_sha": "2e6b17655fb07b48af06c9b73db6c18dd291823b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -105378,7 +106032,9 @@
 "migration": "0005_auto_20161105_1426.py",
 "rel_path": "modoboa/relaydomains/migrations/0005_auto_20161105_1426.py",
 "commit_sha": "2e6b17655fb07b48af06c9b73db6c18dd291823b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -107612,7 +108268,9 @@
 "migration": "0012_remove_addon_public_stats.py",
 "rel_path": "src/olympia/addons/migrations/0012_remove_addon_public_stats.py",
 "commit_sha": "332e509326c57485ad5d06c94109b00f8290ec26",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -107752,7 +108410,9 @@
 "migration": "0021_auto_20200909_1302.py",
 "rel_path": "src/olympia/addons/migrations/0021_auto_20200909_1302.py",
 "commit_sha": "d266b94e507e9d24fb09cdf317050ff1f2f7c6a4",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -107891,7 +108551,9 @@
 "migration": "0030_auto_20210118_1527.py",
 "rel_path": "src/olympia/addons/migrations/0030_auto_20210118_1527.py",
 "commit_sha": "147160d260167f1725201532c95785ec9739196d",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RemoveField",
 "RemoveField",
@@ -112859,7 +113521,9 @@
 "migration": "0039_auto_20200923_1808.py",
 "rel_path": "src/olympia/scanners/migrations/0039_auto_20200923_1808.py",
 "commit_sha": "38e559066c05cb2a69b45eaea0906b63fcdec27d",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -114149,7 +114813,9 @@
 "migration": "0006_create_switch_for_fenix_build_ids.py",
 "rel_path": "src/olympia/stats/migrations/0006_create_switch_for_fenix_build_ids.py",
 "commit_sha": "242fc44fbc3a43626c03b0553661f4e4df3ecec0",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -114375,7 +115041,9 @@
 "migration": "0001_initial.py",
 "rel_path": "src/olympia/translations/tests/testapp/migrations/0001_initial.py",
 "commit_sha": "35b1260c4f3df07a39b9743d043ff5567473cacf",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -114646,7 +115314,9 @@
 "migration": "0015_clear_bad_homepage_url_data.py",
 "rel_path": "src/olympia/users/migrations/0015_clear_bad_homepage_url_data.py",
 "commit_sha": "11233891cf6c93e63c9f1d15230419503fc2e0b8",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -117939,7 +118609,9 @@
 "migration": "0034_batch_delete_non_migrated_users.py",
 "rel_path": "kitsune/users/migrations/0034_batch_delete_non_migrated_users.py",
 "commit_sha": "5dae34569cea93093f0a7f77a6ae14dc3784de4d",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -118877,7 +119549,9 @@
 "migration": "0020_alter_campaignpage_topics.py",
 "rel_path": "foundation_cms/campaigns/migrations/0020_alter_campaignpage_topics.py",
 "commit_sha": "1664050a804ec17ab7d6b97c4de678b8084a3106",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -119687,7 +120361,9 @@
 "migration": "0072_alter_generalpage_topics_alter_homepage_topics.py",
 "rel_path": "foundation_cms/core/migrations/0072_alter_generalpage_topics_alter_homepage_topics.py",
 "commit_sha": "1664050a804ec17ab7d6b97c4de678b8084a3106",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -123153,7 +123829,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0006_rename_contentauthor_profile.py",
 "commit_sha": "5bd20f9a9284c2edf7fe2de030a0d6ddf546bb20",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RenameModel"
@@ -123169,7 +123846,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0007_profile_intro_tagline.py",
 "commit_sha": "5bd20f9a9284c2edf7fe2de030a0d6ddf546bb20",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -123188,7 +123866,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0008_research_hub_site_structure.py",
 "commit_sha": "f621fd3bdc6ed70ecff28d536b2f1ec3c5ac70a5",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -123406,7 +124085,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0018_researchdetailpage_cover_image.py",
 "commit_sha": "391a2095544855cc455b90282df5ce68a7cccec8",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -123423,7 +124103,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0019_researchlibrarypage_banner_image.py",
 "commit_sha": "e10318a6075a10e799bb8bc5618724c06cd99656",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -123459,7 +124140,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0021_researchlandingpage_banner_image.py",
 "commit_sha": "bf721a649d5a5cde088b3353223bc3daa2c811d5",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -123476,7 +124158,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0022_researchlibrarypage_results_count.py",
 "commit_sha": "233ab9760d1ea8ccf3232519a62c911d5ba4d60a",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -123512,7 +124195,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0024_researchauthorsindexpage_banner_image.py",
 "commit_sha": "8dd1dfc7c97a604a8f29821f01eb4765409ebf06",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -123731,7 +124415,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0035_auto_20220706_1126.py",
 "commit_sha": "25557093118c9bcb186b706cfa83d60aac3f2408",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterModelOptions",
@@ -123751,7 +124436,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0037_auto_20220706_1136.py",
 "commit_sha": "25557093118c9bcb186b706cfa83d60aac3f2408",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterField",
@@ -123788,7 +124474,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0039_buyersguidearticlepage_buyersguideeditorialcontentindexpage.py",
 "commit_sha": "0d94b9962be4b84d50046e0b79922caa83a57d50",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -123888,7 +124575,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0043_add_buyersguidearticlepage_details_and_relations.py",
 "commit_sha": "d5496227b2e778341151e70eb1ba5eb5ce910a07",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -124074,7 +124762,6 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0047_update_searchimage_label_and_help_text.py",
 "commit_sha": "99a19bcbf2c58af441842a8418675ffb46989440",
 "flags": [
-"moved_edited",
 "readded",
 "renamed"
 ],
@@ -124460,7 +125147,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0059_buyersguidecampaignpage.py",
 "commit_sha": "380935c0cffea7368310290fa6a65aff17efb5e9",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel"
@@ -124476,7 +125164,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0060_buyersguidecampaignpage_donationmodal_relation.py",
 "commit_sha": "380935c0cffea7368310290fa6a65aff17efb5e9",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel"
@@ -125153,7 +125842,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0092_add_about_block_to_libraries_landing_page.py",
 "commit_sha": "ca0d71e77f0136be77fc3581e056a50f2b6a962b",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -125208,7 +125898,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0095_donationmodal_donate_url.py",
 "commit_sha": "39994e296db7273ec3435bf09c7f3c6974ad14d4",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -125225,7 +125916,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0096_rcclandingpagefeaturedauthorsrelation_researchlandingpagefeaturedauthorsrelation.py",
 "commit_sha": "82c8555feb4d46ab3d0d3b8a439aadf173a9096c",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -125243,7 +125935,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0097_pni_increase_char_limit.py",
 "commit_sha": "82c8555feb4d46ab3d0d3b8a439aadf173a9096c",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterField",
@@ -125500,7 +126193,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0111_alter_productpagecategory_category.py",
 "commit_sha": "d06dd2fd92b907552b5734afe514196798124ac5",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterField"
@@ -125517,7 +126211,8 @@
 "rel_path": "foundation_cms/legacy_apps/wagtailpages/migrations/0112_fix_pni_category_slugs.py",
 "commit_sha": "d06dd2fd92b907552b5734afe514196798124ac5",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -128209,7 +128904,9 @@
 "migration": "0033_nothingpersonalproductcollectionpage.py",
 "rel_path": "foundation_cms/nothing_personal/migrations/0033_nothingpersonalproductcollectionpage.py",
 "commit_sha": "ca3773ebf47e1b699962ed3f8fc6982ef9552517",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -128315,7 +129012,9 @@
 "migration": "0038_alter_nothingpersonalarticlecollectionpage_body_and_more.py",
 "rel_path": "foundation_cms/nothing_personal/migrations/0038_alter_nothingpersonalarticlecollectionpage_body_and_more.py",
 "commit_sha": "56dda978dc6a4ab65dbbbfd02dad3da7c911ab3e",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -128601,7 +129300,9 @@
 "migration": "0051_alter_nothingpersonalarticlecollectionpage_topics_and_more.py",
 "rel_path": "foundation_cms/nothing_personal/migrations/0051_alter_nothingpersonalarticlecollectionpage_topics_and_more.py",
 "commit_sha": "1664050a804ec17ab7d6b97c4de678b8084a3106",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -135362,7 +136063,9 @@
 "migration": "0054_auto_20180320_0842.py",
 "rel_path": "muckrock/foia/migrations/0054_auto_20180320_0842.py",
 "commit_sha": "14fb72b02bd052e60900e28ebc13ad168fbbba3b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -135374,7 +136077,9 @@
 "migration": "0055_auto_20180323_1222.py",
 "rel_path": "muckrock/foia/migrations/0055_auto_20180323_1222.py",
 "commit_sha": "14fb72b02bd052e60900e28ebc13ad168fbbba3b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterModelOptions",
 "RemoveField",
@@ -140052,7 +140757,9 @@
 "migration": "0061_reviewagencytask_email.py",
 "rel_path": "muckrock/task/migrations/0061_reviewagencytask_email.py",
 "commit_sha": "84596eeb7de647aa8361b32387e0d3aa9c75b187",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -141050,7 +141757,9 @@
 "migration": "0006_apprelease_changelog.py",
 "rel_path": "nextcloudappstore/core/migrations/0006_apprelease_changelog.py",
 "commit_sha": "f55e91123fb301516b6f30945e625ea48b6345e7",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -143340,7 +144049,9 @@
 "migration": "0001_initial.py",
 "rel_path": "demo/annuaire/migrations/0001_initial.py",
 "commit_sha": "758b07d453e779342e769876d0bf91d4e5d77f65",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -143356,7 +144067,9 @@
 "migration": "0001_initial.py",
 "rel_path": "demo/home/migrations/0001_initial.py",
 "commit_sha": "758b07d453e779342e769876d0bf91d4e5d77f65",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -143370,7 +144083,9 @@
 "migration": "0002_create_homepage.py",
 "rel_path": "demo/home/migrations/0002_create_homepage.py",
 "commit_sha": "758b07d453e779342e769876d0bf91d4e5d77f65",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -143382,7 +144097,9 @@
 "migration": "0003_customcontentpage.py",
 "rel_path": "demo/home/migrations/0003_customcontentpage.py",
 "commit_sha": "1d13b75d082d2824fc5069dd9795c3019b8f50b0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -144769,7 +145486,9 @@
 "migration": "0062_alter_blogentrypage_body_alter_blogindexpage_body.py",
 "rel_path": "sites_conformes/blog/migrations/0062_alter_blogentrypage_body_alter_blogindexpage_body.py",
 "commit_sha": "6392583aaf397866dd4a502f41b4a410e12130d8",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -158435,7 +159154,9 @@
 "migration": "0005_add_timestamp_to_nowdoing.py",
 "rel_path": "foundation/organisation/migrations/0005_add_timestamp_to_nowdoing.py",
 "commit_sha": "d780447c9746d2ff5e21e5249089e4e0cf1dfcb3",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -159428,7 +160149,9 @@
 "migration": "0008_add_date_fields_indexing.py",
 "rel_path": "onadata/apps/logger/migrations/0008_add_date_fields_indexing.py",
 "commit_sha": "4ad42526cfdd5e727463c138dba304b3a16029a3",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "SeparateDatabaseAndState"
 ],
@@ -161355,7 +162078,9 @@
 "migration": "0012_metadata_extra_data.py",
 "rel_path": "onadata/apps/main/migrations/0012_metadata_extra_data.py",
 "commit_sha": "1a27e85c8efcc2607da6df44319501105bf54cfb",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -161480,7 +162205,9 @@
 "migration": "0020_alter_passwordhistory_per_user_unique.py",
 "rel_path": "onadata/apps/main/migrations/0020_alter_passwordhistory_per_user_unique.py",
 "commit_sha": "8e94e99e67cd3464095034678a867d00d1e1f5c5",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField",
 "AlterUniqueTogether"
@@ -162361,7 +163088,9 @@
 "migration": "0025_creature_initiative_bonus.py",
 "rel_path": "api_v2/migrations/0025_creature_initiative_bonus.py",
 "commit_sha": "9e51410b9c4928dd966588143baed57f0a66a5bc",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -162439,7 +163168,9 @@
 "migration": "0027_image.py",
 "rel_path": "api_v2/migrations/0027_image.py",
 "commit_sha": "915c8611ba553d2c9fa50d3e841ea368e43fe4d7",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -163542,7 +164273,9 @@
 "migration": "0080_alter_spell_target_type_nullable.py",
 "rel_path": "api_v2/migrations/0080_alter_spell_target_type_nullable.py",
 "commit_sha": "071612460a40106603334aaf16ddb415cfe9bc7e",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -165982,7 +166715,9 @@
 "migration": "0005_change_ccx_coach_to_staff.py",
 "rel_path": "lms/djangoapps/ccx/migrations/0005_change_ccx_coach_to_staff.py",
 "commit_sha": "8c3224b4f070f6614fbebd07c1e2802e1365b42e",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -173917,7 +174652,9 @@
 "migration": "0023_userdetail_contributor_uid.py",
 "rel_path": "osmchadjango/changeset/migrations/0023_userdetail_contributor_uid.py",
 "commit_sha": "fcbef4eae283448f42727980b5c24c6d8b3aadee",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -174447,7 +175184,9 @@
 "migration": "0053_auto_20201105_1229.py",
 "rel_path": "osmchadjango/changeset/migrations/0053_auto_20201105_1229.py",
 "commit_sha": "26dfc588ff2715e284abf6783faed82a62cfce3d",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -176626,7 +177365,9 @@
 "migration": "0026_auto_20220909_2321.py",
 "rel_path": "calaccess_raw/migrations/0026_auto_20220909_2321.py",
 "commit_sha": "046591cf5f9b5d159e289f77fb5a4c933ba14510",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "DeleteModel",
 "DeleteModel"
@@ -176748,7 +177489,9 @@
 "migration": "0001_initial.py",
 "rel_path": "pgpubsub/tests/migrations/0001_initial.py",
 "commit_sha": "b0f159f111d154cc583438f4231d76c79dc4c73b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -176771,7 +177514,9 @@
 "migration": "0002_auto_20230411_0829.py",
 "rel_path": "pgpubsub/tests/migrations/0002_auto_20230411_0829.py",
 "commit_sha": "86e0507b190bc9492952a7030a4aedb7ba11a319",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "AlterField"
@@ -176788,7 +177533,9 @@
 "migration": "0004_alter_media_id.py",
 "rel_path": "pgpubsub/tests/migrations/0004_alter_media_id.py",
 "commit_sha": "8d7e2aa3bc4ebbfc38afc1b1666ed1ac64b65f49",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -176803,7 +177550,9 @@
 "migration": "0005_rename_id_media_key.py",
 "rel_path": "pgpubsub/tests/migrations/0005_rename_id_media_key.py",
 "commit_sha": "8d7e2aa3bc4ebbfc38afc1b1666ed1ac64b65f49",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RenameField"
 ],
@@ -176818,7 +177567,9 @@
 "migration": "0006_child_parent.py",
 "rel_path": "pgpubsub/tests/migrations/0006_child_parent.py",
 "commit_sha": "3fd0ad059612a417067cc0e2c06c69d693a2d36f",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -176834,7 +177585,9 @@
 "migration": "0008_alter_parent_key.py",
 "rel_path": "pgpubsub/tests/migrations/0008_alter_parent_key.py",
 "commit_sha": "3fd0ad059612a417067cc0e2c06c69d693a2d36f",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -176849,7 +177602,9 @@
 "migration": "0009_auto_20230522_0720.py",
 "rel_path": "pgpubsub/tests/migrations/0009_auto_20230522_0720.py",
 "commit_sha": "d26bb7fee0cbeb9b71c1e0ebb68789f43d81e5bf",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -176863,7 +177618,9 @@
 "migration": "0010_media_store_id.py",
 "rel_path": "pgpubsub/tests/migrations/0010_media_store_id.py",
 "commit_sha": "8d5af8e0b3a458bc6bc0447f5b6041aa08c44afb",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -177230,7 +177987,9 @@
 "migration": "0001_initial.py",
 "rel_path": "examples/regular-django/example/users/migrations/0001_initial.py",
 "commit_sha": "3bcb8e4da8baef177e6aa1b74d75588bb288d5f7",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -177244,7 +178003,9 @@
 "migration": "0001_initial.py",
 "rel_path": "demo/migrations/0001_initial.py",
 "commit_sha": "cfa4f8daab2834c25a957e2d159c2796975b94e9",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -177258,7 +178019,9 @@
 "migration": "0002_demo_master_version.py",
 "rel_path": "demo/migrations/0002_demo_master_version.py",
 "commit_sha": "cfa4f8daab2834c25a957e2d159c2796975b94e9",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -177273,7 +178036,9 @@
 "migration": "0003_alter_demo_id.py",
 "rel_path": "demo/migrations/0003_alter_demo_id.py",
 "commit_sha": "8495090b74e9310b2e6a719abd4f7fecd0eb7181",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -178372,7 +179137,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0003_offtopicchannelname.py",
 "commit_sha": "717f3804d2998618b3c345bd9cbb4b42703858c9",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel"
@@ -179097,7 +179863,9 @@
 "migration": "0045_add_plural_name_for_log_entry.py",
 "rel_path": "pydis_site/apps/api/migrations/0045_add_plural_name_for_log_entry.py",
 "commit_sha": "673cc3bd89056d288451085488ae6f1f67cc1e21",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterModelOptions"
 ],
@@ -179126,7 +179894,9 @@
 "migration": "0047_active_infractions_migration.py",
 "rel_path": "pydis_site/apps/api/migrations/0047_active_infractions_migration.py",
 "commit_sha": "48617b0425bb6b4c7f253f9b44363432658c2f1c",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython",
 "RunPython"
@@ -179139,7 +179909,9 @@
 "migration": "0048_add_infractions_unique_constraints_active.py",
 "rel_path": "pydis_site/apps/api/migrations/0048_add_infractions_unique_constraints_active.py",
 "commit_sha": "48617b0425bb6b4c7f253f9b44363432658c2f1c",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddConstraint"
 ],
@@ -179153,7 +179925,9 @@
 "migration": "0049_deletedmessage_attachments.py",
 "rel_path": "pydis_site/apps/api/migrations/0049_deletedmessage_attachments.py",
 "commit_sha": "4b58cf53a7931ab0b3091266afa6e15dd0b985a0",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField"
 ],
@@ -179168,7 +179942,9 @@
 "migration": "0049_offensivemessage.py",
 "rel_path": "pydis_site/apps/api/migrations/0049_offensivemessage.py",
 "commit_sha": "f06148f6efb89e85a8dfad60cce21d5f6b95d505",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -179213,7 +179989,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0051_create_news_setting.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -179241,7 +180018,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0052_offtopicchannelname_used.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -179258,7 +180036,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0052_remove_user_avatar_hash.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "RemoveField"
@@ -179275,7 +180054,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0053_user_roles_to_array.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "RemoveField",
@@ -179293,7 +180073,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0054_user_invalidate_unknown_role.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "AlterField"
@@ -179310,7 +180091,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0055_reminder_mentions.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -179327,7 +180109,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0056_allow_blank_user_roles.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "AlterField"
@@ -179344,7 +180127,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0058_create_new_filterlist_model.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -179362,7 +180146,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0059_populate_filterlists.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -179376,7 +180161,8 @@
 "rel_path": "pydis_site/apps/api/migrations/0060_populate_filterlists_fix.py",
 "commit_sha": "0ec3148228d7c13a35626059cffdad9dbb0670c2",
 "flags": [
-"readded"
+"readded",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -180217,7 +181003,9 @@
 "migration": "0010_uid_db_index.py",
 "rel_path": "social_django/migrations/0010_uid_db_index.py",
 "commit_sha": "10807401046d6af4c3f279a51a9214174931a87b",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -183310,7 +184098,8 @@
 "rel_path": "apps/sponsors/migrations/0062_auto_20211111_1529.py",
 "commit_sha": "6da68d4b5af911f2730954f623ee9f828cf33e9b",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterField",
@@ -185777,7 +186566,9 @@
 "migration": "0011_fix_submission_number.py",
 "rel_path": "submission/migrations/0011_fix_submission_number.py",
 "commit_sha": "85f9fbbb8141c38d5d4ce44297443932b9ff60fc",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "RunPython"
 ],
@@ -185932,7 +186723,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/test_app/migrations/0001_initial.py",
 "commit_sha": "1c250cbbc2e725bd1bc7b8d248d03767405cda6a",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -185946,7 +186739,9 @@
 "migration": "0002_relationalchild_relationalparent_foriegnchild.py",
 "rel_path": "tests/test_app/migrations/0002_relationalchild_relationalparent_foriegnchild.py",
 "commit_sha": "0d6c1a721eaa3d45d01fe18736c9c5b7904d7824",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -185964,7 +186759,9 @@
 "migration": "0003_alter_foriegnchild_parent_and_more.py",
 "rel_path": "tests/test_app/migrations/0003_alter_foriegnchild_parent_and_more.py",
 "commit_sha": "da5248e3bf565a4d764b497463cec158dd3adb3d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -185982,7 +186779,9 @@
 "migration": "0004_alter_foriegnchild_parent.py",
 "rel_path": "tests/test_app/migrations/0004_alter_foriegnchild_parent.py",
 "commit_sha": "da5248e3bf565a4d764b497463cec158dd3adb3d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -185997,7 +186796,9 @@
 "migration": "0005_alter_foriegnchild_parent.py",
 "rel_path": "tests/test_app/migrations/0005_alter_foriegnchild_parent.py",
 "commit_sha": "da5248e3bf565a4d764b497463cec158dd3adb3d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -186012,7 +186813,9 @@
 "migration": "0006_asynctodoitem.py",
 "rel_path": "tests/test_app/migrations/0006_asynctodoitem.py",
 "commit_sha": "d11b39a111787bc7212278f044c4fabda2fb6e81",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -186026,7 +186829,9 @@
 "migration": "0007_asyncrelationalchild_asyncrelationalparent_and_more.py",
 "rel_path": "tests/test_app/migrations/0007_asyncrelationalchild_asyncrelationalparent_and_more.py",
 "commit_sha": "d11b39a111787bc7212278f044c4fabda2fb6e81",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -186044,7 +186849,9 @@
 "migration": "0008_alter_asynctodoitem_text_alter_todoitem_text.py",
 "rel_path": "tests/test_app/migrations/0008_alter_asynctodoitem_text_alter_todoitem_text.py",
 "commit_sha": "5c1301b120d93a12c7a156f41587ced9729cb72c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -186303,7 +187110,9 @@
 "migration": "0016_remove_dbtaskresult_django_task_new_ordering_idx_and_more.py",
 "rel_path": "django_tasks_db/migrations/0016_remove_dbtaskresult_django_task_new_ordering_idx_and_more.py",
 "commit_sha": "5aee9fc0601314800d567649c9352de989b7a6c1",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AlterModelOptions",
 "AlterField",
@@ -190489,7 +191298,8 @@
 "rel_path": "backend/seed/migrations/0054_remove_same_column_in_mappings.py",
 "commit_sha": "7cbaa6d6acd4a495927d9ec78974fc19abf2a76e",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -190503,7 +191313,8 @@
 "rel_path": "backend/seed/migrations/0055_split_multiple_mappings.py",
 "commit_sha": "4d3bdf3b3094a4c839df872281823b9404dc985d",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -190518,7 +191329,8 @@
 "commit_sha": "4d3bdf3b3094a4c839df872281823b9404dc985d",
 "flags": [
 "readded",
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -190744,7 +191556,8 @@
 "rel_path": "backend/seed/migrations/0068_green_assessments.py",
 "commit_sha": "041a07b4e0c78f6cb286ee520af5105d60779f0c",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -191829,7 +192642,8 @@
 "commit_sha": "f19d558b4f5c3044d1731612185eeb3ba398113f",
 "flags": [
 "readded",
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -191893,7 +192707,8 @@
 "commit_sha": "f19d558b4f5c3044d1731612185eeb3ba398113f",
 "flags": [
 "readded",
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -192004,7 +192819,8 @@
 "rel_path": "backend/seed/migrations/0115_rehash_postal_code.py",
 "commit_sha": "5e8115ff185ddcbc2dc2e618920a572d6f691372",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -192018,7 +192834,8 @@
 "rel_path": "backend/seed/migrations/0116_auto_20191219_1606.py",
 "commit_sha": "6f1fd9c69b56d043b4c0214d6d1106d89c8004cf",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -192032,7 +192849,8 @@
 "rel_path": "backend/seed/migrations/0117_columnmappingpreset.py",
 "commit_sha": "ad3811cda50acb28f0d15f09ddd7ecdc28e73c69",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -192049,7 +192867,8 @@
 "rel_path": "backend/seed/migrations/0118_match_merge_link_all_orgs.py",
 "commit_sha": "10a78b82faf6566ee52b1647a581fd6292e0adb7",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -192106,7 +192925,8 @@
 "rel_path": "backend/seed/migrations/0122_auto_20200303_1428.py",
 "commit_sha": "7877560fe2a887ff8232050f234685b270b6c1a0",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython",
@@ -192124,7 +192944,8 @@
 "rel_path": "backend/seed/migrations/0123_auto_20200324_1424.py",
 "commit_sha": "99bcafef6b5c378d17a4df7b86c3cd26a107a6fc",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterField"
@@ -192141,7 +192962,8 @@
 "rel_path": "backend/seed/migrations/0124_auto_20200323_1509.py",
 "commit_sha": "99bcafef6b5c378d17a4df7b86c3cd26a107a6fc",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterField"
@@ -192158,7 +192980,8 @@
 "rel_path": "backend/seed/migrations/0125_dq_refactor.py",
 "commit_sha": "e7bb315a77e435edd54d5c8866445d2b5f149525",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -192446,7 +193269,8 @@
 "rel_path": "backend/seed/migrations/0140_postofficeemail_postofficeemailtemplate.py",
 "commit_sha": "9bd80489a621d160e00085d91c675da40cdf401f",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -192501,7 +193325,8 @@
 "rel_path": "backend/seed/migrations/0141_propertymeasure_useful_life.py",
 "commit_sha": "b78e61455b12589161911080ad6ca08f09ec40aa",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -192518,7 +193343,8 @@
 "rel_path": "backend/seed/migrations/0142_columnlistprofile_derived_columns.py",
 "commit_sha": "f404a2f68e45162ee4d47fee3b160c68f491b16a",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -192535,7 +193361,8 @@
 "rel_path": "backend/seed/migrations/0143_auto_20210614_2058.py",
 "commit_sha": "ee3101cbe09a0fa4762e0b1692e8a70aa7257aa6",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterField",
@@ -192585,7 +193412,8 @@
 "rel_path": "backend/seed/migrations/0148_auto_20210712_2134.py",
 "commit_sha": "fc9a101edca5a47172dcea9416f5517c0cd49b62",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterModelOptions",
@@ -192865,7 +193693,8 @@
 "rel_path": "backend/seed/migrations/0163_add_bae_assets_to_buildingsync_default_profile.py",
 "commit_sha": "c5ed830609c81f8d3139a9c7d0cca1d50dbe335f",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -192903,7 +193732,8 @@
 "rel_path": "backend/seed/migrations/0165_column_column_description.py",
 "commit_sha": "71b337ce5a03705505557278fd2feb91f4107c43",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -192965,7 +193795,8 @@
 "rel_path": "backend/seed/migrations/0168_datalogger_identifier.py",
 "commit_sha": "a95d5b6e91761823da7b00574549cf3618286718",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField"
@@ -192996,7 +193827,8 @@
 "rel_path": "backend/seed/migrations/0170_column_derived_column.py",
 "commit_sha": "7a70240c29cda6affcb674062ab5d9b3b426d03f",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -193014,7 +193846,8 @@
 "rel_path": "backend/seed/migrations/0171_auto_20220628_2059.py",
 "commit_sha": "ad0bea89f11b46decd6fb946274621677f78253f",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -193046,7 +193879,8 @@
 "rel_path": "backend/seed/migrations/0173_update_bae_assets.py",
 "commit_sha": "d6a2bf6febe9b2c75f72a0fd448bdf88abc5b63f",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunPython"
@@ -193090,7 +193924,8 @@
 "rel_path": "backend/seed/migrations/0176_dataview_dataviewparameter.py",
 "commit_sha": "bb49f871cb96c6b6e8383b0866fe963d3b9d09c5",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -193108,7 +193943,8 @@
 "rel_path": "backend/seed/migrations/0177_compliance_metric.py",
 "commit_sha": "e8f0ff4dcc9dd18641c954caec354ce4f6b7cfc3",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "CreateModel",
@@ -194048,7 +194884,8 @@
 "rel_path": "backend/seed/migrations/0219_auto_20240604_1605.py",
 "commit_sha": "64134a2c298e83637fe8b0c8350f44ea3f2c743a",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AddField",
@@ -194251,7 +195088,8 @@
 "rel_path": "backend/seed/migrations/0230_alter_event_cycle.py",
 "commit_sha": "1c1dac42cc4eef6846db2e34454c1220b22c2cea",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "AlterField"
@@ -194621,7 +195459,8 @@
 "rel_path": "backend/seed/migrations/0250_remove_goal_current_cycle_goal_partner_note_and_more.py",
 "commit_sha": "1188c38849a6280a66c186d860a537fb5e40b11d",
 "flags": [
-"renamed"
+"renamed",
+"renumbered"
 ],
 "operation_types": [
 "RunSQL",
@@ -197268,7 +198107,9 @@
 "migration": "0002_newsandevents_summary_en_newsandevents_summary_ru_and_more.py",
 "rel_path": "core/migrations/0002_newsandevents_summary_en_newsandevents_summary_ru_and_more.py",
 "commit_sha": "2c291d6390a2d2d50f7ec30e8be9878b60f0ee56",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -197337,7 +198178,9 @@
 "migration": "0002_course_summary_en_course_summary_ru_course_title_en_and_more.py",
 "rel_path": "course/migrations/0002_course_summary_en_course_summary_ru_course_title_en_and_more.py",
 "commit_sha": "2c291d6390a2d2d50f7ec30e8be9878b60f0ee56",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -197486,7 +198329,9 @@
 "migration": "0002_choice_choice_en_choice_choice_ru_and_more.py",
 "rel_path": "quiz/migrations/0002_choice_choice_en_choice_choice_ru_and_more.py",
 "commit_sha": "2c291d6390a2d2d50f7ec30e8be9878b60f0ee56",
-"flags": [],
+"flags": [
+"renumbered"
+],
 "operation_types": [
 "AddField",
 "AddField",
@@ -197638,7 +198483,9 @@
 "migration": "0001_initial.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0001_initial.py",
 "commit_sha": "c85ee11a75aefee390dbdf76619f09e3f183b9ae",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -197652,7 +198499,9 @@
 "migration": "0002_foreignmodel_manymanymodel_relatedfieldmodel.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0002_foreignmodel_manymanymodel_relatedfieldmodel.py",
 "commit_sha": "2703d07d4319ad925a80a15c826e7fff56f799a7",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -197670,7 +198519,9 @@
 "migration": "0003_notdisplayedmodel.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0003_notdisplayedmodel.py",
 "commit_sha": "0fbcb6218abf7e375cbb1618fa9bb5111bac7e9c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -197684,7 +198535,9 @@
 "migration": "0004_specialfieldsmodel.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0004_specialfieldsmodel.py",
 "commit_sha": "bdcc72d832f04946bba4b6d6cbdfdee97aa9a563",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -197698,7 +198551,9 @@
 "migration": "0005_specialfieldsmodel_list_datas.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0005_specialfieldsmodel_list_datas.py",
 "commit_sha": "190cb62a44deb5d5dc7e111afcbe697b012ecbe0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -197713,7 +198568,9 @@
 "migration": "0006_specialfieldsmodel_this_is_crazy.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0006_specialfieldsmodel_this_is_crazy.py",
 "commit_sha": "c556d37e1f2df69ce6e44df89540176566935e8d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -197728,7 +198585,9 @@
 "migration": "0007_auto_20210503_1516.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0007_auto_20210503_1516.py",
 "commit_sha": "c556d37e1f2df69ce6e44df89540176566935e8d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "RemoveField"
@@ -197745,7 +198604,9 @@
 "migration": "0008_auto_20220128_1022.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0008_auto_20220128_1022.py",
 "commit_sha": "6131e473c9b4b5460b5ce4eccb82bfc1e6b99fc6",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "RemoveField",
@@ -197769,7 +198630,9 @@
 "migration": "0009_specialfieldsmodel_binary.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0009_specialfieldsmodel_binary.py",
 "commit_sha": "55527e0bb056d4c20f69db46b0b8843e593d339f",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -197784,7 +198647,9 @@
 "migration": "0010_relatedfieldmodel_slug_many_many.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0010_relatedfieldmodel_slug_many_many.py",
 "commit_sha": "a7755ba68a0627ea72c429ca305fd98910765fbe",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -197799,7 +198664,9 @@
 "migration": "0011_relatedfieldmodel_many_many_foreigns_and_more.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0011_relatedfieldmodel_many_many_foreigns_and_more.py",
 "commit_sha": "28746aa1961c420056111b15663501964230433c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "AlterField"
@@ -197817,7 +198684,9 @@
 "migration": "0012_recursivetestmodel.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0012_recursivetestmodel.py",
 "commit_sha": "a5ada5272704e609ccd04eb1853ba91f7d6c7ce1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -197831,7 +198700,9 @@
 "migration": "0013_defaultvaluemodel.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0013_defaultvaluemodel.py",
 "commit_sha": "b90784727d81c5e4f5b1e3843ab1a7b0146504b0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -197845,7 +198716,9 @@
 "migration": "0014_enummodel.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0014_enummodel.py",
 "commit_sha": "0e427a52e26d71996455e732cd1dfa56cd39b094",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -197859,7 +198732,9 @@
 "migration": "0015_enummodel_int_choices_alter_enummodel_char_choices.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0015_enummodel_int_choices_alter_enummodel_char_choices.py",
 "commit_sha": "0e427a52e26d71996455e732cd1dfa56cd39b094",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "AlterField"
@@ -197876,7 +198751,9 @@
 "migration": "0016_enummodel_char_choices_not_annotated.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0016_enummodel_char_choices_not_annotated.py",
 "commit_sha": "0e427a52e26d71996455e732cd1dfa56cd39b094",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -197891,7 +198768,9 @@
 "migration": "0017_enummodel_char_choices_no_default_no_null_and_more.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0017_enummodel_char_choices_no_default_no_null_and_more.py",
 "commit_sha": "58b240d55fdf6e097f6235b5d1251c2c81e8493c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -197908,7 +198787,9 @@
 "migration": "0018_unittestmodel_admin_text.py",
 "rel_path": "django_socio_grpc/tests/fakeapp/migrations/0018_unittestmodel_admin_text.py",
 "commit_sha": "6f31c9d11346bb7e70d3a8dd5766e4099fbf486b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -198354,7 +199235,8 @@
 "commit_sha": "21da79df485d10341a615a386f930dd8e998f626",
 "flags": [
 "moved_edited",
-"readded"
+"readded",
+"test_project"
 ],
 "operation_types": [
 "CreateModel",
@@ -198385,7 +199267,9 @@
 "migration": "0002_add_article_tag_m2m.py",
 "rel_path": "tests/test_app/migrations/0002_add_article_tag_m2m.py",
 "commit_sha": "a78a502a07ba2eab2f4611df17f87a9c1556e01c",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -198401,7 +199285,9 @@
 "migration": "0003_hidablemodel.py",
 "rel_path": "tests/test_app/migrations/0003_hidablemodel.py",
 "commit_sha": "47037deff88d1372a5e1f1d171b26c427a5b0ade",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -201994,7 +202880,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/bad_flow_add_column_generated_stored_app/migrations/0001_initial.py",
 "commit_sha": "d34394913d9b083e8e71c02d5fe9a1aca8ee929b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -202008,7 +202896,9 @@
 "migration": "0002_add_field_generated_stored.py",
 "rel_path": "tests/apps/bad_flow_add_column_generated_stored_app/migrations/0002_add_field_generated_stored.py",
 "commit_sha": "d34394913d9b083e8e71c02d5fe9a1aca8ee929b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -202023,7 +202913,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/bad_flow_add_column_with_default_app/migrations/0001_initial.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -202037,7 +202929,9 @@
 "migration": "0002_add_field_default.py",
 "rel_path": "tests/apps/bad_flow_add_column_with_default_app/migrations/0002_add_field_default.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -202052,7 +202946,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/bad_flow_add_column_with_notnull_app/migrations/0001_initial.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -202066,7 +202962,9 @@
 "migration": "0002_add_field_notnull.py",
 "rel_path": "tests/apps/bad_flow_add_column_with_notnull_app/migrations/0002_add_field_notnull.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -202081,7 +202979,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/bad_flow_add_column_with_notnull_default_app/migrations/0001_initial.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -202095,7 +202995,9 @@
 "migration": "0002_add_field_notnull_default.py",
 "rel_path": "tests/apps/bad_flow_add_column_with_notnull_default_app/migrations/0002_add_field_notnull_default.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -202110,7 +203012,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/bad_flow_change_char_type_that_unsafe_app/migrations/0001_initial.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -202124,7 +203028,9 @@
 "migration": "0002_change_type_from_char120_to_char100.py",
 "rel_path": "tests/apps/bad_flow_change_char_type_that_unsafe_app/migrations/0002_change_type_from_char120_to_char100.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -202139,7 +203045,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/bad_rollback_flow_change_char_type_that_safe_app/migrations/0001_initial.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -202153,7 +203061,9 @@
 "migration": "0002_change_type_safe_from_char100_to_char120.py",
 "rel_path": "tests/apps/bad_rollback_flow_change_char_type_that_safe_app/migrations/0002_change_type_safe_from_char100_to_char120.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -202168,7 +203078,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/bad_rollback_flow_drop_column_with_notnull_app/migrations/0001_initial.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "RunPython"
@@ -202183,7 +203095,9 @@
 "migration": "0002_drop_field_not_null.py",
 "rel_path": "tests/apps/bad_rollback_flow_drop_column_with_notnull_app/migrations/0002_drop_field_not_null.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -202198,7 +203112,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/bad_rollback_flow_drop_column_with_notnull_default_app/migrations/0001_initial.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "RunPython"
@@ -202213,7 +203129,9 @@
 "migration": "0002_drop_field_not_null_default.py",
 "rel_path": "tests/apps/bad_rollback_flow_drop_column_with_notnull_default_app/migrations/0002_drop_field_not_null_default.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -202228,7 +203146,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/decimal_to_float_app/migrations/0001_initial.py",
 "commit_sha": "c029caac8d0cdaeef1d88870f09efb3c02f199d5",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -202242,7 +203162,9 @@
 "migration": "0002_type_conversion.py",
 "rel_path": "tests/apps/decimal_to_float_app/migrations/0002_type_conversion.py",
 "commit_sha": "c029caac8d0cdaeef1d88870f09efb3c02f199d5",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -202257,7 +203179,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/good_flow_add_column_generated_virtual_app/migrations/0001_initial.py",
 "commit_sha": "d34394913d9b083e8e71c02d5fe9a1aca8ee929b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -202271,7 +203195,9 @@
 "migration": "0002_add_field_generated_virtual.py",
 "rel_path": "tests/apps/good_flow_add_column_generated_virtual_app/migrations/0002_add_field_generated_virtual.py",
 "commit_sha": "d34394913d9b083e8e71c02d5fe9a1aca8ee929b",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -202286,7 +203212,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/good_flow_alter_table_with_same_db_table/migrations/0001_initial.py",
 "commit_sha": "7c55baa95aa050028d43b379bcfedb5856348a39",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -202300,7 +203228,9 @@
 "migration": "0002_rename_model.py",
 "rel_path": "tests/apps/good_flow_alter_table_with_same_db_table/migrations/0002_rename_model.py",
 "commit_sha": "7c55baa95aa050028d43b379bcfedb5856348a39",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RenameModel"
 ],
@@ -202314,7 +203244,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0001_initial.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -202331,7 +203263,9 @@
 "migration": "0002_add_nullable_field.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0002_add_nullable_field.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "RunPython"
@@ -202347,7 +203281,9 @@
 "migration": "0003_set_field_default.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0003_set_field_default.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "RunPython"
@@ -202363,7 +203299,9 @@
 "migration": "0004_set_field_not_null.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0004_set_field_not_null.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RunPython",
 "AlterField",
@@ -202381,7 +203319,9 @@
 "migration": "0005_drop_field_not_null.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0005_drop_field_not_null.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "RunPython"
@@ -202397,7 +203337,9 @@
 "migration": "0006_drop_field_default.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0006_drop_field_default.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "RunPython"
@@ -202413,7 +203355,9 @@
 "migration": "0007_drop_field.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0007_drop_field.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -202428,7 +203372,9 @@
 "migration": "0008_add_field_with_check_constraint.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0008_add_field_with_check_constraint.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -202443,7 +203389,9 @@
 "migration": "0009_drop_field_with_check_constraint.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0009_drop_field_with_check_constraint.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -202458,7 +203406,9 @@
 "migration": "0010_add_field_with_foreign_key.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0010_add_field_with_foreign_key.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -202473,7 +203423,9 @@
 "migration": "0011_drop_field_with_foreign_key.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0011_drop_field_with_foreign_key.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -202488,7 +203440,9 @@
 "migration": "0012_add_field_with_unique_constraint.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0012_add_field_with_unique_constraint.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -202503,7 +203457,9 @@
 "migration": "0013_drop_field_with_unique_constraint.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0013_drop_field_with_unique_constraint.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -202518,7 +203474,9 @@
 "migration": "0014_add_field_with_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0014_add_field_with_index.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -202533,7 +203491,9 @@
 "migration": "0015_drop_field_with_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0015_drop_field_with_index.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -202548,7 +203508,9 @@
 "migration": "0017_drop_check_constraint.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0017_drop_check_constraint.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveConstraint"
 ],
@@ -202563,7 +203525,9 @@
 "migration": "0018_add_unique_constraint.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0018_add_unique_constraint.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddConstraint"
 ],
@@ -202577,7 +203541,9 @@
 "migration": "0019_drop_unique_constraint.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0019_drop_unique_constraint.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveConstraint"
 ],
@@ -202592,7 +203558,9 @@
 "migration": "0020_add_unique_constraint_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0020_add_unique_constraint_with_condition.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddConstraint"
 ],
@@ -202606,7 +203574,9 @@
 "migration": "0021_drop_unique_constraint_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0021_drop_unique_constraint_with_condition.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveConstraint"
 ],
@@ -202621,7 +203591,9 @@
 "migration": "0022_add_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0022_add_index.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202635,7 +203607,9 @@
 "migration": "0023_drop_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0023_drop_index.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202650,7 +203624,9 @@
 "migration": "0024_add_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0024_add_index_with_condition.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202664,7 +203640,9 @@
 "migration": "0025_drop_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0025_drop_index_with_condition.py",
 "commit_sha": "8065975847a4eced140253c24e57e6d0775c85b1",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202679,7 +203657,9 @@
 "migration": "0026_add_brin_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0026_add_brin_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202693,7 +203673,9 @@
 "migration": "0027_drop_brin_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0027_drop_brin_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202708,7 +203690,9 @@
 "migration": "0028_add_brin_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0028_add_brin_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202722,7 +203706,9 @@
 "migration": "0029_drop_brin_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0029_drop_brin_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202737,7 +203723,9 @@
 "migration": "0030_add_btree_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0030_add_btree_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202751,7 +203739,9 @@
 "migration": "0031_drop_btree_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0031_drop_btree_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202766,7 +203756,9 @@
 "migration": "0032_add_btree_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0032_add_btree_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202780,7 +203772,9 @@
 "migration": "0033_drop_btree_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0033_drop_btree_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202795,7 +203789,9 @@
 "migration": "0034_add_gin_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0034_add_gin_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202809,7 +203805,9 @@
 "migration": "0035_drop_gin_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0035_drop_gin_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202824,7 +203822,9 @@
 "migration": "0036_add_gin_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0036_add_gin_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202838,7 +203838,9 @@
 "migration": "0037_drop_gin_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0037_drop_gin_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202853,7 +203855,9 @@
 "migration": "0038_add_gist_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0038_add_gist_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202867,7 +203871,9 @@
 "migration": "0039_drop_gist_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0039_drop_gist_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202882,7 +203888,9 @@
 "migration": "0040_add_gist_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0040_add_gist_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202896,7 +203904,9 @@
 "migration": "0041_drop_gist_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0041_drop_gist_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202911,7 +203921,9 @@
 "migration": "0042_add_hash_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0042_add_hash_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202925,7 +203937,9 @@
 "migration": "0043_drop_hash_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0043_drop_hash_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202940,7 +203954,9 @@
 "migration": "0044_add_hash_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0044_add_hash_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202954,7 +203970,9 @@
 "migration": "0045_drop_hash_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0045_drop_hash_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202969,7 +203987,9 @@
 "migration": "0046_add_spgist_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0046_add_spgist_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -202983,7 +204003,9 @@
 "migration": "0047_drop_spgist_index.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0047_drop_spgist_index.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -202998,7 +204020,9 @@
 "migration": "0048_add_spgist_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0048_add_spgist_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -203012,7 +204036,9 @@
 "migration": "0049_drop_spgist_index_with_condition.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0049_drop_spgist_index_with_condition.py",
 "commit_sha": "99a60379195d111bde15746590becc4af0d53060",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveIndex"
 ],
@@ -203027,7 +204053,9 @@
 "migration": "0050_add_unique_constraint_deferrable.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0050_add_unique_constraint_deferrable.py",
 "commit_sha": "700641957f76c880ff0590b826c2fd3508268fc7",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddConstraint",
 "AddConstraint"
@@ -203042,7 +204070,9 @@
 "migration": "0051_drop_unique_constraint_deferrable.py",
 "rel_path": "tests/apps/good_flow_app/migrations/0051_drop_unique_constraint_deferrable.py",
 "commit_sha": "700641957f76c880ff0590b826c2fd3508268fc7",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveConstraint",
 "RemoveConstraint"
@@ -203059,7 +204089,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/good_flow_app_concurrently/migrations/0001_initial.py",
 "commit_sha": "4ee21c15aca75e709407a3b196741d50c9bd8d3d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -203076,7 +204108,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/good_flow_db_on_delete_app/migrations/0001_initial.py",
 "commit_sha": "25305b04d9cd0999d138889686f61c13c987df0e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203092,7 +204126,9 @@
 "migration": "0002_alter_relatedtesttable_test_field_int.py",
 "rel_path": "tests/apps/good_flow_db_on_delete_app/migrations/0002_alter_relatedtesttable_test_field_int.py",
 "commit_sha": "25305b04d9cd0999d138889686f61c13c987df0e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -203107,7 +204143,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0001_initial.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -203142,7 +204180,9 @@
 "migration": "0002_remove_testtablemain_drop_col_u1_and_more.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0002_remove_testtablemain_drop_col_u1_and_more.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "SeparateDatabaseAndState"
 ],
@@ -203154,7 +204194,9 @@
 "migration": "0003_remove_testtablemain_field_i7.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0003_remove_testtablemain_field_i7.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203169,7 +204211,9 @@
 "migration": "0004_remove_testtablemain_field_i6.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0004_remove_testtablemain_field_i6.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203184,7 +204228,9 @@
 "migration": "0005_remove_testtablemain_field_i5.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0005_remove_testtablemain_field_i5.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203199,7 +204245,9 @@
 "migration": "0006_remove_testtablemain_field_i4.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0006_remove_testtablemain_field_i4.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203214,7 +204262,9 @@
 "migration": "0007_remove_testtablemain_field_i3.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0007_remove_testtablemain_field_i3.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203229,7 +204279,9 @@
 "migration": "0008_remove_testtablemain_field_i2.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0008_remove_testtablemain_field_i2.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203244,7 +204296,9 @@
 "migration": "0009_remove_testtablemain_field_i1.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0009_remove_testtablemain_field_i1.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203259,7 +204313,9 @@
 "migration": "0010_remove_testtablemain_field_u7.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0010_remove_testtablemain_field_u7.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203274,7 +204330,9 @@
 "migration": "0011_remove_testtablemain_field_u6.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0011_remove_testtablemain_field_u6.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203289,7 +204347,9 @@
 "migration": "0012_remove_testtablemain_field_u5.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0012_remove_testtablemain_field_u5.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203304,7 +204364,9 @@
 "migration": "0013_remove_testtablemain_field_u4.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0013_remove_testtablemain_field_u4.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203319,7 +204381,9 @@
 "migration": "0014_remove_testtablemain_field_u3.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0014_remove_testtablemain_field_u3.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203334,7 +204398,9 @@
 "migration": "0015_remove_testtablemain_field_u2.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0015_remove_testtablemain_field_u2.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203349,7 +204415,9 @@
 "migration": "0016_remove_testtablemain_field_u1.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0016_remove_testtablemain_field_u1.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203364,7 +204432,9 @@
 "migration": "0017_remove_testtablemain_main_id.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0017_remove_testtablemain_main_id.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203379,7 +204449,9 @@
 "migration": "0018_remove_testtablemain_parent.py",
 "rel_path": "tests/apps/good_flow_drop_column_with_constraints/migrations/0018_remove_testtablemain_parent.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField"
 ],
@@ -203394,7 +204466,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/good_flow_drop_table_with_constraints/migrations/0001_initial.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -203415,7 +204489,9 @@
 "migration": "0002_remove_testtablechild_main.py",
 "rel_path": "tests/apps/good_flow_drop_table_with_constraints/migrations/0002_remove_testtablechild_main.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "SeparateDatabaseAndState"
 ],
@@ -203427,7 +204503,9 @@
 "migration": "0003_delete_testtablemain.py",
 "rel_path": "tests/apps/good_flow_drop_table_with_constraints/migrations/0003_delete_testtablemain.py",
 "commit_sha": "dafe7cafb631c56866a159266cc53b0172833a26",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "DeleteModel"
 ],
@@ -203441,7 +204519,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_auto_field_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203457,7 +204537,9 @@
 "migration": "0002_alter_relatedtesttable_test_field_int.py",
 "rel_path": "tests/apps/idempotency_add_auto_field_app/migrations/0002_alter_relatedtesttable_test_field_int.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -203472,7 +204554,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_check_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203488,7 +204572,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_column_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203504,7 +204590,9 @@
 "migration": "0002_relatedtesttable_test_field_str.py",
 "rel_path": "tests/apps/idempotency_add_column_app/migrations/0002_relatedtesttable_test_field_str.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -203519,7 +204607,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_column_foreign_key_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203535,7 +204625,9 @@
 "migration": "0002_relatedtesttable_test_model.py",
 "rel_path": "tests/apps/idempotency_add_column_foreign_key_app/migrations/0002_relatedtesttable_test_model.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -203550,7 +204642,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_column_one_to_one_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203566,7 +204660,9 @@
 "migration": "0002_relatedtesttable_test_model.py",
 "rel_path": "tests/apps/idempotency_add_column_one_to_one_app/migrations/0002_relatedtesttable_test_model.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -203581,7 +204677,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_foreign_key_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203597,7 +204695,9 @@
 "migration": "0002_alter_relatedtesttable_test_field_int.py",
 "rel_path": "tests/apps/idempotency_add_foreign_key_app/migrations/0002_alter_relatedtesttable_test_field_int.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -203612,7 +204712,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_index_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203628,7 +204730,9 @@
 "migration": "0002_alter_relatedtesttable_test_field_int.py",
 "rel_path": "tests/apps/idempotency_add_index_app/migrations/0002_alter_relatedtesttable_test_field_int.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -203643,7 +204747,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_index_meta_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203659,7 +204765,9 @@
 "migration": "0002_relatedtesttable_relatedtesttable_idx.py",
 "rel_path": "tests/apps/idempotency_add_index_meta_app/migrations/0002_relatedtesttable_relatedtesttable_idx.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddIndex"
 ],
@@ -203673,7 +204781,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_one_to_one_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203689,7 +204799,9 @@
 "migration": "0002_alter_relatedtesttable_test_field_int.py",
 "rel_path": "tests/apps/idempotency_add_one_to_one_app/migrations/0002_alter_relatedtesttable_test_field_int.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -203704,7 +204816,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_primary_key_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203720,7 +204834,9 @@
 "migration": "0002_remove_relatedtesttable_id_and_more.py",
 "rel_path": "tests/apps/idempotency_add_primary_key_app/migrations/0002_remove_relatedtesttable_id_and_more.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "RemoveField",
 "AlterField"
@@ -203737,7 +204853,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_unique_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203753,7 +204871,9 @@
 "migration": "0002_alter_relatedtesttable_test_field_int.py",
 "rel_path": "tests/apps/idempotency_add_unique_app/migrations/0002_alter_relatedtesttable_test_field_int.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -203768,7 +204888,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_add_unique_meta_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203784,7 +204906,9 @@
 "migration": "0002_relatedtesttable_relatedtesttable_uniq.py",
 "rel_path": "tests/apps/idempotency_add_unique_meta_app/migrations/0002_relatedtesttable_relatedtesttable_uniq.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddConstraint"
 ],
@@ -203798,7 +204922,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_create_table_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "RunPython"
@@ -203813,7 +204939,9 @@
 "migration": "0002_relatedtesttable_and_more.py",
 "rel_path": "tests/apps/idempotency_create_table_app/migrations/0002_relatedtesttable_and_more.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "AddConstraint"
@@ -203829,7 +204957,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_mixed_case_app/migrations/0001_initial.py",
 "commit_sha": "6aded42c5f8dc60aae13289e622b6afed65af5b4",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -203843,7 +204973,9 @@
 "migration": "0002_add_unique_field.py",
 "rel_path": "tests/apps/idempotency_mixed_case_app/migrations/0002_add_unique_field.py",
 "commit_sha": "6aded42c5f8dc60aae13289e622b6afed65af5b4",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -203858,7 +204990,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/idempotency_set_not_null_app/migrations/0001_initial.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -203874,7 +205008,9 @@
 "migration": "0002_alter_relatedtesttable_test_field_int.py",
 "rel_path": "tests/apps/idempotency_set_not_null_app/migrations/0002_alter_relatedtesttable_test_field_int.py",
 "commit_sha": "b85a56dc5ec4dbffe88a7d7af443dc54623b7782",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -203889,7 +205025,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/apps/rename_and_drop_app/migrations/0001_initial.py",
 "commit_sha": "444711a8656be1744d2b9a7908944d88098bcb5e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -203903,7 +205041,9 @@
 "migration": "0002_rename_table_and_drop_column.py",
 "rel_path": "tests/apps/rename_and_drop_app/migrations/0002_rename_table_and_drop_column.py",
 "commit_sha": "444711a8656be1744d2b9a7908944d88098bcb5e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterModelTable",
 "RemoveField",
@@ -204833,7 +205973,9 @@
 "migration": "0001_initial.py",
 "rel_path": "sample/migrations/0001_initial.py",
 "commit_sha": "164bc356c696d836ee2b0a14654da8e882692dea",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -204849,7 +205991,9 @@
 "migration": "0002_library.py",
 "rel_path": "sample/migrations/0002_library.py",
 "commit_sha": "76501cca743666435b0b8f12626d6251173889c2",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -204863,7 +206007,9 @@
 "migration": "0003_book_created_at.py",
 "rel_path": "sample/migrations/0003_book_created_at.py",
 "commit_sha": "8f996eb38d68cc6edd4d01ca380fd6aa18bd6e42",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -204878,7 +206024,9 @@
 "migration": "0004_auto_20191122_0848.py",
 "rel_path": "sample/migrations/0004_auto_20191122_0848.py",
 "commit_sha": "bed71a010637a5310108a4997073e33fd02b339d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -204893,7 +206041,9 @@
 "migration": "0005_page.py",
 "rel_path": "sample/migrations/0005_page.py",
 "commit_sha": "85e6941513647f06c694c0490d279f437c39a780",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -204907,7 +206057,9 @@
 "migration": "0006_assignment.py",
 "rel_path": "sample/migrations/0006_assignment.py",
 "commit_sha": "74585f64ab19541f8324279eb3f9d817e6c3010d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -204921,7 +206073,9 @@
 "migration": "0007_auto_20200829_0213.py",
 "rel_path": "sample/migrations/0007_auto_20200829_0213.py",
 "commit_sha": "1d9c68e84793f02415139ae7bac1f0c18da82a71",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterUniqueTogether"
 ],
@@ -204935,7 +206089,9 @@
 "migration": "0008_page_created_at.py",
 "rel_path": "sample/migrations/0008_page_created_at.py",
 "commit_sha": "c938488abc8e8a7476e0da86a3db1128b15255d9",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -204950,7 +206106,9 @@
 "migration": "0009_auto_20210407_1546.py",
 "rel_path": "sample/migrations/0009_auto_20210407_1546.py",
 "commit_sha": "6a3add407b5cdc0bacd53729c738bfb9b0f4feb4",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterModelOptions"
 ],
@@ -204964,7 +206122,9 @@
 "migration": "0010_furniture_house_room.py",
 "rel_path": "sample/migrations/0010_furniture_house_room.py",
 "commit_sha": "05e447e489e4b7fc0a468150e87fd8493169016d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -204982,7 +206142,9 @@
 "migration": "0011_auto_20210414_1744.py",
 "rel_path": "sample/migrations/0011_auto_20210414_1744.py",
 "commit_sha": "05e447e489e4b7fc0a468150e87fd8493169016d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField"
@@ -204999,7 +206161,9 @@
 "migration": "0012_backcover_cover.py",
 "rel_path": "sample/migrations/0012_backcover_cover.py",
 "commit_sha": "05e447e489e4b7fc0a468150e87fd8493169016d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -205015,7 +206179,9 @@
 "migration": "0013_edition.py",
 "rel_path": "sample/migrations/0013_edition.py",
 "commit_sha": "53eb444e7e939f6c123c2b00ff0761c740955116",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -205029,7 +206195,9 @@
 "migration": "0014_auto_20210422_1449.py",
 "rel_path": "sample/migrations/0014_auto_20210422_1449.py",
 "commit_sha": "fa5b16bf7b414e9bb355c76e95b103956355e6f0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "AlterField",
@@ -205068,7 +206236,9 @@
 "migration": "0015_auto_20210423_0935.py",
 "rel_path": "sample/migrations/0015_auto_20210423_0935.py",
 "commit_sha": "7179deb4401fa9d21ada1a67f1f69782c1f88113",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel",
@@ -205087,7 +206257,9 @@
 "migration": "0016_product.py",
 "rel_path": "sample/migrations/0016_product.py",
 "commit_sha": "668fbd857457a982e0eee9047ebde74bc9ba0fcf",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -205101,7 +206273,9 @@
 "migration": "0017_auto_20210624_1117.py",
 "rel_path": "sample/migrations/0017_auto_20210624_1117.py",
 "commit_sha": "83ce8a9f324a98e6fa4dab1baa00c69dd157b893",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField",
 "AddField"
@@ -205118,7 +206292,9 @@
 "migration": "0018_auto_20210628_2301.py",
 "rel_path": "sample/migrations/0018_auto_20210628_2301.py",
 "commit_sha": "c4f184173518f40d0de3691b53ae1b41afc502f0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField",
 "AlterField",
@@ -205138,7 +206314,9 @@
 "migration": "0021_book_custom_slug.py",
 "rel_path": "sample/migrations/0021_book_custom_slug.py",
 "commit_sha": "419e6368750b650f1d1772c8fc0431f079d53303",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -205153,7 +206331,9 @@
 "migration": "0022_ending_sentence.py",
 "rel_path": "sample/migrations/0022_ending_sentence.py",
 "commit_sha": "1e9cd2f48e20f4c04456ef6bd3e99226d468307d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -205169,7 +206349,9 @@
 "migration": "0023_alter_edition_book.py",
 "rel_path": "sample/migrations/0023_alter_edition_book.py",
 "commit_sha": "611628eebe75e11214b8471a8868067e5690b39e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -205184,7 +206366,9 @@
 "migration": "0024_alter_edition_book.py",
 "rel_path": "sample/migrations/0024_alter_edition_book.py",
 "commit_sha": "611628eebe75e11214b8471a8868067e5690b39e",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -205199,7 +206383,9 @@
 "migration": "0025_auto_20221029_0402.py",
 "rel_path": "sample/migrations/0025_auto_20221029_0402.py",
 "commit_sha": "2dc9a767aefea9c478f8d2269e69e47ad1749576",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "AddField"
@@ -205216,7 +206402,9 @@
 "migration": "0001_initial.py",
 "rel_path": "sample_assignment/migrations/0001_initial.py",
 "commit_sha": "5ad54a01d81a0dcd308374c2349c596fb4453661",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -205230,7 +206418,9 @@
 "migration": "0002_alter_contract_id.py",
 "rel_path": "sample_assignment/migrations/0002_alter_contract_id.py",
 "commit_sha": "fa5b16bf7b414e9bb355c76e95b103956355e6f0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -205245,7 +206435,9 @@
 "migration": "0001_initial.py",
 "rel_path": "sample_company/migrations/0001_initial.py",
 "commit_sha": "5ad54a01d81a0dcd308374c2349c596fb4453661",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -205259,7 +206451,9 @@
 "migration": "0002_alter_companydepot_id.py",
 "rel_path": "sample_company/migrations/0002_alter_companydepot_id.py",
 "commit_sha": "fa5b16bf7b414e9bb355c76e95b103956355e6f0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -205274,7 +206468,9 @@
 "migration": "0001_initial.py",
 "rel_path": "sample_driver/migrations/0001_initial.py",
 "commit_sha": "5ad54a01d81a0dcd308374c2349c596fb4453661",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -205288,7 +206484,9 @@
 "migration": "0002_alter_driver_id.py",
 "rel_path": "sample_driver/migrations/0002_alter_driver_id.py",
 "commit_sha": "fa5b16bf7b414e9bb355c76e95b103956355e6f0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AlterField"
 ],
@@ -205303,7 +206501,9 @@
 "migration": "0003_driverflag_driver_flags.py",
 "rel_path": "sample_driver/migrations/0003_driverflag_driver_flags.py",
 "commit_sha": "2413ed33fee4ef3f19278dbf1599ef98b3cfe9a6",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "AddField"
@@ -208513,7 +209713,9 @@
 "migration": "0001_initial.py",
 "rel_path": "Test/migrations/0001_initial.py",
 "commit_sha": "d91cd9d51a5d9a60ca8be7ab6ca9f86618943091",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -217735,7 +218937,9 @@
 "migration": "0001_initial.py",
 "rel_path": "test_project/tst/migrations/0001_initial.py",
 "commit_sha": "66576d3f153aaa334da56329beceefe8737425f8",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"
@@ -217941,7 +219145,9 @@
 "migration": "0001_initial.py",
 "rel_path": "tests/migrations/0001_initial.py",
 "commit_sha": "5abbf3223f9331dafa30e763f0c298b2700648b0",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -217955,7 +219161,9 @@
 "migration": "0002_examplemodel_user.py",
 "rel_path": "tests/migrations/0002_examplemodel_user.py",
 "commit_sha": "258a2e7b4729aba466441137289189d828831faa",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "AddField"
 ],
@@ -217970,7 +219178,9 @@
 "migration": "0003_examplemodelwithcustomprimarykey.py",
 "rel_path": "tests/migrations/0003_examplemodelwithcustomprimarykey.py",
 "commit_sha": "5b506067850119d28a39b0fe4de9b0e540b88de5",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel"
 ],
@@ -217984,7 +219194,9 @@
 "migration": "0004_modela_modelb.py",
 "rel_path": "tests/migrations/0004_modela_modelb.py",
 "commit_sha": "5600e64d1f256a1567562eb223b6a6fee11b947d",
-"flags": [],
+"flags": [
+"test_project"
+],
 "operation_types": [
 "CreateModel",
 "CreateModel"

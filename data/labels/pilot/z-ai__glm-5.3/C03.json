@@ -1,0 +1,70 @@
+{
+ "model": "z-ai/glm-5.3",
+ "commit": "C03",
+ "date": "2026-12-26T20:41:56+00:00",
+ "prompt_sha256": "04677028afb97fefa6a5d3614b9e776cb81b2ce77999b825b2af74b8a61cd279",
+ "cost": 0.00251012,
+ "response": {
+  "id": "gen-1798317704-2JsHTDK5pmiIQgZ91u9c",
+  "object": "chat.completion",
+  "created": 1798317704,
+  "model": "z-ai/glm-5.3",
+  "provider": "Z.AI",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"files\": [{\"label\": \"schema\", \"path\": \"calaccess_raw/templates/calaccess_raw/updatecalaccessrawdata.txt\", \"reason\": \"O template troca `latest_version.pretty_download_size` por `latest_version.pretty_expected_size`, método novo que depende diretamente do campo renomeado para `expected_size` pela migration.\"}]}",
+     "refusal": null,
+     "reasoning": "Template agora usa pretty_expected_size, que só existe pela renomeação. `schema`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Template agora usa pretty_expected_size, que só existe pela renomeação. `schema`.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1927,
+   "completion_tokens": 90,
+   "total_tokens": 2017,
+   "cost": 0.00251012,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00251012,
+    "upstream_inference_prompt_cost": 0.00211412,
+    "upstream_inference_completions_cost": 0.000396
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 18,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "answer": {
+  "files": [
+   {
+    "label": "schema",
+    "path": "calaccess_raw/templates/calaccess_raw/updatecalaccessrawdata.txt",
+    "reason": "O template troca `latest_version.pretty_download_size` por `latest_version.pretty_expected_size`, método novo que depende diretamente do campo renomeado para `expected_size` pela migration."
+   }
+  ]
+ }
+}

@@ -3,6 +3,11 @@
 Uses git clone --filter=blob:none for partial clones that preserve
 full commit history without downloading all blobs upfront.
 
+Each clone is checked out at the commit recorded in
+data/processed/coevolution.json, so that a later run analyzes the same history
+as the thesis. Use --latest to study the current state instead. Repositories
+already cloned are skipped, so an interrupted run can simply be repeated.
+
 Usage:
     # Dry run - list repos to clone
     python scripts/clone_corpus.py --dry-run
@@ -13,8 +18,8 @@ Usage:
     # Clone to custom directory
     python scripts/clone_corpus.py --output /path/to/repos
 
-    # Resume interrupted cloning (skips already cloned)
-    python scripts/clone_corpus.py --resume
+    # Ignore the recorded commits and use each default branch as it is today
+    python scripts/clone_corpus.py --latest
 """
 
 import argparse
@@ -28,6 +33,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CLASSIFICATION_FILE = PROJECT_ROOT / "data" / "processed" / "corpus_classification.json"
 DEFAULT_OUTPUT = PROJECT_ROOT / "data" / "repos"
+LINKS_FILE = PROJECT_ROOT / "data" / "processed" / "coevolution.json"
 
 
 def load_corpus(classification_file: Path) -> list[dict]:
@@ -37,7 +43,18 @@ def load_corpus(classification_file: Path) -> list[dict]:
     return [r for r in data if r["nature"] in ("app", "lib")]
 
 
-def clone_repo(full_name: str, output_dir: Path, timeout: int = 300) -> dict:
+def load_pins() -> dict[str, str]:
+    """Return the analyzed commit of each repository (directory name -> SHA)."""
+    with open(LINKS_FILE, encoding="utf-8") as f:
+        return {k: v["head"] for k, v in json.load(f)["repositories"].items()}
+
+
+def git_output(repo_dir: Path, *args: str, timeout: int = 1800) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=repo_dir, capture_output=True,
+                          text=True, encoding="utf-8", errors="replace", timeout=timeout)
+
+
+def clone_repo(full_name: str, output_dir: Path, timeout: int = 300, pin: str | None = None) -> dict:
     """Clone a single repo with partial clone filter.
 
     Returns dict with status info.
@@ -46,6 +63,10 @@ def clone_repo(full_name: str, output_dir: Path, timeout: int = 300) -> dict:
     repo_dir = output_dir / f"{owner}__{repo}"
 
     if repo_dir.exists() and (repo_dir / ".git").exists():
+        head = git_output(repo_dir, "rev-parse", "HEAD").stdout.strip()
+        if pin and head != pin:
+            return {"full_name": full_name, "status": "failed",
+                    "reason": f"existing clone is at {head[:12]}, expected {pin[:12]}"}
         return {"full_name": full_name, "status": "skipped", "reason": "already exists"}
 
     url = f"https://github.com/{full_name}.git"
@@ -73,6 +94,12 @@ def clone_repo(full_name: str, output_dir: Path, timeout: int = 300) -> dict:
                 "reason": result.stderr.strip()[:200],
             }
 
+        if pin:
+            checkout = git_output(repo_dir, "checkout", "--quiet", "--detach", pin)
+            if checkout.returncode != 0:
+                return {"full_name": full_name, "status": "failed",
+                        "reason": f"cannot check out {pin[:12]}: {checkout.stderr.strip()[:150]}"}
+
         return {"full_name": full_name, "status": "cloned", "path": str(repo_dir)}
 
     except subprocess.TimeoutExpired:
@@ -95,8 +122,8 @@ def main():
         help="List repos without cloning",
     )
     parser.add_argument(
-        "--resume", action="store_true",
-        help="Skip already cloned repos",
+        "--latest", action="store_true",
+        help="Do not check out the commits analyzed in the thesis",
     )
     parser.add_argument(
         "--timeout", type=int, default=300,
@@ -120,6 +147,8 @@ def main():
         print(f"\nTotal: {len(corpus)} repos to clone")
         return
 
+    pins = {} if args.latest else load_pins()
+
     # Create output directory
     args.output.mkdir(parents=True, exist_ok=True)
 
@@ -134,7 +163,8 @@ def main():
 
         print(f"[{i:3d}/{len(corpus)}] [{tag}] {full_name} ... ", end="", flush=True)
 
-        result = clone_repo(full_name, args.output, timeout=args.timeout)
+        result = clone_repo(full_name, args.output, timeout=args.timeout,
+                            pin=pins.get(full_name.replace("/", "__")))
         status = result["status"]
         results[status] += 1
 
