@@ -1,17 +1,32 @@
-"""Analyze co-evolution between Django migrations and application code.
+"""Link each Django migration to the commit that introduced it.
 
-For each migration in a cloned repository, finds the commit that introduced it,
-measures which code files changed in that commit, and computes impact metrics.
+For every migration file present in the checked-out tree of each repository:
+
+1. parse its operations (AST, see extract_migrations.py);
+2. find the commit that started the file's current life, reading the history of
+   the migration folders once per repository;
+3. record every path changed by that commit.
+
+`git log --follow` is deliberately NOT used. It falls back to content
+similarity, and Django migrations look so alike that it jumps to unrelated
+files. Only byte-identical renames (-M100%) are followed here, which also means
+no blobs have to be downloaded for partial clones.
+
+Situations in which "the introducing commit" is doubtful are flagged, never
+silently dropped; compute_metrics.py decides what to exclude:
+
+  root_commit   introduced by a commit without parents (initial import)
+  moved_edited  the commit also deletes a migration with the same file name,
+                so it is probably a move with edits and not a creation
+  readded       the path was removed and added again (the last life is used)
+  multi_add     several commits add the path in the same life (parallel branches)
+  merge_only    the file only appears in a merge commit
+  squash        the migration declares `replaces`
 
 Usage:
-    # Analyze a single repo
-    python scripts/analyze_coevolution.py /path/to/repo
-
-    # Analyze all repos in a directory, save results
-    python scripts/analyze_coevolution.py /path/to/repos/ --batch --output data/processed/coevolution.json
-
-    # Filter outlier commits (>50 files)
-    python scripts/analyze_coevolution.py /path/to/repos/ --batch --max-commit-files 50
+    python scripts/analyze_coevolution.py data/repos --batch \
+        --output data/processed/coevolution.json
+    python scripts/analyze_coevolution.py path/to/repo
 """
 
 import argparse
@@ -21,250 +36,220 @@ import os
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-# Reuse the migration parser
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from extract_migrations import extract_operations, find_migration_files
 
+PATHSPECS = ["*/migrations/*.py", "migrations/*.py"]
 
-def run(cmd, cwd=None, timeout=300):
-    """Run a git command and return stdout."""
+
+class GitError(RuntimeError):
+    """A git command failed. Never treated as an empty result."""
+
+
+def git(repo, *args, stdin=None, timeout=600):
+    # Lazy fetching is disabled: this step must not depend on the network.
+    env = dict(os.environ, GIT_NO_LAZY_FETCH="1")
+    cmd = ["git", "-c", "core.quotepath=off", *args]
     try:
-        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
-                           timeout=timeout, encoding="utf-8", errors="replace")
-        return r.stdout or "", r.stderr or "", r.returncode
-    except subprocess.TimeoutExpired:
-        return "", "timeout", -1
+        r = subprocess.run(cmd, cwd=repo, input=stdin, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=timeout, env=env)
+    except subprocess.TimeoutExpired as e:
+        raise GitError(f"timeout: git {' '.join(args[:3])}") from e
+    if r.returncode != 0:
+        raise GitError(f"git {' '.join(args[:3])}: {r.stderr.strip()[:300]}")
+    return r.stdout
 
 
-def find_migration_commit(repo_path, rel_path):
-    """Find the commit that first added a migration file."""
-    out, _, rc = run(
-        ["git", "log", "--diff-filter=A", "--format=%H|%aI|%s",
-         "--follow", "--", rel_path],
-        cwd=repo_path
-    )
-    if rc != 0 or not out.strip():
-        return None
-    lines = [l for l in out.strip().split("\n") if "|" in l]
-    if not lines:
-        return None
-    # Last line = earliest commit that added the file
-    parts = lines[-1].split("|", 2)
-    return {
-        "sha": parts[0],
-        "date": parts[1],
-        "message": parts[2] if len(parts) > 2 else "",
-    }
+def read_history(repo, merges=False):
+    """Read add/delete/rename events of migration files, newest commit first.
 
-
-def get_commit_file_stats(repo_path, sha):
-    """Get files changed in a commit with line counts."""
-    out, _, rc = run(
-        ["git", "diff-tree", "--no-commit-id", "-r", "--numstat", sha],
-        cwd=repo_path
-    )
-    if rc != 0:
-        return []
-    files = []
-    for line in out.strip().split("\n"):
-        if not line.strip():
-            continue
-        parts = line.split("\t")
-        if len(parts) >= 3:
-            added = int(parts[0]) if parts[0] != "-" else 0
-            removed = int(parts[1]) if parts[1] != "-" else 0
-            files.append({
-                "file": parts[2],
-                "lines_added": added,
-                "lines_removed": removed,
-            })
-    return files
-
-
-def classify_file(filepath):
-    """Classify a file by its role in a Django project."""
-    if "/migrations/" in filepath:
-        return "migration"
-    bn = os.path.basename(filepath)
-    if bn == "models.py" or "/models/" in filepath:
-        return "model"
-    if bn == "views.py" or "/views/" in filepath:
-        return "view"
-    if bn == "serializers.py" or "/serializers/" in filepath:
-        return "serializer"
-    if bn == "forms.py" or "/forms/" in filepath:
-        return "form"
-    if bn == "admin.py":
-        return "admin"
-    if "test" in filepath.lower():
-        return "test"
-    if bn == "urls.py":
-        return "url"
-    if filepath.endswith(".html"):
-        return "template"
-    if filepath.endswith(".py"):
-        return "other_python"
-    return "other"
-
-
-def analyze_repo(repo_path, max_commit_files=None):
-    """Run the full co-evolution pipeline on one repository.
-
-    For each migration file:
-    1. Parse its operations (AST)
-    2. Find the commit that introduced it (git log)
-    3. Measure what else changed in that commit (git diff-tree)
-    4. Classify the changed files by Django role
+    Returns (events by path, deleted basenames by commit). An event is
+    (position, sha, kind, other_path), kind in {"add", "delete", "arrive", "leave"}.
     """
+    args = ["log", "--topo-order", "--full-history", "-M100%", "--diff-filter=ADR",
+            "--name-status", "--format=@%H"]
+    if merges:
+        args += ["--merges", "-m"]
+    events = defaultdict(list)
+    deleted = defaultdict(set)
+    pos, sha = -1, None
+    for line in git(repo, *args, "--", *PATHSPECS).splitlines():
+        if line.startswith("@"):
+            pos, sha = pos + 1, line[1:]
+        elif line:
+            kind, *paths = line.split("\t")
+            if kind == "A":
+                events[paths[0]].append((pos, sha, "add", None))
+            elif kind == "D":
+                events[paths[0]].append((pos, sha, "delete", None))
+                deleted[sha].add(os.path.basename(paths[0]))
+            elif kind.startswith("R"):
+                old, new = paths
+                events[new].append((pos, sha, "arrive", old))
+                events[old].append((pos, sha, "leave", new))
+    return events, deleted
+
+
+def find_origin(events, path):
+    """Find the commit that started the current life of `path`.
+
+    Walks the events from newest to oldest. The current life ends (going back)
+    at the first deletion found after at least one addition. Exact renames are
+    followed to the previous path. Returns (sha or None, flags).
+    """
+    flags, seen, start = set(), set(), -1
+    origin = None
+    while path not in seen:
+        seen.add(path)
+        adds, arrival = [], None
+        for pos, sha, kind, other in events.get(path, []):
+            if pos <= start:
+                continue
+            if kind in ("delete", "leave"):
+                if adds:
+                    flags.add("readded")
+                    break
+                continue
+            adds.append((pos, sha, kind, other))
+        if not adds:
+            break
+        if len(adds) > 1:
+            flags.add("multi_add")
+        pos, sha, kind, other = adds[-1]
+        origin = sha
+        if kind != "arrive":
+            break
+        flags.add("renamed")
+        path, start = other, pos
+    return origin, flags
+
+
+def declares_replaces(filepath):
+    try:
+        tree = ast.parse(Path(filepath).read_text(encoding="utf-8", errors="replace"))
+    except SyntaxError:
+        return False
+    return any(isinstance(n, ast.Assign)
+               and any(isinstance(t, ast.Name) and t.id == "replaces" for t in n.targets)
+               for n in ast.walk(tree))
+
+
+def read_commits(repo, shas):
+    """Return {sha: {date, message, parents, files}} using trees only."""
+    if not shas:
+        return {}
+    stdin = "\n".join(sorted(shas)) + "\n"
+    out = {}
+    fmt = "%H%x1f%P%x1f%aI%x1f%s"
+    for line in git(repo, "log", "--no-walk=unsorted", "--stdin", f"--format={fmt}",
+                    stdin=stdin).splitlines():
+        sha, parents, date, message = line.split("\x1f", 3)
+        out[sha] = {"date": date, "message": message[:200],
+                    "parents": len(parents.split()), "files": []}
+    current = None
+    for line in git(repo, "diff-tree", "--stdin", "-r", "--root", "-M100%",
+                    "--name-only", stdin=stdin).splitlines():
+        if line in out:
+            current = line
+        elif line:
+            out[current]["files"].append(line)
+    return out
+
+
+def analyze_repo(repo_path):
+    """Analyze one repository. Raises GitError if its history cannot be read."""
     repo_path = Path(repo_path)
-    repo_name = repo_path.name
-
-    migration_files = find_migration_files(repo_path)
-    if not migration_files:
-        return []
-
-    results = []
-    for mf in migration_files:
-        # 1. Parse operations
+    name = repo_path.name
+    head = git(repo_path, "rev-parse", "HEAD").strip()
+    events, deleted = read_history(repo_path)
+    merge_events = None
+    migrations, skipped = [], Counter()
+    for mf in find_migration_files(repo_path):
         ops = extract_operations(mf["abs_path"])
         if not ops:
+            skipped["no_operations"] += 1
             continue
-
-        # 2. Find introducing commit
-        commit = find_migration_commit(repo_path, mf["rel_path"])
-        if not commit:
+        sha, flags = find_origin(events, mf["rel_path"])
+        if sha is None:
+            if merge_events is None:
+                merge_events, _ = read_history(repo_path, merges=True)
+            sha, _ = find_origin(merge_events, mf["rel_path"])
+            flags = {"merge_only"}
+        if sha is None:
+            skipped["no_commit"] += 1
             continue
-
-        # 3. Get files changed in that commit
-        changed_files = get_commit_file_stats(repo_path, commit["sha"])
-
-        # Optional: skip outlier commits
-        if max_commit_files and len(changed_files) > max_commit_files:
-            continue
-
-        # 4. Classify and compute metrics
-        code_files = [f for f in changed_files if classify_file(f["file"]) != "migration"]
-        categories = defaultdict(int)
-        for f in changed_files:
-            categories[classify_file(f["file"])] += 1
-
-        total_added = sum(f["lines_added"] for f in code_files)
-        total_removed = sum(f["lines_removed"] for f in code_files)
-
-        results.append({
-            "repository": repo_name,
-            "app": mf["app"],
-            "migration": mf["filename"],
-            "operations": ops,
+        if mf["filename"] in deleted[sha]:
+            flags.add("moved_edited")
+        if declares_replaces(mf["abs_path"]):
+            flags.add("squash")
+        migrations.append({
+            "repository": name, "app": mf["app"], "migration": mf["filename"],
+            "rel_path": mf["rel_path"], "commit_sha": sha, "flags": flags,
             "operation_types": [o["type"] for o in ops],
-            "commit_sha": commit["sha"][:12],
-            "commit_date": commit["date"],
-            "commit_message": commit["message"][:200],
-            "total_files_in_commit": len(changed_files),
-            "code_files_changed": len(code_files),
-            "lines_added": total_added,
-            "lines_removed": total_removed,
-            "total_churn": total_added + total_removed,
-            "file_categories": dict(categories),
+            "targets": sorted({str(o[k]) for o in ops for k in ("model", "field", "new_name")
+                               if o.get(k)}),
         })
-
-    return results
-
-
-def print_summary(all_results):
-    """Print aggregate statistics."""
-    total = len(all_results)
-    if not total:
-        print("No results.")
-        return
-
-    with_code = sum(1 for r in all_results if r["code_files_changed"] > 0)
-    avg_files = sum(r["code_files_changed"] for r in all_results) / total
-    avg_churn = sum(r["total_churn"] for r in all_results) / total
-
-    # Operation distribution
-    op_counts = Counter()
-    for r in all_results:
-        for op_type in r["operation_types"]:
-            op_counts[op_type] += 1
-
-    # Category distribution
-    cat_counts = Counter()
-    for r in all_results:
-        for cat, n in r["file_categories"].items():
-            cat_counts[cat] += n
-
-    # Churn by operation type
-    churn_by_op = defaultdict(list)
-    for r in all_results:
-        for op in r["operations"]:
-            churn_by_op[op["type"]].append(r["total_churn"])
-
-    sep = "=" * 60
-    print(f"\n{sep}")
-    print("CO-EVOLUTION ANALYSIS SUMMARY")
-    print(sep)
-    print(f"  Migration-commit pairs: {total}")
-    print(f"  With code changes: {with_code} ({100*with_code/total:.0f}%)")
-    print(f"  Avg code files changed: {avg_files:.1f}")
-    print(f"  Avg total churn (LOC): {avg_churn:.1f}")
-
-    print(f"\n  Operation types:")
-    for op, n in op_counts.most_common():
-        avg = sum(churn_by_op[op]) / len(churn_by_op[op]) if churn_by_op[op] else 0
-        print(f"    {op}: {n} (avg churn: {avg:.0f} LOC)")
-
-    print(f"\n  File categories changed alongside migrations:")
-    for cat, n in cat_counts.most_common():
-        print(f"    {cat}: {n}")
-
-    # Co-evolution ratio by repo
-    repos = defaultdict(lambda: {"total": 0, "with_code": 0})
-    for r in all_results:
-        repos[r["repository"]]["total"] += 1
-        if r["code_files_changed"] > 0:
-            repos[r["repository"]]["with_code"] += 1
-
-    print(f"\n  Per-repo co-evolution ratio:")
-    for repo, counts in sorted(repos.items()):
-        ratio = counts["with_code"] / counts["total"] if counts["total"] else 0
-        print(f"    {repo}: {counts['with_code']}/{counts['total']} ({100*ratio:.0f}%)")
+    commits = read_commits(repo_path, {m["commit_sha"] for m in migrations})
+    for m in migrations:
+        if commits[m["commit_sha"]]["parents"] == 0:
+            m["flags"].add("root_commit")
+        m["flags"] = sorted(m["flags"])
+    return {"head": head, "migrations": migrations, "skipped": dict(skipped),
+            "commits": [{"repository": name, "sha": s, **c} for s, c in sorted(commits.items())]}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("path", help="Path to repo or directory of repos")
-    parser.add_argument("--batch", action="store_true",
-                        help="Treat path as directory containing multiple repos")
+    parser.add_argument("--batch", action="store_true", help="Path contains several repos")
     parser.add_argument("--output", help="Output JSON file path")
-    parser.add_argument("--max-commit-files", type=int, default=None,
-                        help="Skip commits with more than N files (outlier filter)")
+    parser.add_argument("--jobs", type=int, default=8, help="Repositories read in parallel")
     args = parser.parse_args()
 
-    path = Path(args.path)
-    all_results = []
+    root = Path(args.path)
+    repos = sorted(d for d in root.iterdir() if (d / ".git").exists()) if args.batch else [root]
 
-    if args.batch:
-        for d in sorted(path.iterdir()):
-            if d.is_dir() and (d / ".git").exists():
-                print(f"Analyzing {d.name}...")
-                results = analyze_repo(d, args.max_commit_files)
-                all_results.extend(results)
-                print(f"  {len(results)} migration-commit pairs")
-    else:
-        all_results = analyze_repo(path, args.max_commit_files)
+    def safe(repo):
+        try:
+            return analyze_repo(repo), None
+        except GitError as e:
+            return None, str(e)
 
-    print_summary(all_results)
+    with ThreadPoolExecutor(args.jobs) as pool:
+        results = list(pool.map(safe, repos))
+
+    data = {"repositories": {}, "errors": {}, "migrations": [], "commits": []}
+    for repo, (result, error) in zip(repos, results):
+        if error:
+            data["errors"][repo.name] = error
+            continue
+        data["repositories"][repo.name] = {"head": result["head"], "skipped": result["skipped"]}
+        data["migrations"] += result["migrations"]
+        data["commits"] += result["commits"]
+
+    skipped = Counter()
+    for r in data["repositories"].values():
+        skipped.update(r["skipped"])
+    flags = Counter(f for m in data["migrations"] for f in m["flags"])
+    print(f"Repositories: {len(data['repositories'])} read, {len(data['errors'])} failed")
+    print(f"Migrations linked: {len(data['migrations'])}; not linked: {dict(skipped)}")
+    print(f"Distinct commits: {len(data['commits'])}")
+    print(f"Flags: {dict(flags.most_common())}")
+    for name, error in data["errors"].items():
+        print(f"ERROR {name}: {error}", file=sys.stderr)
 
     if args.output:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(all_results, indent=2, default=str), encoding="utf-8")
-        print(f"\nSaved {len(all_results)} results to {out}")
+        with open(out, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(data, f, ensure_ascii=False, indent=0)
+        print(f"Saved to {out}")
+    return 1 if data["errors"] else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
