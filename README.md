@@ -16,8 +16,8 @@ Investigar empiricamente como mudancas de schema (via Django migrations) se rela
 
 - 11.685 migrations ligadas a 7.429 commits, em 122 repositorios com dados.
 - 88,6% dos commits com migration alteram outros arquivos; 67,6% alcancam uma camada dependente de models.
-- Admin, form, test e serializer aparecem mais do que em commits comparaveis sem migration. View, template e url, nao.
-- Preliminar: quatro LLMs consideram que ~59% dos arquivos de view, teste e template mudaram por causa do schema. Falta a validacao humana.
+- Admin, form, test e serializer aparecem mais do que em commits comparaveis sem migration. Para view, template e url nao ha evidencia consistente de diferenca.
+- Preliminar: quatro LLMs consideram que ~59% dos arquivos de view, teste e template mudaram ao menos em parte por causa do schema. Falta a validacao humana.
 
 Todos os numeros: [results/metrics.md](results/metrics.md). Decisoes e alternativas: [docs/relatorio-decisoes.md](docs/relatorio-decisoes.md).
 

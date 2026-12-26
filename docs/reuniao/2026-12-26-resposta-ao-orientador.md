@@ -8,7 +8,7 @@
 |---|---|---|
 | Migrations analisadas | 265 | 186 |
 | Ligações que mudaram | 109 | 86 |
-| Co-evolution ratio, antes → depois | 90,0% → 80,2% | 91,4% → 90,8% |
+| Co-evolution ratio, antes → depois (somadas todas as correções) | 90,0% → 80,3% | 91,4% → 90,8% |
 
 **Exemplo do BookWyrm.** `0012_attachment` foi criada em 23/11/2020 (`88e470571`, "Use attachment database table"). O `--follow` a ligava a `870d0b969`, de 20/02/2020 ("Tagging"), que criou `fedireads/migrations/0004_tag.py`. São migrations diferentes com texto parecido.
 
@@ -31,7 +31,7 @@ Contando em quantos commits a camada aparece, models fica na frente. Na soma de 
 
 ## 3. O que muda além de models, e por quê
 
-- **Contra commits sem migration, do mesmo projeto e tamanho:** admin, form, test e serializer aparecem mais. View, template e url, não.
+- **Contra commits sem migration, do mesmo projeto e tamanho:** admin, form, test e serializer aparecem mais. Para view, template e url não há evidência consistente de diferença.
 - **Amostra de 100 commits, rotulada por quatro LLMs:** cerca de 59% dos arquivos de view, teste e template dependem do schema (IC 95%: 50–68). **Preliminar: falta a validação manual de 20 commits.**
 
 ## 4. Healthchecks `05bb8013`, arquivo por arquivo
@@ -58,7 +58,7 @@ O caso mostra por que "mudou junto" não basta: a view está no commit, mas não
 
 ## 5. RQ3
 
-O grau geral não difere entre apps e bibliotecas. As diferenças são de tipo de arquivo, principalmente views e URLs. Está como seção curta, fácil de tirar.
+Não há evidência de que o grau geral difira entre apps e bibliotecas. As diferenças são de tipo de arquivo, principalmente views e URLs. Está como seção curta, fácil de tirar.
 
 ## Para decidir
 

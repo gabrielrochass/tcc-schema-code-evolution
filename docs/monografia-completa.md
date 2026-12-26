@@ -1,6 +1,6 @@
 # RESUMO
 
-Sistemas de software que utilizam bancos de dados relacionais dependem de um esquema cuja evolução frequentemente exige adaptações no código da aplicação. No Django, essa evolução é registrada em migrations, arquivos Python que descrevem as operações de schema. Como o framework gera migrations a partir dos modelos, é esperado que os dois mudem juntos; sabe-se menos sobre o que mais muda e por quê. Este trabalho apresenta um estudo de Mineração de Repositórios de Software com 124 projetos Django open-source (86 aplicações e 38 bibliotecas), em que 11.685 migrations foram ligadas aos 7.429 commits que as introduziram. Na análise principal, 88,6% desses commits alteram outros arquivos e 67,6% alcançam ao menos uma camada dependente dos modelos, como testes (40,2%), views (33,1%) e templates (30,8%). Em comparação com commits de mesmo tamanho sem migration, admin, formulários, testes e serializers aparecem mais; views, templates e URLs, não. Em uma amostra de 195 arquivos de view, teste e template, quatro modelos de linguagem consideraram que cerca de 59% mudaram ao menos em parte por causa do schema, resultado preliminar ainda sem validação humana. Não há evidência de diferença no grau geral de acoplamento entre aplicações e bibliotecas. O trabalho contribui com uma pipeline reprodutível e mostra que mudar no mesmo commit não equivale a mudar por causa do schema.
+Sistemas de software que utilizam bancos de dados relacionais dependem de um esquema cuja evolução frequentemente exige adaptações no código da aplicação. No Django, essa evolução é registrada em migrations, arquivos Python que descrevem as operações de schema. Como o framework gera migrations a partir dos modelos, é esperado que os dois mudem juntos; sabe-se menos sobre o que mais muda e por quê. Este trabalho apresenta um estudo de Mineração de Repositórios de Software com 124 projetos Django open-source (86 aplicações e 38 bibliotecas), em que 11.685 migrations foram ligadas aos 7.429 commits que as introduziram. Na análise principal, 88,6% desses commits alteram outros arquivos e 67,6% alcançam ao menos uma camada dependente dos modelos, como testes (40,2%), views (33,1%) e templates (30,8%). Em comparação com commits de mesmo tamanho sem migration, admin, formulários, testes e serializers aparecem mais; para views, templates e URLs não há evidência consistente de diferença. Em uma amostra de 195 arquivos de view, teste e template, quatro modelos de linguagem consideraram que cerca de 59% mudaram ao menos em parte por causa do schema, resultado preliminar ainda sem validação humana. Não há evidência de diferença no grau geral de acoplamento entre aplicações e bibliotecas. O trabalho contribui com uma pipeline reprodutível e indica, de forma ainda preliminar, que mudar no mesmo commit não equivale a mudar por causa do schema.
 
 **Palavras-chave:** co-evolução; evolução de schema; Django; migrations; mineração de repositórios de software.
 
@@ -8,7 +8,7 @@ Sistemas de software que utilizam bancos de dados relacionais dependem de um esq
 
 # ABSTRACT
 
-Software systems that rely on relational databases depend on a schema whose evolution frequently requires changes to the application code. In Django, this evolution is recorded in migrations, Python files that describe schema operations. Because the framework generates migrations from the models, the two are expected to change together; less is known about what else changes and why. This work presents a Mining Software Repositories study of 124 open-source Django projects (86 applications and 38 libraries), in which 11,685 migrations were linked to the 7,429 commits that introduced them. In the main analysis, 88.6% of these commits change other files and 67.6% reach at least one layer that depends on the models, such as tests (40.2%), views (33.1%) and templates (30.8%). Compared with commits of the same size without migrations, admin, forms, tests and serializers appear more often; views, templates and URLs do not. In a sample of 195 view, test and template files, four large language models judged that about 59% changed at least partly because of the schema, a preliminary result not yet validated by a human. There is no evidence that the overall degree of coupling differs between applications and libraries. The work contributes a reproducible pipeline and shows that changing in the same commit is not the same as changing because of the schema.
+Software systems that rely on relational databases depend on a schema whose evolution frequently requires changes to the application code. In Django, this evolution is recorded in migrations, Python files that describe schema operations. Because the framework generates migrations from the models, the two are expected to change together; less is known about what else changes and why. This work presents a Mining Software Repositories study of 124 open-source Django projects (86 applications and 38 libraries), in which 11,685 migrations were linked to the 7,429 commits that introduced them. In the main analysis, 88.6% of these commits change other files and 67.6% reach at least one layer that depends on the models, such as tests (40.2%), views (33.1%) and templates (30.8%). Compared with commits of the same size without migrations, admin, forms, tests and serializers appear more often; for views, templates and URLs there is no consistent evidence of a difference. In a sample of 195 view, test and template files, four large language models judged that about 59% changed at least partly because of the schema, a preliminary result not yet validated by a human. There is no evidence that the overall degree of coupling differs between applications and libraries. The work contributes a reproducible pipeline and suggests, still preliminarily, that changing in the same commit is not the same as changing because of the schema.
 
 **Keywords:** co-evolution; schema evolution; Django; migrations; mining software repositories.
 
@@ -23,7 +23,7 @@ A co-evolução schema-código é um problema relevante para a manutenção de s
 
 Apesar da relevância desse problema, a literatura existente sobre co-evolução schema-código apresenta lacunas importantes. Os estudos empíricos de maior escala (QIU; LI; SU, 2013; VASSILIADIS et al., 2023) extraíram as mudanças de schema principalmente de arquivos SQL versionados, sem foco em frameworks que adotam o padrão ORM (Object-Relational Mapping). Nesses frameworks, a interação com o banco de dados é mediada por uma camada de abstração, e as mudanças de schema podem ser formalizadas por mecanismos específicos, como as migrations. Vassiliadis et al. (2023) reconhecem que o papel do ORM na co-evolução entre código e schema ainda não está claro.
 
-O ecossistema Django, um dos frameworks de desenvolvimento web mais adotados na linguagem Python, representa uma oportunidade particularmente favorável para o estudo empírico de co-evolução schema-código. Desde a versão 1.7, o Django disponibiliza um sistema de migrations: arquivos Python gerados automaticamente a partir de alterações nas definições de modelo (`models.py`) que descrevem, de forma estruturada e tipada, as operações de evolução do schema relacional. Essa padronização confere três propriedades que viabilizam a análise sistemática em larga escala. Primeiro, as mudanças de schema são rastreáveis como arquivos versionados no sistema de controle de versão (Git), o que permite associar cada migration ao commit que a introduziu. Segundo, as operações de schema são estruturadas e passíveis de extração automatizada via parsing da Abstract Syntax Tree (AST) do Python, sem necessidade de executar o código ou instalar dependências do projeto. Terceiro, o fluxo causal é bem definido: o desenvolvedor altera `models.py`, o comando `makemigrations` gera a migration, e o commit registra ambas as mudanças junto com eventuais adaptações no restante do código.
+O ecossistema Django, um dos frameworks de desenvolvimento web mais adotados na linguagem Python, representa uma oportunidade particularmente favorável para o estudo empírico de co-evolução schema-código. Desde a versão 1.7, o Django disponibiliza um sistema de migrations: arquivos Python gerados automaticamente a partir de alterações nas definições de modelo (`models.py`) que descrevem, de forma estruturada e tipada, as operações de evolução do schema relacional. Essa padronização confere três propriedades que viabilizam a análise sistemática em larga escala. Primeiro, as mudanças de schema são rastreáveis como arquivos versionados no sistema de controle de versão (Git), o que permite associar cada migration ao commit que a introduziu. Segundo, as operações de schema são estruturadas e passíveis de extração automatizada via parsing da Abstract Syntax Tree (AST) do Python, sem necessidade de executar o código ou instalar dependências do projeto. Terceiro, o fluxo de trabalho usual é bem definido: o desenvolvedor altera `models.py`, o comando `makemigrations` gera a migration, e o commit registra ambas as mudanças junto com eventuais adaptações no restante do código.
 
 Além disso, a arquitetura do Django organiza o código da aplicação em camadas com responsabilidades bem definidas — models, views, admin, serializers, forms, templates, URLs e testes — cada uma com um grau distinto de acoplamento com o schema do banco de dados. Essa separação arquitetural permite uma análise mais granular do que a oferecida por estudos anteriores de co-evolução, que, até onde sabemos, não distinguiram o código por camada arquitetural do framework: é possível identificar não apenas se o código foi co-modificado com o schema, mas especificamente quais camadas da arquitetura foram afetadas.
 
@@ -485,15 +485,15 @@ As operações extraídas são agrupadas em cinco categorias, conforme a Tabela 
 
 | Categoria | Operações |
 |-----------|-----------|
-| Ciclo de vida do modelo | CreateModel, DeleteModel |
+| Ciclo de vida do modelo | CreateModel, DeleteModel, RenameModel |
 | Mudanças de campo | AddField, RemoveField, AlterField, RenameField |
 | Índices e constraints | AddIndex, RemoveIndex, AddConstraint, RemoveConstraint |
-| Metadados do modelo | AlterModelOptions, AlterModelTable, RenameModel, AlterUniqueTogether, AlterIndexTogether |
+| Metadados do modelo | AlterModelOptions, AlterModelTable, AlterModelManagers, AlterUniqueTogether, AlterIndexTogether, AlterOrderWithRespectTo |
 | Customizadas | RunSQL, RunPython, SeparateDatabaseAndState |
 
 Essa abordagem via AST é mais confiável do que a extração de SQL embutido utilizada em estudos anteriores (QIU; LI; SU, 2013), pois explora a estrutura canônica e padronizada das migrations Django, eliminando ambiguidades de parsing textual.
 
-O extrator reconhece as operações padrão do Django. Operações próprias de extensões, como `AddIndexConcurrently`, ou de criação mais recente, como `RenameIndex`, não são reconhecidas. Das 12.173 migrations, 488 ficaram sem nenhuma operação reconhecida, por esse motivo ou por estarem vazias, e não entram na análise.
+O extrator reconhece as operações padrão do Django. Operações próprias de extensões, como `AddIndexConcurrently`, ou de criação mais recente, como `RenameIndex`, não são reconhecidas. Das 12.173 migrations, 488 ficaram sem nenhuma operação reconhecida e não entram na análise. A maioria está vazia (281) ou usa só operações não reconhecidas (152); nas outras 55, o extrator não conseguiu ler a estrutura do arquivo.
 
 ### 4.3.2 Ligação entre migration e commit
 
@@ -554,7 +554,7 @@ A unidade de análise é o commit distinto. Contar por migration repetiria commi
 | **Alcance** | Proporção que altera ao menos uma camada dependente | RQ1, RQ2, RQ3 |
 | **Presença por camada** (principal) | Proporção de commits em que a camada aparece ao menos uma vez | RQ1, RQ2, RQ3 |
 | **Soma de arquivos** (secundária) | Total de arquivos alterados por camada | RQ1 |
-| **Spread** | Número de arquivos alterados por commit, sem as migrations | RQ1 |
+| **Spread** | Número de arquivos alterados, sem as migrations, nos commits que alteram algum outro arquivo | RQ1 |
 
 A soma de arquivos é mantida para mostrar o efeito da forma de contar, já que é dominada por commits muito grandes. Pelo mesmo motivo, os resultados são refeitos só com commits de até 50 arquivos. Não há um corte padrão na literatura, e commits grandes podem conter mudanças relevantes (HINDLE; GERMAN; HOLT, 2008); por isso o corte é usado como teste de sensibilidade, não como filtro.
 
@@ -608,7 +608,7 @@ A classificação manual dos repositórios em apps e libs foi realizada por um �
 
 ## 4.6 Reprodutibilidade
 
-A reprodutibilidade é uma preocupação central deste trabalho. A pipeline foi projetada para ser integralmente reproduzível por terceiros, sem dependências externas além de Python e Git. Esta seção detalha as decisões de design que viabilizam essa reprodutibilidade e os artefatos disponibilizados.
+A reprodutibilidade é uma preocupação central deste trabalho. A pipeline foi projetada para ser reproduzível por terceiros. As métricas e figuras exigem só Python e as bibliotecas de `requirements.txt`; a mineração e a rotulagem usam serviços externos, e por isso seus resultados estão arquivados. Esta seção detalha as decisões de design que viabilizam essa reprodutibilidade e os artefatos disponibilizados.
 
 ### 4.6.1 Design da pipeline para reprodução
 
@@ -637,7 +637,7 @@ O Apêndice A traz o passo a passo. As métricas e figuras podem ser refeitas s�
 
 ### 4.6.4 Extensibilidade
 
-A pipeline foi projetada para ser extensível a outros contextos. Para aplicá-la a um corpus diferente (por exemplo, projetos de outro framework ORM), basta substituir o script de mineração e adaptar a classificação de arquivos por camada. As etapas de ligação e de cálculo de métricas dependem do Django apenas pelo nome da pasta de migrations e pela classificação de camadas.
+A pipeline foi projetada para ser extensível a outros contextos. Para aplicá-la a um corpus diferente (por exemplo, projetos de outro framework ORM), basta substituir o script de mineração e adaptar a classificação de arquivos por camada. As etapas de ligação e de cálculo de métricas dependem do Django apenas pelo nome da pasta de migrations, pelo reconhecimento das operações e pela classificação de camadas.
 
 Para adicionar novas métricas ou dimensões de análise, o formato JSON dos artefatos intermediários permite processamento direto com ferramentas padrão (Python, pandas, jq). Os dados de cada commit incluem a lista completa de arquivos alterados, o que permite testar outra classificação de camadas sem acessar os repositórios.
 
@@ -648,7 +648,7 @@ Para adicionar novas métricas ou dimensões de análise, o formato JSON dos art
 
 Este capítulo responde às três perguntas de pesquisa a partir de 11.685 migrations ligadas ao commit que as introduziu, em 122 repositórios. A unidade de análise é o commit distinto: um commit que cria três migrations conta uma vez. São 7.429 commits, dos quais 7.114 compõem a análise principal, depois das exclusões descritas na Seção 4.3.2.
 
-Dois dos 124 repositórios do corpus não produziram dados. O `django-postgres-extra` tem três arquivos em pastas de migrations, nenhum com operações reconhecidas, e o `testhub_platform` não tem nenhum arquivo de migration na versão analisada. Outras 488 migrations, somando todo o corpus, não têm operações reconhecidas pelo extrator e ficaram de fora.
+Dois dos 124 repositórios do corpus não produziram dados. O `django-postgres-extra` tem três arquivos em pastas de migrations, nenhum com operações reconhecidas, e o `testhub_platform` não tem nenhum arquivo de migration na versão analisada. Ao todo, 488 migrations do corpus não têm operações reconhecidas pelo extrator e ficaram de fora.
 
 Todos os valores são gerados por `scripts/compute_metrics.py` e estão em `results/metrics.md`. Os intervalos de confiança de 95% foram obtidos por reamostragem de repositórios inteiros, porque commits de um mesmo projeto tendem a se parecer.
 
@@ -672,7 +672,7 @@ A pergunta mais informativa é o que muda além disso:
 | Algum arquivo além de migration e models | 75,7% |
 | Alguma camada dependente (view, template, test, admin, serializer, form ou url) | 67,6% (IC 95%: 63,8–71,3) |
 
-A mediana é de cinco arquivos alterados por commit, sem contar migrations, e a média é de 14,2, puxada por poucos commits muito grandes.
+Entre os commits que alteram algum outro arquivo, a mediana é de cinco arquivos, sem contar migrations, e a média é de 14,2, puxada por poucos commits muito grandes.
 
 ### 5.1.2 O que muda junto, e como a contagem altera a resposta
 
@@ -711,7 +711,7 @@ Uma camada pode aparecer junto com migrations apenas porque muda com frequência
 | view | 39,4% | 38,9% | +0,4 | −2,1 a 3,5 | 0,21 |
 | url | 12,9% | 14,1% | −1,2 | −3,5 a 1,1 | 0,65 |
 
-Admin, form, test e serializer aparecem mais em commits com migration do que em commits comparáveis. Para view, template e url não há evidência consistente de diferença: essas camadas mudam com frequência parecida mesmo quando o schema não muda.
+Admin, form, test e serializer aparecem mais em commits com migration do que em commits comparáveis. Para view, template e url não há evidência consistente de diferença. Em template, o intervalo de confiança fica pouco acima de zero, mas o teste corrigido não é significativo.
 
 Quando o pareamento também exige que os dois commits alterem (ou não) models, só admin mantém diferença positiva clara (+11,7 p.p.; IC 95%: 8,5 a 15,3), e view passa a ser menos frequente nos commits com migration (−6,4 p.p.; IC 95%: −9,6 a −3,1). Parte do que se observa em testes, formulários e serializers parece, portanto, acompanhar qualquer mudança em models, e não especificamente a migration.
 
@@ -736,7 +736,7 @@ Uma verificação mecânica aponta na mesma direção: 75,9% dos arquivos consid
 
 ### 5.1.5 Discussão
 
-A hipótese da RQ1 se confirma na maior parte: quase todos os commits com migration alteram algo mais, e cerca de um terço não alcança nenhuma camada dependente. O acoplamento com models é forte e esperado. Além dele, o quadro é menos direto do que a co-ocorrência sugere: uma view que aparece ao lado de uma migration, por exemplo, não é por si só sinal de propagação, já que views mudam com a mesma frequência em commits comparáveis sem migration.
+A hipótese da RQ1 se confirma na maior parte: quase todos os commits com migration alteram algo mais, e cerca de um terço não alcança nenhuma camada dependente. O acoplamento com models é forte e esperado. Além dele, o quadro é menos direto do que a co-ocorrência sugere: uma view que aparece ao lado de uma migration, por exemplo, não é por si só sinal de propagação, já que não há evidência de que views mudem mais nesses commits do que em commits comparáveis sem migration.
 
 Os dois resultados são compatíveis. A comparação com commits sem migration mede se a camada aparece *mais* do que o normal; a rotulagem mede se *aquela* alteração usa o que mudou no schema. Uma view pode depender do campo novo e, ainda assim, commits sem migration alterarem views com a mesma frequência por outros motivos.
 
@@ -761,10 +761,10 @@ A tabela mostra em que proporção dos commits com cada operação cada camada a
 Outras operações estão em `results/metrics.md`. Três padrões se destacam:
 
 - **`AlterField` fica mais restrita.** Só 59,0% dos commits alcançam uma camada dependente, contra 78% a 81% nas outras operações da tabela. Entre os commits que contêm apenas esse tipo de operação, a proporção cai para 44,6%.
-- **Criar ou apagar um modelo envolve mais o admin** (43,0% e 44,9%, contra 17,2% a 33,6% nas operações de campo).
+- **Criar ou apagar um modelo envolve mais o admin** (43,0% e 44,9%, contra 17,2% a 35,9% nas operações de campo).
 - **Renomear tem alcance amplo.** `RenameModel` (84,4% de 64 commits) e `RenameField` (83,6% de 220) têm as maiores proporções, mas com menos casos.
 
-A hipótese de que operações de ciclo de vida do modelo alcançam mais camadas do que operações de campo se confirma só em parte. `CreateModel` e `DeleteModel` ficam próximas de `AddField` e `RemoveField`. A diferença clara é entre `AlterField` e as demais. Uma explicação possível, não testada aqui, é que muitas alterações de campo tratam de detalhes internos, como tamanho máximo ou texto de ajuda. Essas comparações são descritivas: os grupos se sobrepõem e não foi aplicado teste de hipótese.
+A hipótese de que operações de ciclo de vida do modelo alcançam mais camadas do que operações de campo se confirma só em parte. `CreateModel` e `DeleteModel` ficam próximas de `AddField` e `RemoveField`. O contraste maior é o de `AlterField`, que alcança menos camadas dependentes do que adicionar, remover ou renomear campos e criar ou apagar modelos. `AlterModelOptions` fica em nível parecido (60,3%). Uma explicação possível, não testada aqui, é que muitas alterações de campo tratam de detalhes internos, como tamanho máximo ou texto de ajuda. Essas comparações são descritivas: os grupos se sobrepõem e não foi aplicado teste de hipótese.
 
 ---
 
@@ -801,7 +801,7 @@ Uma versão anterior desta análise usava `git log --follow` para achar o commit
 | 3. Exclusões | 7.114 | 88,6% | 67,0% | 79,8% | 41,0% | 32,5% | 29,0% |
 | 4. Classificador revisado | 7.114 | 88,6% | 67,6% | 79,2% | 40,2% | 33,1% | 30,8% |
 
-A conclusão geral da RQ1 resiste à correção. O efeito nos projetos individuais é maior: no BookWyrm, o co-evolution ratio passa de 90,0% para 80,2%, somadas todas as etapas. Em contrapartida, duas conclusões anteriores não se sustentam: a de que testes mudam mais do que models e a de que bibliotecas são mais acopladas do que aplicações.
+A conclusão geral da RQ1 resiste à correção. O efeito nos projetos individuais é maior: no BookWyrm, o co-evolution ratio passa de 90,0% para 80,3%, somadas todas as etapas. Em contrapartida, duas conclusões anteriores não se sustentam: a de que testes mudam mais do que models e a de que bibliotecas são mais acopladas do que aplicações.
 
 ---
 
@@ -809,9 +809,9 @@ A conclusão geral da RQ1 resiste à correção. O efeito nos projetos individua
 
 | RQ | Achado principal |
 |----|-----------------|
-| **RQ1** | 88,6% dos commits com migration alteram outros arquivos e 67,6% alcançam uma camada dependente. Admin, form, test e serializer aparecem mais do que em commits comparáveis; view, template e url, não. Segundo os modelos de linguagem, cerca de 59% dos arquivos de view, teste e template dependem do schema (preliminar). |
-| **RQ2** | Models lidera em presença (79,2%), seguida por testes (40,2%), views (33,1%) e templates (30,8%). `AlterField` alcança menos camadas dependentes do que as demais operações comuns. |
-| **RQ3** | O grau geral de acoplamento não difere entre aplicações e bibliotecas. Diferem os arquivos envolvidos, principalmente views e URLs. |
+| **RQ1** | 88,6% dos commits com migration alteram outros arquivos e 67,6% alcançam uma camada dependente. Admin, form, test e serializer aparecem mais do que em commits comparáveis; para view, template e url não há evidência consistente de diferença. Segundo os modelos de linguagem, cerca de 59% dos arquivos de view, teste e template dependem do schema (preliminar). |
+| **RQ2** | Models lidera em presença (79,2%), seguida por testes (40,2%), views (33,1%) e templates (30,8%). `AlterField` alcança menos camadas dependentes do que adicionar, remover ou renomear campos e criar ou apagar modelos. |
+| **RQ3** | Não há evidência de que o grau geral de acoplamento difira entre aplicações e bibliotecas. Diferem os arquivos envolvidos, principalmente views e URLs. |
 
 
 ---
@@ -832,11 +832,11 @@ O trabalho também documenta uma armadilha metodológica: `git log --follow` atr
 
 ### 6.1.2 Caracterização da co-evolução em Django
 
-- **RQ1.** Em 88,6% dos commits com migration algum outro arquivo muda. Isso é esperado em um framework com ORM. Além de models, 67,6% alcançam ao menos uma camada dependente. Em relação a commits comparáveis sem migration, admin, form, test e serializer aparecem mais; view, template e url, não. Na amostra, quatro modelos de linguagem consideraram que cerca de 59% dos arquivos de view, teste e template mudaram ao menos em parte por causa do schema, resultado ainda sem validação humana.
-- **RQ2.** O alcance depende da operação. `AlterField` envolve menos camadas dependentes do que adicionar, remover ou renomear, e criar ou apagar modelos envolve mais o admin.
+- **RQ1.** Em 88,6% dos commits com migration algum outro arquivo muda. Isso é esperado em um framework com ORM. Além de models, 67,6% alcançam ao menos uma camada dependente. Em relação a commits comparáveis sem migration, admin, form, test e serializer aparecem mais; para view, template e url não há evidência consistente de diferença. Na amostra, quatro modelos de linguagem consideraram que cerca de 59% dos arquivos de view, teste e template mudaram ao menos em parte por causa do schema, resultado ainda sem validação humana.
+- **RQ2.** O alcance varia conforme a operação, em comparação descritiva. `AlterField` envolve menos camadas dependentes do que adicionar, remover ou renomear, e criar ou apagar modelos envolve mais o admin.
 - **RQ3.** Não há evidência de diferença no grau geral de acoplamento entre aplicações e bibliotecas. As diferenças estão nos arquivos envolvidos, principalmente views e URLs.
 
-Em conjunto, os resultados mostram que mudar no mesmo commit não equivale a mudar por causa do schema.
+Em conjunto, os resultados indicam, de forma ainda preliminar, que mudar no mesmo commit não equivale a mudar por causa do schema.
 
 ---
 

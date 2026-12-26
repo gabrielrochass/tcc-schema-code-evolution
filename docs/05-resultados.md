@@ -2,7 +2,7 @@
 
 Este capítulo responde às três perguntas de pesquisa a partir de 11.685 migrations ligadas ao commit que as introduziu, em 122 repositórios. A unidade de análise é o commit distinto: um commit que cria três migrations conta uma vez. São 7.429 commits, dos quais 7.114 compõem a análise principal, depois das exclusões descritas na Seção 4.3.2.
 
-Dois dos 124 repositórios do corpus não produziram dados. O `django-postgres-extra` tem três arquivos em pastas de migrations, nenhum com operações reconhecidas, e o `testhub_platform` não tem nenhum arquivo de migration na versão analisada. Outras 488 migrations, somando todo o corpus, não têm operações reconhecidas pelo extrator e ficaram de fora.
+Dois dos 124 repositórios do corpus não produziram dados. O `django-postgres-extra` tem três arquivos em pastas de migrations, nenhum com operações reconhecidas, e o `testhub_platform` não tem nenhum arquivo de migration na versão analisada. Ao todo, 488 migrations do corpus não têm operações reconhecidas pelo extrator e ficaram de fora.
 
 Todos os valores são gerados por `scripts/compute_metrics.py` e estão em `results/metrics.md`. Os intervalos de confiança de 95% foram obtidos por reamostragem de repositórios inteiros, porque commits de um mesmo projeto tendem a se parecer.
 
@@ -26,7 +26,7 @@ A pergunta mais informativa é o que muda além disso:
 | Algum arquivo além de migration e models | 75,7% |
 | Alguma camada dependente (view, template, test, admin, serializer, form ou url) | 67,6% (IC 95%: 63,8–71,3) |
 
-A mediana é de cinco arquivos alterados por commit, sem contar migrations, e a média é de 14,2, puxada por poucos commits muito grandes.
+Entre os commits que alteram algum outro arquivo, a mediana é de cinco arquivos, sem contar migrations, e a média é de 14,2, puxada por poucos commits muito grandes.
 
 ### 5.1.2 O que muda junto, e como a contagem altera a resposta
 
@@ -65,7 +65,7 @@ Uma camada pode aparecer junto com migrations apenas porque muda com frequência
 | view | 39,4% | 38,9% | +0,4 | −2,1 a 3,5 | 0,21 |
 | url | 12,9% | 14,1% | −1,2 | −3,5 a 1,1 | 0,65 |
 
-Admin, form, test e serializer aparecem mais em commits com migration do que em commits comparáveis. Para view, template e url não há evidência consistente de diferença: essas camadas mudam com frequência parecida mesmo quando o schema não muda.
+Admin, form, test e serializer aparecem mais em commits com migration do que em commits comparáveis. Para view, template e url não há evidência consistente de diferença. Em template, o intervalo de confiança fica pouco acima de zero, mas o teste corrigido não é significativo.
 
 Quando o pareamento também exige que os dois commits alterem (ou não) models, só admin mantém diferença positiva clara (+11,7 p.p.; IC 95%: 8,5 a 15,3), e view passa a ser menos frequente nos commits com migration (−6,4 p.p.; IC 95%: −9,6 a −3,1). Parte do que se observa em testes, formulários e serializers parece, portanto, acompanhar qualquer mudança em models, e não especificamente a migration.
 
@@ -90,7 +90,7 @@ Uma verificação mecânica aponta na mesma direção: 75,9% dos arquivos consid
 
 ### 5.1.5 Discussão
 
-A hipótese da RQ1 se confirma na maior parte: quase todos os commits com migration alteram algo mais, e cerca de um terço não alcança nenhuma camada dependente. O acoplamento com models é forte e esperado. Além dele, o quadro é menos direto do que a co-ocorrência sugere: uma view que aparece ao lado de uma migration, por exemplo, não é por si só sinal de propagação, já que views mudam com a mesma frequência em commits comparáveis sem migration.
+A hipótese da RQ1 se confirma na maior parte: quase todos os commits com migration alteram algo mais, e cerca de um terço não alcança nenhuma camada dependente. O acoplamento com models é forte e esperado. Além dele, o quadro é menos direto do que a co-ocorrência sugere: uma view que aparece ao lado de uma migration, por exemplo, não é por si só sinal de propagação, já que não há evidência de que views mudem mais nesses commits do que em commits comparáveis sem migration.
 
 Os dois resultados são compatíveis. A comparação com commits sem migration mede se a camada aparece *mais* do que o normal; a rotulagem mede se *aquela* alteração usa o que mudou no schema. Uma view pode depender do campo novo e, ainda assim, commits sem migration alterarem views com a mesma frequência por outros motivos.
 
@@ -115,10 +115,10 @@ A tabela mostra em que proporção dos commits com cada operação cada camada a
 Outras operações estão em `results/metrics.md`. Três padrões se destacam:
 
 - **`AlterField` fica mais restrita.** Só 59,0% dos commits alcançam uma camada dependente, contra 78% a 81% nas outras operações da tabela. Entre os commits que contêm apenas esse tipo de operação, a proporção cai para 44,6%.
-- **Criar ou apagar um modelo envolve mais o admin** (43,0% e 44,9%, contra 17,2% a 33,6% nas operações de campo).
+- **Criar ou apagar um modelo envolve mais o admin** (43,0% e 44,9%, contra 17,2% a 35,9% nas operações de campo).
 - **Renomear tem alcance amplo.** `RenameModel` (84,4% de 64 commits) e `RenameField` (83,6% de 220) têm as maiores proporções, mas com menos casos.
 
-A hipótese de que operações de ciclo de vida do modelo alcançam mais camadas do que operações de campo se confirma só em parte. `CreateModel` e `DeleteModel` ficam próximas de `AddField` e `RemoveField`. A diferença clara é entre `AlterField` e as demais. Uma explicação possível, não testada aqui, é que muitas alterações de campo tratam de detalhes internos, como tamanho máximo ou texto de ajuda. Essas comparações são descritivas: os grupos se sobrepõem e não foi aplicado teste de hipótese.
+A hipótese de que operações de ciclo de vida do modelo alcançam mais camadas do que operações de campo se confirma só em parte. `CreateModel` e `DeleteModel` ficam próximas de `AddField` e `RemoveField`. O contraste maior é o de `AlterField`, que alcança menos camadas dependentes do que adicionar, remover ou renomear campos e criar ou apagar modelos. `AlterModelOptions` fica em nível parecido (60,3%). Uma explicação possível, não testada aqui, é que muitas alterações de campo tratam de detalhes internos, como tamanho máximo ou texto de ajuda. Essas comparações são descritivas: os grupos se sobrepõem e não foi aplicado teste de hipótese.
 
 ---
 
@@ -155,7 +155,7 @@ Uma versão anterior desta análise usava `git log --follow` para achar o commit
 | 3. Exclusões | 7.114 | 88,6% | 67,0% | 79,8% | 41,0% | 32,5% | 29,0% |
 | 4. Classificador revisado | 7.114 | 88,6% | 67,6% | 79,2% | 40,2% | 33,1% | 30,8% |
 
-A conclusão geral da RQ1 resiste à correção. O efeito nos projetos individuais é maior: no BookWyrm, o co-evolution ratio passa de 90,0% para 80,2%, somadas todas as etapas. Em contrapartida, duas conclusões anteriores não se sustentam: a de que testes mudam mais do que models e a de que bibliotecas são mais acopladas do que aplicações.
+A conclusão geral da RQ1 resiste à correção. O efeito nos projetos individuais é maior: no BookWyrm, o co-evolution ratio passa de 90,0% para 80,3%, somadas todas as etapas. Em contrapartida, duas conclusões anteriores não se sustentam: a de que testes mudam mais do que models e a de que bibliotecas são mais acopladas do que aplicações.
 
 ---
 
@@ -163,6 +163,6 @@ A conclusão geral da RQ1 resiste à correção. O efeito nos projetos individua
 
 | RQ | Achado principal |
 |----|-----------------|
-| **RQ1** | 88,6% dos commits com migration alteram outros arquivos e 67,6% alcançam uma camada dependente. Admin, form, test e serializer aparecem mais do que em commits comparáveis; view, template e url, não. Segundo os modelos de linguagem, cerca de 59% dos arquivos de view, teste e template dependem do schema (preliminar). |
-| **RQ2** | Models lidera em presença (79,2%), seguida por testes (40,2%), views (33,1%) e templates (30,8%). `AlterField` alcança menos camadas dependentes do que as demais operações comuns. |
-| **RQ3** | O grau geral de acoplamento não difere entre aplicações e bibliotecas. Diferem os arquivos envolvidos, principalmente views e URLs. |
+| **RQ1** | 88,6% dos commits com migration alteram outros arquivos e 67,6% alcançam uma camada dependente. Admin, form, test e serializer aparecem mais do que em commits comparáveis; para view, template e url não há evidência consistente de diferença. Segundo os modelos de linguagem, cerca de 59% dos arquivos de view, teste e template dependem do schema (preliminar). |
+| **RQ2** | Models lidera em presença (79,2%), seguida por testes (40,2%), views (33,1%) e templates (30,8%). `AlterField` alcança menos camadas dependentes do que adicionar, remover ou renomear campos e criar ou apagar modelos. |
+| **RQ3** | Não há evidência de que o grau geral de acoplamento difira entre aplicações e bibliotecas. Diferem os arquivos envolvidos, principalmente views e URLs. |

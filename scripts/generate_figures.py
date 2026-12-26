@@ -53,7 +53,7 @@ def hbar(ax, names, values, labels, color=BLUE):
 
 def fig1_pipeline():
     steps = ["1. Coleta\nGitHub API", "2. Filtragem\n131→124 repos", "3. Extração\nAST",
-             "4. Ligação\ncommit de origem", "5. Camadas\nDjango", "6. Métricas e\nrotulagem"]
+             "4. Ligação\nao commit", "5. Camadas\nDjango", "6. Métricas e\nrotulagem"]
     fig, ax = plt.subplots(figsize=(10, 2.2))
     for i, label in enumerate(steps):
         ax.add_patch(plt.Rectangle((i * 1.7, 0), 1.45, 1, facecolor=BLUE))

@@ -7,7 +7,7 @@ Para entender e defender cada escolha metodológica. Dados de 26/12/2026; númer
 **O que mudou**
 - 30,2% das migrations comparáveis estavam ligadas ao commit errado. Foi corrigido.
 - A unidade passou de migration para commit. Models, e não testes, é a camada mais presente.
-- "Bibliotecas são mais acopladas" caiu. O grau geral não difere; diferem os tipos de arquivo.
+- "Bibliotecas são mais acopladas" deixou de se sustentar. Não há evidência de diferença no grau geral; diferem os tipos de arquivo.
 - O foco saiu do número alto (esperado em um ORM) e foi para o que mais muda e por quê.
 
 **O que se manteve**
@@ -41,13 +41,13 @@ Para entender e defender cada escolha metodológica. Dados de 26/12/2026; númer
 
 - **Problema:** importação inicial, squash, arquivo movido ou renumerado não são a criação original da mudança.
 - **Alternativas:** manter tudo (mistura reorganização com evolução) ou **marcar, excluir e mostrar o efeito** (escolhida).
-- **O que mudou:** 7.429 → 7.114 commits; algum outro arquivo, 86,6% → 88,6%. As renumeradas foram achadas só na revisão do código e quase nunca trazem outro código.
+- **O que mudou:** 7.429 → 7.114 commits; algum outro arquivo, 86,6% → 88,6%. As renumeradas foram achadas só na revisão do código e só 24% desses commits alteram outro arquivo.
 - **Limite:** a exclusão eleva um pouco o resultado principal. Sem ela, o valor é 86,6%.
 
 ### 3. Contar commits, não migrations
 
 - **Problema:** um commit com nove migrations contava nove vezes, e o texto chamava pares de "commits".
-- **O que mudou:** spread mediano, 8 → 5 arquivos; algum outro arquivo, 83,2% → 86,6%.
+- **O que mudou:** spread mediano (nos commits que alteram algo mais), 8 → 5 arquivos; algum outro arquivo, 83,2% → 86,6%.
 - **Limite:** nenhum relevante. Era um erro.
 
 ### 4. Presença da camada como medida principal
@@ -65,7 +65,7 @@ Para entender e defender cada escolha metodológica. Dados de 26/12/2026; númer
 ### 6. Classificador de camadas
 
 - **Problema:** `latest.py` contava como teste e `tests/views/x.py` como view.
-- **O que mudou:** template, 29,0% → 30,8%; test, 41,0% → 40,2%; as demais principais, menos de 1 ponto.
+- **O que mudou:** template, 29,0% → 30,8%; test, 41,0% → 40,2%; models e view, menos de 1 ponto.
 - **Limite:** 53,2% dos commits alteram Python sem camada definida.
 
 ### 7. Comparar com commits sem migration
@@ -84,7 +84,7 @@ Para entender e defender cada escolha metodológica. Dados de 26/12/2026; númer
 
 ### 9. Codebook
 
-- **Decisão:** uma pergunta-teste ("se o schema não mudasse, esta alteração ainda faria sentido?") e cinco rótulos.
+- **Decisão:** uma pergunta-teste ("Se a mudança de schema fosse retirada do commit, e todo o resto fosse mantido, esta alteração ainda faria sentido e funcionaria?") e cinco rótulos.
 - **Alternativa:** procurar o nome do campo no diff. É objetivo, mas erra: 20,3% dos arquivos tidos como não dependentes citam algum nome, e 24,1% dos dependentes não citam. Ficou como conferência.
 - **Limite:** o texto foi redigido com apoio do Claude, que também é um dos avaliadores. Sem ele, o resultado é 57,9% em vez de 58,6%.
 
@@ -110,7 +110,7 @@ Para entender e defender cada escolha metodológica. Dados de 26/12/2026; númer
 ### 13. RQ3
 
 - **Alternativas:** cortar já, aprofundar ou **manter curta** (escolhida, como o orientador sugeriu).
-- **O que mudou:** a conclusão se inverteu, de "bibliotecas são mais acopladas" para "o grau geral não difere".
+- **O que mudou:** a conclusão anterior, "bibliotecas são mais acopladas", deixou de se sustentar. Agora não há evidência de diferença no grau geral.
 - **Limite:** sem projetos de teste restam 27 bibliotecas; só view, url e serializer continuam diferentes.
 
 ---
@@ -124,7 +124,7 @@ Para entender e defender cada escolha metodológica. Dados de 26/12/2026; númer
 | Testes de regressão | Atende em parte | Cobrem ligação e classificador. As métricas foram conferidas por revisão, sem teste automático |
 | Falhar de forma visível | Atende em parte | Vale para a ligação; antes, erros do Git viravam "sem dados". A extração ainda trata arquivo com erro de sintaxe como migration sem operações |
 | Versões fixas | Atende | Bibliotecas e commit de cada repositório |
-| Mesma entrada, mesma saída | Atende em parte | Ligação executada duas vezes com arquivo idêntico. As LLMs podem variar |
+| Mesma entrada, mesma saída | Atende em parte | Extração, ligação, commits de comparação e métricas foram refeitos com arquivos idênticos. As LLMs podem variar |
 | Dados brutos preservados | Atende | Versão antiga e respostas das LLMs guardadas |
 | Segredos fora do Git | Atende | Chaves só no `.env`. A chave do OpenRouter passou por um chat e deve ser trocada |
 | Revisão por outra pessoa | Não atende | Houve revisão por agente de IA. Falta uma pessoa |
@@ -135,15 +135,15 @@ Para entender e defender cada escolha metodológica. Dados de 26/12/2026; númer
 
 | Prática | O que diz a fonte | Situação |
 |---|---|---|
-| Acompanhar renomeações | A documentação do Git diz que `--follow` "does not work well on non-linear history" e que o limiar padrão é 50% [1] | Atende |
+| Acompanhar renomeações | A documentação do Git diz que `--follow`, no modo padrão, "does not work well on non-linear history" e que o limiar padrão é 50% [1] | Atende |
 | Commits grandes | Costumam ser "ignored as outliers", mas "in many cases these commits are fundamentally important" [2] | Atende: resultados com e sem |
-| Commits misturados | Em correções de bugs em Java, "between 7% and 20%" [3]; outro estudo mede que só 17% a 32% das linhas corrigem o problema [4] | Atende em parte: tratado só na amostra |
+| Commits misturados | Em correções de bugs em Java, "between 7% and 20%" [3]; outro estudo mede que só 17% a 32% das linhas corrigem o problema (66% a 87% considerando só código de produção) [4] | Atende em parte: tratado só na amostra |
 | Mesmo commit como co-mudança | Suposição usada "in most cases" [5] | Atende, com a ressalva de que não prova causa |
 | Conferir à mão | Qiu, Li e Su revisaram 146 revisões, 10% do total [6] | Pendente |
 | Justificar e validar a seleção | O padrão da ACM SIGSOFT pede justificativa e validação dos critérios, e critica estrelas como medida de popularidade [7] | Atende em parte: estrelas são só filtro; os critérios não foram validados à mão |
 | Número de autores por projeto | "The number of committers should be considered" [8] | Não atende |
 | Mais de um avaliador | O mesmo padrão pede "multiple annotators" e medida de concordância [7] | Atende em parte: um humano, pendente, e quatro LLMs |
-| LLMs como avaliadoras | "High inter-model agreement can reflect shared model biases" [9]. Em julgar avisos de análise estática, a concordância com humanos foi de só 0,15 [10] | Atende em parte: tudo registrado, falta o humano |
+| LLMs como avaliadoras | "High inter-model agreement can reflect shared model biases" [9]. Em julgar avisos de análise estática, a concordância com humanos foi de só 0,15, a pior das dez tarefas; em outras, ficou próxima à concordância entre humanos [10] | Atende em parte: tudo registrado, falta o humano |
 
 ### Dá para comparar nossos números com os de outros estudos?
 
@@ -163,13 +163,13 @@ O último mostra que **já houve estudo de migrations Django**. O diferencial aq
 
 **O número alto não é óbvio?** Sim, em relação a models. Por isso o foco está nas outras camadas e na comparação com commits sem migration.
 
-**Então o schema causa mudanças em views?** Às vezes. Na amostra, cerca de 59% das views dependem do schema, segundo as LLMs. Mas views não são mais frequentes em commits com migration do que em outros, então a simples presença não indica propagação.
+**Então o schema causa mudanças em views?** Às vezes. Na amostra, cerca de 59% das views dependem do schema, segundo as LLMs. Mas não há evidência de que views sejam mais frequentes em commits com migration do que em commits comparáveis, então a simples presença não indica propagação.
 
 **Por que os resultados mudaram em relação à versão anterior?** Um erro na ligação com commits, apontado pelo orientador, e a contagem por migration. A Seção 5.4 mostra o efeito de cada correção.
 
 **E o código adaptado em commits seguintes?** Não é medido. É limitação e trabalho futuro.
 
-**Por que 15 migrations?** É uma escolha para ter histórico suficiente. Com 20, 30 ou 50, os resultados mudam no máximo 1,2 ponto.
+**Por que 15 migrations?** É uma escolha para ter histórico suficiente. Com 20, 30 ou 50, a presença de models, testes, views, templates e admin muda no máximo 1,2 ponto.
 
 **Qual foi o papel da IA?** Apoio na programação, na redação e na revisão, além de quatro modelos como avaliadores. Confirme com o orientador como declarar isso na monografia.
 

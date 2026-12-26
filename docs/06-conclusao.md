@@ -14,11 +14,11 @@ O trabalho também documenta uma armadilha metodológica: `git log --follow` atr
 
 ### 6.1.2 Caracterização da co-evolução em Django
 
-- **RQ1.** Em 88,6% dos commits com migration algum outro arquivo muda. Isso é esperado em um framework com ORM. Além de models, 67,6% alcançam ao menos uma camada dependente. Em relação a commits comparáveis sem migration, admin, form, test e serializer aparecem mais; view, template e url, não. Na amostra, quatro modelos de linguagem consideraram que cerca de 59% dos arquivos de view, teste e template mudaram ao menos em parte por causa do schema, resultado ainda sem validação humana.
-- **RQ2.** O alcance depende da operação. `AlterField` envolve menos camadas dependentes do que adicionar, remover ou renomear, e criar ou apagar modelos envolve mais o admin.
+- **RQ1.** Em 88,6% dos commits com migration algum outro arquivo muda. Isso é esperado em um framework com ORM. Além de models, 67,6% alcançam ao menos uma camada dependente. Em relação a commits comparáveis sem migration, admin, form, test e serializer aparecem mais; para view, template e url não há evidência consistente de diferença. Na amostra, quatro modelos de linguagem consideraram que cerca de 59% dos arquivos de view, teste e template mudaram ao menos em parte por causa do schema, resultado ainda sem validação humana.
+- **RQ2.** O alcance varia conforme a operação, em comparação descritiva. `AlterField` envolve menos camadas dependentes do que adicionar, remover ou renomear, e criar ou apagar modelos envolve mais o admin.
 - **RQ3.** Não há evidência de diferença no grau geral de acoplamento entre aplicações e bibliotecas. As diferenças estão nos arquivos envolvidos, principalmente views e URLs.
 
-Em conjunto, os resultados mostram que mudar no mesmo commit não equivale a mudar por causa do schema.
+Em conjunto, os resultados indicam, de forma ainda preliminar, que mudar no mesmo commit não equivale a mudar por causa do schema.
 
 ---
 

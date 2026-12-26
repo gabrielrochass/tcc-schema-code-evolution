@@ -133,15 +133,15 @@ As operações extraídas são agrupadas em cinco categorias, conforme a Tabela 
 
 | Categoria | Operações |
 |-----------|-----------|
-| Ciclo de vida do modelo | CreateModel, DeleteModel |
+| Ciclo de vida do modelo | CreateModel, DeleteModel, RenameModel |
 | Mudanças de campo | AddField, RemoveField, AlterField, RenameField |
 | Índices e constraints | AddIndex, RemoveIndex, AddConstraint, RemoveConstraint |
-| Metadados do modelo | AlterModelOptions, AlterModelTable, RenameModel, AlterUniqueTogether, AlterIndexTogether |
+| Metadados do modelo | AlterModelOptions, AlterModelTable, AlterModelManagers, AlterUniqueTogether, AlterIndexTogether, AlterOrderWithRespectTo |
 | Customizadas | RunSQL, RunPython, SeparateDatabaseAndState |
 
 Essa abordagem via AST é mais confiável do que a extração de SQL embutido utilizada em estudos anteriores (QIU; LI; SU, 2013), pois explora a estrutura canônica e padronizada das migrations Django, eliminando ambiguidades de parsing textual.
 
-O extrator reconhece as operações padrão do Django. Operações próprias de extensões, como `AddIndexConcurrently`, ou de criação mais recente, como `RenameIndex`, não são reconhecidas. Das 12.173 migrations, 488 ficaram sem nenhuma operação reconhecida, por esse motivo ou por estarem vazias, e não entram na análise.
+O extrator reconhece as operações padrão do Django. Operações próprias de extensões, como `AddIndexConcurrently`, ou de criação mais recente, como `RenameIndex`, não são reconhecidas. Das 12.173 migrations, 488 ficaram sem nenhuma operação reconhecida e não entram na análise. A maioria está vazia (281) ou usa só operações não reconhecidas (152); nas outras 55, o extrator não conseguiu ler a estrutura do arquivo.
 
 ### 4.3.2 Ligação entre migration e commit
 
@@ -202,7 +202,7 @@ A unidade de análise é o commit distinto. Contar por migration repetiria commi
 | **Alcance** | Proporção que altera ao menos uma camada dependente | RQ1, RQ2, RQ3 |
 | **Presença por camada** (principal) | Proporção de commits em que a camada aparece ao menos uma vez | RQ1, RQ2, RQ3 |
 | **Soma de arquivos** (secundária) | Total de arquivos alterados por camada | RQ1 |
-| **Spread** | Número de arquivos alterados por commit, sem as migrations | RQ1 |
+| **Spread** | Número de arquivos alterados, sem as migrations, nos commits que alteram algum outro arquivo | RQ1 |
 
 A soma de arquivos é mantida para mostrar o efeito da forma de contar, já que é dominada por commits muito grandes. Pelo mesmo motivo, os resultados são refeitos só com commits de até 50 arquivos. Não há um corte padrão na literatura, e commits grandes podem conter mudanças relevantes (HINDLE; GERMAN; HOLT, 2008); por isso o corte é usado como teste de sensibilidade, não como filtro.
 
@@ -256,7 +256,7 @@ A classificação manual dos repositórios em apps e libs foi realizada por um �
 
 ## 4.6 Reprodutibilidade
 
-A reprodutibilidade é uma preocupação central deste trabalho. A pipeline foi projetada para ser integralmente reproduzível por terceiros, sem dependências externas além de Python e Git. Esta seção detalha as decisões de design que viabilizam essa reprodutibilidade e os artefatos disponibilizados.
+A reprodutibilidade é uma preocupação central deste trabalho. A pipeline foi projetada para ser reproduzível por terceiros. As métricas e figuras exigem só Python e as bibliotecas de `requirements.txt`; a mineração e a rotulagem usam serviços externos, e por isso seus resultados estão arquivados. Esta seção detalha as decisões de design que viabilizam essa reprodutibilidade e os artefatos disponibilizados.
 
 ### 4.6.1 Design da pipeline para reprodução
 
@@ -285,6 +285,6 @@ O Apêndice A traz o passo a passo. As métricas e figuras podem ser refeitas s�
 
 ### 4.6.4 Extensibilidade
 
-A pipeline foi projetada para ser extensível a outros contextos. Para aplicá-la a um corpus diferente (por exemplo, projetos de outro framework ORM), basta substituir o script de mineração e adaptar a classificação de arquivos por camada. As etapas de ligação e de cálculo de métricas dependem do Django apenas pelo nome da pasta de migrations e pela classificação de camadas.
+A pipeline foi projetada para ser extensível a outros contextos. Para aplicá-la a um corpus diferente (por exemplo, projetos de outro framework ORM), basta substituir o script de mineração e adaptar a classificação de arquivos por camada. As etapas de ligação e de cálculo de métricas dependem do Django apenas pelo nome da pasta de migrations, pelo reconhecimento das operações e pela classificação de camadas.
 
 Para adicionar novas métricas ou dimensões de análise, o formato JSON dos artefatos intermediários permite processamento direto com ferramentas padrão (Python, pandas, jq). Os dados de cada commit incluem a lista completa de arquivos alterados, o que permite testar outra classificação de camadas sem acessar os repositórios.
